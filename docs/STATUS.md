@@ -16,8 +16,10 @@ Stunde vor dem Alarm: Rechenaufgabe, 40 Zeichen, „I AM AWAKE“). Beides ist a
 nicht im echten Ablauf getestet. 
 Phase 10 abgeschlossen: Zuhause per aktuellem Standort oder Adresse (Einstellungen, Bereich
 „Unterwegs“), Prüfung zur Weckzeit mit höchstens 15 s, Ausfall nur bei sicher mehr als 1 km
-Entfernung. Auf dem Gerät noch nicht getestet (braucht Standort „Immer erlauben“). Als Nächstes:
-Phase 11, ADB-Schnittstelle.
+Entfernung. Auf dem Gerät noch nicht getestet (braucht Standort „Immer erlauben“). 
+Phase 11 abgeschlossen: ADB-Schnittstelle (`docs/ADB.md`, `scripts/urbalarm-adb.sh`), am Gerät
+geprüft. Als Nächstes: Phase 12, Einrichtungsassistent mit Berechtigungsprüfung, Probealarm und
+Akku-Warnung.
 
 ## Phasen
 
@@ -31,7 +33,7 @@ Phase 11, ADB-Schnittstelle.
 - [x] 8. Guard Stufe 2 (Accessibility, Device-Admin), Gerätetest offen
 - [x] 9. Wach-Check und Früh-wach-Abschaltung
 - [x] 10. Standortprüfung
-- [ ] 11. ADB-Schnittstelle + Skript + Doku
+- [x] 11. ADB-Schnittstelle + Skript + Doku
 - [ ] 12. Setup-Assistent, Probealarm, Akku-Warnung
 - [ ] 13. Statistik/Streak, Widget, Backup/Export
 - [ ] 14. README-Feinschliff, Release-Workflows, Keystore

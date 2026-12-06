@@ -133,6 +133,13 @@ class RingingController @Inject constructor(
         transition.outcome == Outcome.WakeCheckPassed
     }
 
+    // Notausgang über ADB: beendet jeden laufenden Vorgang, zählt wie der Master-Code
+    suspend fun stopActive(): Boolean = mutex.withLock {
+        val run = runStore.activeRun.value?.takeUnless { it.isFinished } ?: return false
+        finish(run.copy(phase = RunPhase.Finished(now()), endedByMaster = true))
+        true
+    }
+
     // Nur für Probealarme. Echte Alarme lassen sich nicht abbrechen.
     suspend fun cancelTrial() {
         mutex.withLock {

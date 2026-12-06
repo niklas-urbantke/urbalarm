@@ -87,6 +87,8 @@ Vorhanden:
   Haversine-Entfernung); `domain/usecase/HomeLocationEditor` (Sperrfrist beachten)
 - `location`: `CurrentLocationProvider` (LocationManager, ohne Play Services), `AddressGeocoder`,
   `LocationGate` (Prüfung zur Weckzeit, genutzt von `AlarmReceiver` und `BootReceiver`)
+- `adb`: `AdbCommandParser` (reines Kotlin, getestet), `AdbCommandHandler` (führt aus, umgeht die
+  Sperrfrist), `AdbCommandProvider` (exportiert, nur Shell- und Root-UID), `AdbEntryPoint`
 - `guard`: `RelaunchGuard` (holt den Klingel-Bildschirm zurück), `OverlayAnchor` (1-Pixel-Overlay,
   nötig für Activity-Starts aus dem Hintergrund ab Android 15), `RingingScreenTracker`,
   `VolumeGuard`, `LockdownAccessibilityService` (Sperre Stufe 2, Regeln in `LockdownPolicy`,
