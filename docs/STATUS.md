@@ -25,8 +25,11 @@ Phase 2 (Codes) abgeschlossen. Als Nächstes: Phase 3, Scanner mit Bildschirm-Er
 
 ## Offene Punkte
 
-- PDF-Export auf dem echten Gerät prüfen. Robolectric kann `PdfDocument` nicht ausführen, deshalb
-  gibt es dafür keinen Unit-Test.
+- Der PDF-Export ist auf dem Motorola Signature geprüft (2026-12-06): Layout korrekt, alle Codes
+  inkl. Master per `zbarimg` lesbar. Einen Unit-Test gibt es dafür nicht, weil Robolectric
+  `PdfDocument` nicht ausführen kann.
+- Auf dem Testgerät sind die Test-Orte "Küche" und "Bad" angelegt, das Test-PDF liegt in
+  `Download/urbalarm-codes.pdf`. Vor dem echten Einsatz neu erzeugen oder löschen.
 - In Phase 4: Löschen und Neuerzeugen von Codes in der Sperrfrist sperren. Sonst könnte man abends
   einfach Orte löschen und den Alarm so verkürzen.
 - Die Orte des Nutzers: Küche, Wohnzimmer, Bad, Balkon (auch als Vorschläge im Dialog hinterlegt).
