@@ -20,6 +20,8 @@ internal object Palette {
     val Alarm = Color(0xFFFF3D00)
     val AlarmDeep = Color(0xFF4A1200)
     val Calm = Color(0xFF2E7D32)
+    // Helleres Grün für Text und Symbole auf dunklem Grund
+    val CalmBright = Color(0xFF66BB6A)
     val CalmDeep = Color(0xFF0E2A10)
 
     val Error = Color(0xFFFF6B6B)

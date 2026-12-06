@@ -38,6 +38,7 @@ internal data class ActiveRunRecord(
     val isTrial: Boolean,
     val neverFirst: Set<String>,
     val snapshot: SnapshotRecord,
+    val restarts: Int = 0,
 )
 
 @Serializable
@@ -82,6 +83,7 @@ internal object RunRecords {
         isTrial = run.isTrial,
         neverFirst = run.neverFirst,
         snapshot = toRecord(run.snapshot),
+        restarts = run.restarts,
     )
 
     fun fromRecord(record: ActiveRunRecord) = ActiveRun(
@@ -106,6 +108,7 @@ internal object RunRecords {
         isTrial = record.isTrial,
         neverFirst = record.neverFirst,
         snapshot = fromRecord(record.snapshot),
+        restarts = record.restarts,
     )
 
     fun toRecord(snapshot: RunSnapshot) = SnapshotRecord(

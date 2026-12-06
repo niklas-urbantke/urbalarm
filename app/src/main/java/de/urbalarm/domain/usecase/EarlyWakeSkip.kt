@@ -10,12 +10,14 @@ import javax.inject.Inject
 class EarlyWakeSkip @Inject constructor(
     private val alarms: AlarmRepository,
     private val time: TimeSource,
+    private val recorder: MorningRecorder,
 ) {
 
     suspend fun skip(alarmId: Long): Boolean {
         val alarm = alarms.getAlarm(alarmId) ?: return false
         val updated = EarlyWakePolicy.skipped(alarm, time.now()) ?: return false
         alarms.save(updated)
+        recorder.recordEarlyWake(alarmId, time.now().toInstant())
         return true
     }
 }

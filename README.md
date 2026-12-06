@@ -8,9 +8,9 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 
 ## Screenshots
 
-| Alarme | Alarm in der Sperrfrist | Codes | QR-Code anzeigen |
+| Alarme | Alarm in der Sperrfrist | Codes | Statistik |
 |---|---|---|---|
-| <img src="docs/screenshots/07_alarm_list.png" width="200" alt="Alarmliste mit Countdown und Sperrfrist-Hinweis"> | <img src="docs/screenshots/08_alarm_editor_locked.png" width="200" alt="Alarm-Editor während der Sperrfrist"> | <img src="docs/screenshots/02_codes_list.png" width="200" alt="Liste der Orte mit QR-Codes und Master-Code"> | <img src="docs/screenshots/04_codes_show_qr.png" width="200" alt="Großansicht eines QR-Codes"> |
+| <img src="docs/screenshots/07_alarm_list.png" width="200" alt="Alarmliste mit Countdown und Sperrfrist-Hinweis"> | <img src="docs/screenshots/08_alarm_editor_locked.png" width="200" alt="Alarm-Editor während der Sperrfrist"> | <img src="docs/screenshots/02_codes_list.png" width="200" alt="Liste der Orte mit QR-Codes und Master-Code"> | <img src="docs/screenshots/16_stats.png" width="200" alt="Statistik mit Serie und letzten Morgen"> |
 
 | Es klingelt | Cooldown | Wach-Check | Einrichtung |
 |---|---|---|---|
@@ -41,6 +41,8 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
   über die Einstellungen. Ein Geräteadministrator verhindert die Deinstallation.
 - Einrichtungsassistent beim ersten Start: alle Erlaubnisse und Schutzfunktionen als Checkliste mit
   direktem Sprung in die passende Einstellung, dazu der Probealarm.
+- Statistik: aktuelle und beste Serie ohne Notausgang, durchschnittliche Zeit bis wach,
+  Strafcodes und die letzten Morgen.
 - Abendliche Erinnerung ans Laden, wenn der Akku vor einem Alarm unter 30 % liegt.
 - Unterwegs: Ist man zur Weckzeit sicher mehr als 1 km von zu Hause entfernt, fällt der Alarm aus.
   Zuhause wird per Standort oder Adresse festgelegt. Bei fehlendem, ungenauem oder vorgetäuschtem

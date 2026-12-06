@@ -267,4 +267,21 @@
     <string name="setup_finish">Fertig</string>
     <string name="setup_open_hint">Alle Erlaubnisse und Schutzfunktionen auf einen Blick, mit Probealarm.</string>
     <string name="setup_open">Einrichtung öffnen</string>
+
+    <!-- Statistik -->
+    <string name="stats_current_streak">Aktuelle Serie</string>
+    <string name="stats_best_streak">Beste Serie</string>
+    <string name="stats_average_duration">Bis wach im Schnitt</string>
+    <string name="stats_total_penalties">Strafcodes gesamt</string>
+    <string name="stats_no_value">-</string>
+    <string name="stats_recent">Letzte Morgen</string>
+    <string name="stats_duration" tools:ignore="PluralsCandidate">%1$d:%2$02d min</string>
+    <string name="stats_outcome_completed">Geschafft</string>
+    <string name="stats_outcome_emergency">Notausgang</string>
+    <string name="stats_outcome_early">Früh wach</string>
+    <string name="stats_outcome_away">Unterwegs</string>
+    <plurals name="stats_penalties">
+        <item quantity="one">%1$d Strafcode</item>
+        <item quantity="other">%1$d Strafcodes</item>
+    </plurals>
 </resources>

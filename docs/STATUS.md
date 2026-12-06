@@ -22,7 +22,9 @@ geprüft.
 Phase 12 abgeschlossen: Einrichtungsassistent (erscheint beim ersten Start, sonst über
 Einstellungen, „Einrichtung öffnen“), Akku-Ausnahme, abendliche Akku-Warnung zu Beginn der
 Sperrfrist (mindestens 8 h vor dem Alarm, unter 30 % ohne Laden). Assistent am Gerät geprüft,
-die Akku-Warnung noch nicht. Als Nächstes: Phase 13, Statistik und Streak, Widget, Backup.
+die Akku-Warnung noch nicht. 
+Phase 13 zu einem Drittel: Statistik mit Serie fertig (jeder Morgen wird festgehalten, auch
+früh wach und unterwegs). Als Nächstes: Widget, danach Backup.
 
 ## Phasen
 

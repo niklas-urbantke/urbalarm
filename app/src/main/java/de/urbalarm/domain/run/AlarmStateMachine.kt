@@ -110,6 +110,7 @@ class AlarmStateMachine(
             phase = RunPhase.Ringing,
             penaltiesAdded = 0,
             stepsAtLastScan = null,
+            restarts = run.restarts + 1,
         )
         return Transition(restarted, Outcome.Restarted)
     }

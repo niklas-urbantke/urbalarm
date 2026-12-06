@@ -17,6 +17,7 @@ import de.urbalarm.domain.run.RunPhase
 import de.urbalarm.domain.scan.ScanResult
 import de.urbalarm.domain.scan.ScanValidator
 import de.urbalarm.domain.time.TimeSource
+import de.urbalarm.domain.usecase.MorningRecorder
 import de.urbalarm.scanner.liveness.CalibrationStore
 import de.urbalarm.scanner.liveness.LivenessEvaluator
 import de.urbalarm.scanner.liveness.LivenessSample
@@ -49,6 +50,7 @@ class RingingController @Inject constructor(
     private val stepCounter: StepCounter,
     private val time: TimeSource,
     private val machine: AlarmStateMachine,
+    private val recorder: MorningRecorder,
 ) {
 
     val activeRun: StateFlow<ActiveRun?> = runStore.activeRun
@@ -191,6 +193,7 @@ class RingingController @Inject constructor(
         phaseJob?.cancel()
         stepCounter.stop()
         runStore.save(run)
+        recorder.recordRun(run, now())
         disableIfOneShot(run)
         // Kurz stehen lassen, damit der Bildschirm "Geschafft" zeigen kann
         scope.launch {

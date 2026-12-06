@@ -10,6 +10,7 @@ import de.urbalarm.domain.repository.AlarmRepository
 import de.urbalarm.domain.repository.RunPreferences
 import de.urbalarm.domain.schedule.WatchdogPolicy
 import de.urbalarm.domain.time.TimeSource
+import de.urbalarm.domain.usecase.MorningRecorder
 import de.urbalarm.location.LocationGate
 import de.urbalarm.ui.ringing.RingingActivity
 import kotlinx.coroutines.CoroutineScope
@@ -26,6 +27,7 @@ class AlarmReceiver : BroadcastReceiver() {
     @Inject lateinit var alarms: AlarmRepository
     @Inject lateinit var locationGate: LocationGate
     @Inject lateinit var time: TimeSource
+    @Inject lateinit var recorder: MorningRecorder
     @Inject @ApplicationScope lateinit var scope: CoroutineScope
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -45,7 +47,7 @@ class AlarmReceiver : BroadcastReceiver() {
                 if (!isStillDue(alarmId, expectedAt)) return@launch
                 if (WatchdogPolicy.shouldStart(hasUnfinished, runPreferences.lastAlarmHandledAtMillis(), expectedAt)) {
                     Log.w(LOG_TAG, "Wächter startet Alarm $alarmId, der normale Alarm kam nicht")
-                    if (!skipBecauseAway() && controller.startRun(alarmId)) openRingingScreen(context)
+                    if (!skipBecauseAway(alarmId) && controller.startRun(alarmId)) openRingingScreen(context)
                 }
             } finally {
                 pending.finish()
@@ -61,9 +63,11 @@ class AlarmReceiver : BroadcastReceiver() {
     }.getOrDefault(true)
 
     // Weit weg von zu Hause: Termin gilt als erledigt, damit Wächter und Neustart nichts nachholen
-    private suspend fun skipBecauseAway(): Boolean {
+    private suspend fun skipBecauseAway(alarmId: Long): Boolean {
         if (!locationGate.shouldSkip()) return false
-        runPreferences.setLastAlarmHandledAtMillis(time.now().toInstant().toEpochMilli())
+        val now = time.now().toInstant()
+        runPreferences.setLastAlarmHandledAtMillis(now.toEpochMilli())
+        recorder.recordAway(alarmId, now)
         return true
     }
 
@@ -74,7 +78,7 @@ class AlarmReceiver : BroadcastReceiver() {
         val pending = goAsync()
         scope.launch {
             try {
-                val skippedAway = !isTrial && skipBecauseAway()
+                val skippedAway = !isTrial && skipBecauseAway(alarmId)
                 val started = !skippedAway && controller.startRun(alarmId, isTrial)
                 Log.i(LOG_TAG, "Alarm $alarmId fällig, Weckvorgang gestartet: $started")
                 if (started) openRingingScreen(context)

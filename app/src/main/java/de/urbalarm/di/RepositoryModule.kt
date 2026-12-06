@@ -9,12 +9,14 @@ import de.urbalarm.data.prefs.DataStoreMasterCodeRepository
 import de.urbalarm.data.prefs.DataStoreSetupPreferences
 import de.urbalarm.data.repository.RoomAlarmRepository
 import de.urbalarm.data.repository.RoomCalibrationStore
+import de.urbalarm.data.repository.RoomMorningRepository
 import de.urbalarm.data.time.SystemTimeSource
 import de.urbalarm.domain.repository.AlarmRepository
 import de.urbalarm.domain.repository.HomeLocationRepository
 import de.urbalarm.domain.time.TimeSource
 import de.urbalarm.data.repository.RoomStationRepository
 import de.urbalarm.domain.repository.MasterCodeRepository
+import de.urbalarm.domain.repository.MorningRepository
 import de.urbalarm.domain.repository.SetupPreferences
 import de.urbalarm.domain.repository.StationRepository
 import de.urbalarm.scanner.liveness.CalibrationStore
@@ -43,6 +45,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindSetupPreferences(impl: DataStoreSetupPreferences): SetupPreferences
+
+    @Binds
+    @Singleton
+    abstract fun bindMorningRepository(impl: RoomMorningRepository): MorningRepository
 
     @Binds
     @Singleton

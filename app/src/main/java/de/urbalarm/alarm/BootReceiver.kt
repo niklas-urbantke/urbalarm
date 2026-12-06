@@ -9,6 +9,7 @@ import de.urbalarm.di.ApplicationScope
 import de.urbalarm.domain.repository.RunPreferences
 import de.urbalarm.domain.repository.ScheduleMirror
 import de.urbalarm.domain.time.TimeSource
+import de.urbalarm.domain.usecase.MorningRecorder
 import de.urbalarm.location.LocationGate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -28,6 +29,7 @@ class BootReceiver : BroadcastReceiver() {
     @Inject lateinit var unlockState: DeviceUnlockState
     @Inject lateinit var time: TimeSource
     @Inject lateinit var locationGate: LocationGate
+    @Inject lateinit var recorder: MorningRecorder
     @Inject @ApplicationScope lateinit var scope: CoroutineScope
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -65,6 +67,7 @@ class BootReceiver : BroadcastReceiver() {
             ?: return
         if (locationGate.shouldSkip()) {
             runPreferences.setLastAlarmHandledAtMillis(now)
+            recorder.recordAway(missed.alarmId, time.now().toInstant())
             return
         }
         Log.i(LOG_TAG, "Verpassten Alarm ${missed.alarmId} nach dem Neustart nachgeholt")

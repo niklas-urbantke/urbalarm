@@ -23,6 +23,8 @@ data class ActiveRun(
     // Stand von Orten, Master-Code und Ton beim Start. Scans werden nur hiergegen geprüft, damit
     // spätere Änderungen nichts bewirken und alles auch vor dem ersten Entsperren funktioniert.
     val snapshot: RunSnapshot = RunSnapshot(),
+    // Neustarts durch verpassten Wach-Check, für die Statistik
+    val restarts: Int = 0,
 ) {
     val currentTarget: String? get() = route.getOrNull(position)
     val scannedCount: Int get() = position
