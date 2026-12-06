@@ -15,7 +15,7 @@ Updates erhalten).
 
 Wichtig: v0.1.0 auf GitHub enthält noch den Fehler, dass jeder Scan als „zu ungenau“ abgelehnt
 wird (Belichtungssperre greift auf dem Motorola nicht). Behoben in 0.1.1 (siehe DECISIONS.md),
-am Gerät bestätigt. 0.1.1 ist lokal committet, Push und Release stehen aus.
+am Gerät bestätigt. 0.1.1 auf GitHub und Forgejo gepusht, Release v0.1.1 auf GitHub.
 
 ## Phasen
 
