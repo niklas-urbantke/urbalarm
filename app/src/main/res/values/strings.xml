@@ -22,6 +22,7 @@
     <string name="action_delete">Löschen</string>
     <string name="action_close">Schließen</string>
     <string name="action_more">Weitere Aktionen</string>
+    <string name="action_back">Zurück</string>
 
     <!-- Codes -->
     <string name="codes_add">Ort hinzufügen</string>
@@ -42,6 +43,8 @@
     <string name="codes_master_regenerate_title">Master-Code neu erzeugen?</string>
     <string name="codes_master_regenerate_message">Der alte Master-Code wird sofort ungültig. Drucke den neuen aus, bevor der nächste Alarm klingelt.</string>
     <string name="codes_export">Als PDF drucken</string>
+    <string name="codes_test_scanner">Scanner testen</string>
+    <string name="codes_calibrate">Codes kalibrieren</string>
     <string name="codes_export_file_name">urbalarm-codes.pdf</string>
     <string name="codes_export_success">PDF gespeichert</string>
     <string name="codes_export_failed">PDF konnte nicht gespeichert werden</string>
@@ -62,4 +65,31 @@
     <string name="print_master_title">Master-Code</string>
     <string name="print_master_hint">urbalarm: Notausgang</string>
     <string name="print_master_explanation">Dieser Code beendet jeden laufenden Alarm sofort. Verstecke ihn getrennt von den anderen Codes an einem schwer erreichbaren Ort, zum Beispiel im Keller oder bei Freunden. Die Nutzung wird in der Statistik vermerkt und beendet deine Serie. Wenn du ihn neu erzeugst, ist dieser Ausdruck wertlos.</string>
+
+    <!-- Scanner -->
+    <string name="scanner_title_test">Scanner testen</string>
+    <string name="scanner_title_calibrate">Codes kalibrieren</string>
+    <string name="scanner_searching">Code in den Rahmen halten</string>
+    <string name="scanner_searching_hint">Etwa 20 cm Abstand, die Taschenlampe blitzt kurz auf.</string>
+    <string name="scanner_checking">%1$s erkannt, prüfe …</string>
+    <string name="scanner_checking_hint">Handy ruhig halten, die Lampe geht kurz an.</string>
+    <string name="scanner_accepted">%1$s bestätigt</string>
+    <string name="scanner_screen_rejected">Das sieht nach einem Bildschirm aus</string>
+    <string name="scanner_screen_rejected_hint">Nur gedruckte Codes zählen. Abfotografierte Codes auf einem anderen Gerät werden abgelehnt.</string>
+    <string name="scanner_too_far">Nicht eindeutig, bitte näher ran</string>
+    <string name="scanner_too_far_hint">Die Lampe hatte kaum Wirkung. Geh näher an den Code und halte ihn mittig im Rahmen.</string>
+    <string name="scanner_calibrated">%1$s kalibriert</string>
+    <string name="scanner_calibration_rejected">Messung taugt nicht als Referenz</string>
+    <string name="scanner_calibration_rejected_hint">Scanne den gedruckten Code aus etwa 20 cm Entfernung an seinem festen Platz.</string>
+    <string name="scanner_no_torch">%1$s erkannt, ohne Bildschirm-Prüfung</string>
+    <string name="scanner_no_torch_hint">Dieses Gerät hat keine Taschenlampe, die Prüfung auf abfotografierte Codes entfällt.</string>
+    <string name="scanner_outdated">Alter Ausdruck von %1$s</string>
+    <string name="scanner_outdated_hint">Dieser Code wurde neu erzeugt. Drucke den aktuellen aus und tausche ihn aus.</string>
+    <string name="scanner_unknown">Unbekannter urbalarm-Code</string>
+    <string name="scanner_foreign">Kein urbalarm-Code</string>
+    <string name="scanner_diagnostics">Messwerte: Weiß +%1$.0f, Schwarz +%2$.0f, Kontrast %3$.2f, Struktur %4$.3f</string>
+    <string name="scanner_calibration_progress">Kalibriert</string>
+    <string name="scanner_permission_title">Kamera nicht freigegeben</string>
+    <string name="scanner_permission_message">Ohne Kamera kann urbalarm die Codes in deiner Wohnung nicht scannen.</string>
+    <string name="scanner_permission_button">Kamera freigeben</string>
 </resources>

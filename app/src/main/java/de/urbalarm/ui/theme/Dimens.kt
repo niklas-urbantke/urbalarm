@@ -27,6 +27,7 @@ object Dimens {
     val qrPreviewSize = 240.dp
     val qrThumbnailSize = 56.dp
     val scannerFrameSize = 260.dp
+    val scannerFrameRadius = 24.dp
     val borderThin = 1.dp
     val borderThick = 3.dp
 }

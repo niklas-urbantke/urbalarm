@@ -2,6 +2,20 @@
 
 Ergänzungen und Abweichungen gegenüber `docs/PLAN.md`, neueste oben.
 
+## 2026-12-06: Bildschirm-Erkennung über den Reflexionskontrast
+Statt drei getrennter Detektoren (Taschenlampe, Moiré, Glanz) gibt es zwei Signale:
+1. Reflexionstest: Belichtung und Weißabgleich einfrieren, je ein Bild ohne und mit Lampe.
+   Papier: Weiß wird viel heller, Schwarz kaum (Kontrastverhältnis nahe 1). Display: Die
+   Glasscheibe spiegelt überall gleich, Schwarz und Weiß werden gleich viel heller (Verhältnis
+   nahe 0). Ein Glanzfleck senkt genau dieses Verhältnis, ein eigener Glanz-Detektor ist daher
+   unnötig. Helle und dunkle Module werden pro Bild per Otsu getrennt, leichtes Verwackeln stört
+   so nicht.
+2. Feinstruktur der weißen Flächen (Pixelraster, Moiré).
+Wirkt die Lampe kaum (zu weit weg, selbstleuchtendes Display), ist das Ergebnis "unklar" und
+zählt nie als bestanden. Kalibrierung pro Ausdruck verschiebt die Grenzwerte, aber nie unter feste
+Untergrenzen. Grenze der Methode: Ein Ausdruck neben dem Bett besteht den Test, dagegen hilft die
+Schrittzähler-Pflicht (Phase 6).
+
 ## 2026-12-06: compileSdk 37.2, targetSdk 36
 Die aktuellen AndroidX-Bibliotheken (Compose BOM 2026.12, core-ktx 1.19) verlangen compileSdk 37.1
 oder neuer. targetSdk bleibt auf 36, bis die Verhaltensänderungen von Android 17 geprüft sind.

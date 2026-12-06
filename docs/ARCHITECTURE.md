@@ -50,6 +50,14 @@ Vorhanden:
 - `qr`: `QrPayloadCodec` (Format `urbalarm:<id>:<secret>`, Master-id `master`),
   `QrBitmapRenderer` (ZXing), `PrintSheetExporter` (A4-PDF, zwei Orte pro Seite, Master-Code
   auf eigener Seite), `PrintSheetStyle` (Maße und Farben des Ausdrucks)
+- `domain/scan`: `ScanValidator` (Rohtext -> Ort, Master, alter Ausdruck, unbekannt, fremd)
+- `scanner`: `ScannerEngine` (ImageAnalysis-Analyzer: ML Kit erkennt den Code, danach Messung
+  ohne und mit Lampe), `ExposureLock` (AE/AWB-Lock über Camera2-Interop), `LumaExtractor`
+  (QR-Bereich aus der Y-Ebene), `ScannerListener` (Schnittstelle zum ViewModel)
+- `scanner/liveness` (reines Kotlin, unit-getestet): `LumaPatch`, `LumaStats` (Otsu, Textur),
+  `LivenessMeasurement`, `LivenessThresholds` (Standard und kalibriert), `LivenessEvaluator`,
+  `CalibrationStore` (Interface, Room-Implementierung in `data/repository`)
+- `ui/screens/scanner`: Scanner im Test- und Kalibriermodus, Route `scanner/{mode}`
 - `ui/screens/codes`: `CodesScreen` (ViewModel-Anbindung), `CodesContent` (zustandslos,
   für Screenshots), Karten, Dialoge, `CodesViewModel`
 

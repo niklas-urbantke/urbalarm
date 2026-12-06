@@ -4,13 +4,16 @@ Stand: 2026-12-06
 
 ## Aktuelle Phase
 
-Phase 2 (Codes) abgeschlossen. Als Nächstes: Phase 3, Scanner mit Bildschirm-Erkennung.
+Phase 3 (Scanner + Bildschirm-Erkennung) umgesetzt, der Praxistest auf dem Gerät steht noch aus:
+gedruckten Code und abfotografierten Code auf einem zweiten Bildschirm scannen, Messwerte
+vergleichen (`adb logcat -s urbalarm.scan`), Grenzwerte in `LivenessThresholds` bei Bedarf
+anpassen. Danach Phase 4, Alarme.
 
 ## Phasen
 
 - [x] 1. Gerüst: Git, Gradle, Theme, Navigation, CLAUDE.md, docs, Roborazzi-Screenshots
 - [x] 2. Codes: anlegen, umbenennen, neu erzeugen, QR-Anzeige, PDF-Export inkl. Master-Code
-- [ ] 3. Scanner + Bildschirm-Erkennung inkl. Kalibrierung
+- [~] 3. Scanner + Bildschirm-Erkennung inkl. Kalibrierung (Code fertig, Praxistest offen)
 - [ ] 4. Alarme: Liste, Editor, Planung, Sperrfrist-Regeln
 - [ ] 5. Klingeln: Receiver, Foreground Service, Full-Screen-Activity, Lautsprecher-Zwang
 - [ ] 6. Zustandsmaschine mit Route, Cooldown, Strafcodes, Schritten, Master-Code

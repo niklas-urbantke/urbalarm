@@ -12,10 +12,11 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.urbalarm.R
+import de.urbalarm.ui.screens.scanner.ScannerMode
 
 // Verbindet den Codes-Tab mit dem ViewModel. Die eigentliche Oberfläche steckt in CodesContent.
 @Composable
-fun CodesScreen(viewModel: CodesViewModel = hiltViewModel()) {
+fun CodesScreen(onOpenScanner: (ScannerMode) -> Unit, viewModel: CodesViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val resources = LocalResources.current
@@ -45,6 +46,8 @@ fun CodesScreen(viewModel: CodesViewModel = hiltViewModel()) {
             onDelete = viewModel::deleteStation,
             onRegenerateMaster = viewModel::regenerateMaster,
             onExport = { exportLauncher.launch(exportFileName) },
+            onTestScanner = { onOpenScanner(ScannerMode.Test) },
+            onCalibrate = { onOpenScanner(ScannerMode.Calibrate) },
         ),
     )
 }

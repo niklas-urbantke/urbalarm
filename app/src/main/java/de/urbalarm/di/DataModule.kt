@@ -11,6 +11,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import de.urbalarm.data.db.AppDatabase
+import de.urbalarm.data.db.CalibrationDao
 import de.urbalarm.data.db.StationDao
 import de.urbalarm.domain.security.SecretGenerator
 import de.urbalarm.domain.security.SecureRandomSecretGenerator
@@ -29,6 +30,9 @@ object DataModule {
 
     @Provides
     fun provideStationDao(db: AppDatabase): StationDao = db.stationDao()
+
+    @Provides
+    fun provideCalibrationDao(db: AppDatabase): CalibrationDao = db.calibrationDao()
 
     @Provides
     @Singleton

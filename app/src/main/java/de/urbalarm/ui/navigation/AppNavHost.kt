@@ -18,6 +18,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import de.urbalarm.ui.screens.scanner.ScannerScreen
+import de.urbalarm.ui.screens.scanner.ScannerViewModel
 import de.urbalarm.ui.screens.alarms.AlarmListScreen
 import de.urbalarm.ui.screens.codes.CodesScreen
 import de.urbalarm.ui.screens.settings.SettingsScreen
@@ -26,8 +30,11 @@ import de.urbalarm.ui.screens.stats.StatsScreen
 @Composable
 fun AppNavHost(navController: NavHostController = rememberNavController()) {
     // Die Statusleiste übernehmen die einzelnen Screens über ihre TopAppBar
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val isTopLevel = TopLevelDestination.entries.any { it.route == backStackEntry?.destination?.route }
+
     Scaffold(
-        bottomBar = { AppBottomBar(navController) },
+        bottomBar = { if (isTopLevel) AppBottomBar(navController) },
         contentWindowInsets = WindowInsets(0),
     ) { innerPadding ->
         NavHost(
@@ -36,9 +43,17 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             modifier = Modifier.padding(innerPadding),
         ) {
             composable(TopLevelDestination.Alarms.route) { AlarmListScreen() }
-            composable(TopLevelDestination.Codes.route) { CodesScreen() }
+            composable(TopLevelDestination.Codes.route) {
+                CodesScreen(onOpenScanner = { mode -> navController.navigate(AppRoutes.scanner(mode)) })
+            }
             composable(TopLevelDestination.Stats.route) { StatsScreen() }
             composable(TopLevelDestination.Settings.route) { SettingsScreen() }
+            composable(
+                route = AppRoutes.SCANNER_PATTERN,
+                arguments = listOf(navArgument(ScannerViewModel.ARG_MODE) { type = NavType.StringType }),
+            ) {
+                ScannerScreen(onBack = { navController.popBackStack() })
+            }
         }
     }
 }

@@ -9,6 +9,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,6 +36,8 @@ data class CodesActions(
     val onDelete: (id: String) -> Unit = {},
     val onRegenerateMaster: () -> Unit = {},
     val onExport: () -> Unit = {},
+    val onTestScanner: () -> Unit = {},
+    val onCalibrate: () -> Unit = {},
 )
 
 @Composable
@@ -49,6 +53,12 @@ fun CodesContent(
         title = stringResource(R.string.nav_codes),
         snackbarHostState = snackbarHostState,
         actions = {
+            IconButton(onClick = actions.onTestScanner, enabled = state.stations.isNotEmpty()) {
+                Icon(Icons.Outlined.QrCodeScanner, contentDescription = stringResource(R.string.codes_test_scanner))
+            }
+            IconButton(onClick = actions.onCalibrate, enabled = state.stations.isNotEmpty()) {
+                Icon(Icons.Outlined.Tune, contentDescription = stringResource(R.string.codes_calibrate))
+            }
             IconButton(onClick = actions.onExport, enabled = state.canExport) {
                 Icon(Icons.Outlined.Print, contentDescription = stringResource(R.string.codes_export))
             }
