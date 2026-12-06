@@ -11,10 +11,55 @@
     <!-- Leere Zustände -->
     <string name="alarms_empty_title">Noch keine Alarme</string>
     <string name="alarms_empty_message">Lege einen Alarm an. Er lässt sich nur ausschalten, indem du alle Codes in deiner Wohnung scannst.</string>
-    <string name="codes_empty_title">Noch keine Codes</string>
-    <string name="codes_empty_message">Lege mindestens zwei Orte an, zum Beispiel Bad und Küche, und drucke die QR-Codes aus.</string>
     <string name="stats_empty_title">Noch keine Daten</string>
     <string name="stats_empty_message">Nach dem ersten Morgen siehst du hier, wie lange du gebraucht hast.</string>
     <string name="settings_empty_title">Einstellungen</string>
     <string name="settings_empty_message">Hier folgen Berechtigungen, Sperre, Standort und Backup.</string>
+
+    <!-- Allgemeine Aktionen -->
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_more">Weitere Aktionen</string>
+
+    <!-- Codes -->
+    <string name="codes_add">Ort hinzufügen</string>
+    <string name="codes_add_title">Neuer Ort</string>
+    <string name="codes_rename_title">Ort umbenennen</string>
+    <string name="codes_name_label">Name des Ortes</string>
+    <string name="codes_section_stations">Orte (%1$d)</string>
+    <string name="codes_menu_show">Code anzeigen</string>
+    <string name="codes_menu_rename">Umbenennen</string>
+    <string name="codes_menu_regenerate">Neu erzeugen</string>
+    <string name="codes_regenerate_title">Code für %1$s neu erzeugen?</string>
+    <string name="codes_regenerate_message">Der bisherige Ausdruck funktioniert danach nicht mehr. Drucke den neuen Code aus und tausche ihn aus.</string>
+    <string name="codes_regenerate_confirm">Neu erzeugen</string>
+    <string name="codes_delete_title">%1$s löschen?</string>
+    <string name="codes_delete_message">Der Ort wird bei künftigen Alarmen nicht mehr abgefragt.</string>
+    <string name="codes_master_title">Master-Code</string>
+    <string name="codes_master_description">Beendet jeden Alarm sofort. Drucke ihn aus und verstecke ihn an einem schwer erreichbaren Ort. Jede Nutzung beendet deine Serie.</string>
+    <string name="codes_master_regenerate_title">Master-Code neu erzeugen?</string>
+    <string name="codes_master_regenerate_message">Der alte Master-Code wird sofort ungültig. Drucke den neuen aus, bevor der nächste Alarm klingelt.</string>
+    <string name="codes_export">Als PDF drucken</string>
+    <string name="codes_export_file_name">urbalarm-codes.pdf</string>
+    <string name="codes_export_success">PDF gespeichert</string>
+    <string name="codes_export_failed">PDF konnte nicht gespeichert werden</string>
+    <plurals name="codes_minimum_hint">
+        <item quantity="one">Lege noch einen Ort an. Für einen Alarm brauchst du mindestens zwei.</item>
+        <item quantity="other">Lege noch %1$d Orte an. Für einen Alarm brauchst du mindestens zwei.</item>
+    </plurals>
+    <string-array name="station_suggestions">
+        <item>Küche</item>
+        <item>Wohnzimmer</item>
+        <item>Bad</item>
+        <item>Balkon</item>
+        <item>Flur</item>
+    </string-array>
+
+    <!-- Druckvorlage -->
+    <string name="print_station_hint">urbalarm: diesen Code beim Wecken scannen</string>
+    <string name="print_master_title">Master-Code</string>
+    <string name="print_master_hint">urbalarm: Notausgang</string>
+    <string name="print_master_explanation">Dieser Code beendet jeden laufenden Alarm sofort. Verstecke ihn getrennt von den anderen Codes an einem schwer erreichbaren Ort, zum Beispiel im Keller oder bei Freunden. Die Nutzung wird in der Statistik vermerkt und beendet deine Serie. Wenn du ihn neu erzeugst, ist dieser Ausdruck wertlos.</string>
 </resources>

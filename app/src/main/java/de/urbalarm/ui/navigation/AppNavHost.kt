@@ -1,5 +1,6 @@
 package de.urbalarm.ui.navigation
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -24,8 +25,10 @@ import de.urbalarm.ui.screens.stats.StatsScreen
 
 @Composable
 fun AppNavHost(navController: NavHostController = rememberNavController()) {
+    // Die Statusleiste übernehmen die einzelnen Screens über ihre TopAppBar
     Scaffold(
         bottomBar = { AppBottomBar(navController) },
+        contentWindowInsets = WindowInsets(0),
     ) { innerPadding ->
         NavHost(
             navController = navController,

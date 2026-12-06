@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- aapt2 findet das adaptive Icon ohne den v26-Qualifier nicht, obwohl minSdk 33 ist -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="src/main/res/mipmap-anydpi-v26" />
+    </issue>
+    <!-- Kotlin bleibt bewusst auf 2.4.x, siehe docs/DECISIONS.md -->
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <issue id="GradleDependency" severity="informational" />
+</lint>

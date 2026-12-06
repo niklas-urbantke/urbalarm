@@ -8,9 +8,16 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 
 ## Screenshots
 
-| Alarme |
-|---|
-| <img src="docs/screenshots/01_alarms_empty.png" width="260" alt="Alarmliste ohne Einträge"> |
+| Codes | QR-Code anzeigen | Zu wenige Orte | Alarme |
+|---|---|---|---|
+| <img src="docs/screenshots/02_codes_list.png" width="200" alt="Liste der Orte mit QR-Codes und Master-Code"> | <img src="docs/screenshots/04_codes_show_qr.png" width="200" alt="Großansicht eines QR-Codes"> | <img src="docs/screenshots/03_codes_too_few.png" width="200" alt="Hinweis, dass mindestens zwei Orte nötig sind"> | <img src="docs/screenshots/01_alarms_empty.png" width="200" alt="Alarmliste ohne Einträge"> |
+
+## Bereits umgesetzt
+
+- Orte anlegen, umbenennen, löschen. Jeder Ort bekommt einen QR-Code mit zufälligem 128-Bit-Geheimnis.
+- Codes neu erzeugen: Der alte Ausdruck ist danach wertlos, zum Beispiel wenn jemand ihn abfotografiert hat.
+- Master-Code als Notausgang, getrennt neu erzeugbar.
+- Export als druckfertiges A4-PDF: zwei Orte pro Seite mit Schnittlinie, der Master-Code auf einer eigenen Seite.
 
 ## Geplanter Funktionsumfang
 

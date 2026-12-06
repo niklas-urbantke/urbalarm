@@ -4,12 +4,12 @@ Stand: 2026-12-06
 
 ## Aktuelle Phase
 
-Phase 1 (Gerüst) abgeschlossen. Als Nächstes: Phase 2, Codes verwalten und drucken.
+Phase 2 (Codes) abgeschlossen. Als Nächstes: Phase 3, Scanner mit Bildschirm-Erkennung.
 
 ## Phasen
 
 - [x] 1. Gerüst: Git, Gradle, Theme, Navigation, CLAUDE.md, docs, Roborazzi-Screenshots
-- [ ] 2. Codes: anlegen, umbenennen, neu erzeugen, QR-Anzeige, PDF-Export inkl. Master-Code
+- [x] 2. Codes: anlegen, umbenennen, neu erzeugen, QR-Anzeige, PDF-Export inkl. Master-Code
 - [ ] 3. Scanner + Bildschirm-Erkennung inkl. Kalibrierung
 - [ ] 4. Alarme: Liste, Editor, Planung, Sperrfrist-Regeln
 - [ ] 5. Klingeln: Receiver, Foreground Service, Full-Screen-Activity, Lautsprecher-Zwang
@@ -24,6 +24,12 @@ Phase 1 (Gerüst) abgeschlossen. Als Nächstes: Phase 2, Codes verwalten und dru
 - [ ] 14. README-Feinschliff, Release-Workflows, Keystore
 
 ## Offene Punkte
+
+- PDF-Export auf dem echten Gerät prüfen. Robolectric kann `PdfDocument` nicht ausführen, deshalb
+  gibt es dafür keinen Unit-Test.
+- In Phase 4: Löschen und Neuerzeugen von Codes in der Sperrfrist sperren. Sonst könnte man abends
+  einfach Orte löschen und den Alarm so verkürzen.
+- Die Orte des Nutzers: Küche, Wohnzimmer, Bad, Balkon (auch als Vorschläge im Dialog hinterlegt).
 
 - Annahmen aus dem Plan, die der Nutzer noch ändern kann: max. 3 Strafcodes, Wach-Check nach
   5 min, Früh-wach-Fenster 60 min, Standort-Radius 1 km, Backup passwortverschlüsselt,

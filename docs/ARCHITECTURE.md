@@ -38,8 +38,28 @@ de.urbalarm
 
 ## Aktueller Stand
 
-Vorhanden: `ui/theme`, `ui/navigation` (vier Tabs: Alarme, Codes, Statistik, Einstellungen),
-Platzhalter-Screens, `ui/components/EmptyState`.
+Vorhanden:
+- `ui/theme`, `ui/navigation` (vier Tabs: Alarme, Codes, Statistik, Einstellungen)
+- `ui/components`: `AppScreenScaffold` (gemeinsames Gerüst mit TopAppBar), `EmptyState`,
+  `ConfirmDialog`, `QrImage`
+- `domain/model` (`Station`, `MasterCode`), `domain/repository` (Interfaces),
+  `domain/security/SecretGenerator`
+- `data/db` (Room: `AppDatabase`, `StationEntity`, `StationDao`), `data/repository`,
+  `data/prefs` (Master-Code im DataStore)
+- `di` (Hilt-Module `DataModule`, `RepositoryModule`)
+- `qr`: `QrPayloadCodec` (Format `urbalarm:<id>:<secret>`, Master-id `master`),
+  `QrBitmapRenderer` (ZXing), `PrintSheetExporter` (A4-PDF, zwei Orte pro Seite, Master-Code
+  auf eigener Seite), `PrintSheetStyle` (Maße und Farben des Ausdrucks)
+- `ui/screens/codes`: `CodesScreen` (ViewModel-Anbindung), `CodesContent` (zustandslos,
+  für Screenshots), Karten, Dialoge, `CodesViewModel`
+
+## Muster für Screens
+
+- `XyzScreen` holt das ViewModel und reicht Zustand und Callbacks weiter.
+- `XyzContent` ist zustandslos und bekommt `XyzUiState` plus eine `XyzActions`-Klasse mit allen
+  Callbacks. Diese Funktion nutzen auch die Roborazzi-Tests.
+- Offene Dialoge werden als ein einziges `sealed interface` modelliert, nicht als viele Booleans.
+- Einmalige Rückmeldungen (Snackbar) laufen über einen `Channel` im ViewModel.
 
 ## Design-System
 

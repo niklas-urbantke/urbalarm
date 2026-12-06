@@ -1,17 +1,52 @@
 package de.urbalarm.ui.screens.codes
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.QrCode2
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.material3.SnackbarHostState
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.urbalarm.R
-import de.urbalarm.ui.components.EmptyState
 
+// Verbindet den Codes-Tab mit dem ViewModel. Die eigentliche Oberfläche steckt in CodesContent.
 @Composable
-fun CodesScreen() {
-    EmptyState(
-        icon = Icons.Outlined.QrCode2,
-        title = stringResource(R.string.codes_empty_title),
-        message = stringResource(R.string.codes_empty_message),
+fun CodesScreen(viewModel: CodesViewModel = hiltViewModel()) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val resources = LocalResources.current
+
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(PDF_MIME_TYPE)) { uri ->
+        uri?.let(viewModel::exportPdf)
+    }
+
+    LaunchedEffect(viewModel) {
+        viewModel.events.collect { event ->
+            val message = when (event) {
+                CodesEvent.ExportSucceeded -> R.string.codes_export_success
+                CodesEvent.ExportFailed -> R.string.codes_export_failed
+            }
+            snackbarHostState.showSnackbar(resources.getString(message))
+        }
+    }
+
+    val exportFileName = stringResource(R.string.codes_export_file_name)
+    CodesContent(
+        state = state,
+        snackbarHostState = snackbarHostState,
+        actions = CodesActions(
+            onAdd = viewModel::addStation,
+            onRename = viewModel::renameStation,
+            onRegenerate = viewModel::regenerateStation,
+            onDelete = viewModel::deleteStation,
+            onRegenerateMaster = viewModel::regenerateMaster,
+            onExport = { exportLauncher.launch(exportFileName) },
+        ),
     )
 }
+
+private const val PDF_MIME_TYPE = "application/pdf"

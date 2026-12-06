@@ -1,0 +1,113 @@
+package de.urbalarm.ui.screens.codes
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import de.urbalarm.R
+import de.urbalarm.ui.components.AppScreenScaffold
+import de.urbalarm.ui.theme.Dimens
+
+// Alle Callbacks des Codes-Tabs gebündelt, damit CodesContent ohne ViewModel testbar bleibt.
+data class CodesActions(
+    val onAdd: (name: String) -> Unit = {},
+    val onRename: (id: String, name: String) -> Unit = { _, _ -> },
+    val onRegenerate: (id: String) -> Unit = {},
+    val onDelete: (id: String) -> Unit = {},
+    val onRegenerateMaster: () -> Unit = {},
+    val onExport: () -> Unit = {},
+)
+
+@Composable
+fun CodesContent(
+    state: CodesUiState,
+    actions: CodesActions,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    initialDialog: CodesDialog? = null,
+) {
+    var dialog by remember { mutableStateOf(initialDialog) }
+
+    AppScreenScaffold(
+        title = stringResource(R.string.nav_codes),
+        snackbarHostState = snackbarHostState,
+        actions = {
+            IconButton(onClick = actions.onExport, enabled = state.canExport) {
+                Icon(Icons.Outlined.Print, contentDescription = stringResource(R.string.codes_export))
+            }
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = { dialog = CodesDialog.AddStation },
+                icon = { Icon(Icons.Outlined.Add, contentDescription = null) },
+                text = { Text(stringResource(R.string.codes_add)) },
+            )
+        },
+    ) { padding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
+            contentPadding = PaddingValues(
+                start = Dimens.screenPadding,
+                end = Dimens.screenPadding,
+                top = Dimens.spaceS,
+                bottom = Dimens.fabClearance,
+            ),
+            verticalArrangement = Arrangement.spacedBy(Dimens.listItemSpacing),
+        ) {
+            if (!state.isLoading && !state.hasEnoughStations) {
+                item { MinimumStationsHint(stationCount = state.stations.size) }
+            }
+            if (state.stations.isNotEmpty()) {
+                item {
+                    Text(
+                        text = stringResource(R.string.codes_section_stations, state.stations.size),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
+            }
+            items(state.stations, key = { it.id }) { station ->
+                StationCard(
+                    station = station,
+                    onShow = { dialog = CodesDialog.ShowStation(station) },
+                    onRename = { dialog = CodesDialog.RenameStation(station) },
+                    onRegenerate = { dialog = CodesDialog.RegenerateStation(station) },
+                    onDelete = { dialog = CodesDialog.DeleteStation(station) },
+                )
+            }
+            state.masterCode?.let {
+                item {
+                    MasterCodeCard(
+                        onShow = { dialog = CodesDialog.ShowMaster },
+                        onRegenerate = { dialog = CodesDialog.RegenerateMaster },
+                    )
+                }
+            }
+        }
+    }
+
+    CodesDialogHost(
+        dialog = dialog,
+        state = state,
+        actions = actions,
+        onDismiss = { dialog = null },
+    )
+}

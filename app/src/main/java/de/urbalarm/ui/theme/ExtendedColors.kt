@@ -14,6 +14,7 @@ data class ExtendedColors(
     val success: Color,
     val successContainer: Color,
     val mutedContent: Color,
+    val qrBackground: Color,
 )
 
 internal val DarkExtendedColors = ExtendedColors(
@@ -24,6 +25,7 @@ internal val DarkExtendedColors = ExtendedColors(
     success = Palette.Calm,
     successContainer = Palette.CalmDeep,
     mutedContent = Palette.Mist,
+    qrBackground = Palette.Snow,
 )
 
 internal val LocalExtendedColors = staticCompositionLocalOf { DarkExtendedColors }

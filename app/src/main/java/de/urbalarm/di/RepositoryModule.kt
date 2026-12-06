@@ -1,0 +1,24 @@
+package de.urbalarm.di
+
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import de.urbalarm.data.prefs.DataStoreMasterCodeRepository
+import de.urbalarm.data.repository.RoomStationRepository
+import de.urbalarm.domain.repository.MasterCodeRepository
+import de.urbalarm.domain.repository.StationRepository
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindStationRepository(impl: RoomStationRepository): StationRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindMasterCodeRepository(impl: DataStoreMasterCodeRepository): MasterCodeRepository
+}

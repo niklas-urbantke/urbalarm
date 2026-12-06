@@ -1,0 +1,32 @@
+package de.urbalarm.ui.screens.codes
+
+import de.urbalarm.domain.model.MasterCode
+import de.urbalarm.domain.model.Station
+
+data class CodesUiState(
+    val stations: List<Station> = emptyList(),
+    val masterCode: MasterCode? = null,
+    val isLoading: Boolean = true,
+) {
+    // Mit nur einem Ort gäbe es keine Reihenfolge und keinen Strafcode
+    val hasEnoughStations: Boolean get() = stations.size >= MIN_STATIONS
+    val canExport: Boolean get() = stations.isNotEmpty() && masterCode != null
+
+    companion object {
+        const val MIN_STATIONS = 2
+    }
+}
+
+// Einmalige Rückmeldungen an die Oberfläche
+enum class CodesEvent { ExportSucceeded, ExportFailed }
+
+// Welcher Dialog gerade offen ist. Ein einziges Feld statt vieler Booleans.
+sealed interface CodesDialog {
+    data object AddStation : CodesDialog
+    data class RenameStation(val station: Station) : CodesDialog
+    data class ShowStation(val station: Station) : CodesDialog
+    data class RegenerateStation(val station: Station) : CodesDialog
+    data class DeleteStation(val station: Station) : CodesDialog
+    data object ShowMaster : CodesDialog
+    data object RegenerateMaster : CodesDialog
+}

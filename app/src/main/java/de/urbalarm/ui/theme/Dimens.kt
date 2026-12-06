@@ -15,6 +15,9 @@ object Dimens {
     val cardPadding = 16.dp
     val listItemSpacing = 12.dp
 
+    // Platz unter der letzten Listenzeile, damit der FAB nichts verdeckt
+    val fabClearance = 96.dp
+
     val iconS = 20.dp
     val iconM = 28.dp
     val iconL = 48.dp
@@ -22,6 +25,7 @@ object Dimens {
 
     val buttonHeight = 56.dp
     val qrPreviewSize = 240.dp
+    val qrThumbnailSize = 56.dp
     val scannerFrameSize = 260.dp
     val borderThin = 1.dp
     val borderThick = 3.dp
