@@ -11,6 +11,7 @@ import de.urbalarm.domain.repository.MasterCodeRepository
 import de.urbalarm.domain.repository.StationRepository
 import de.urbalarm.domain.scan.ScanResult
 import de.urbalarm.domain.scan.ScanValidator
+import de.urbalarm.domain.usecase.PrintedCodeImporter
 import de.urbalarm.scanner.ProbeDecision
 import de.urbalarm.scanner.ScannerListener
 import de.urbalarm.scanner.liveness.CalibrationStore
@@ -35,6 +36,7 @@ class ScannerViewModel @Inject constructor(
     stationRepository: StationRepository,
     masterCodeRepository: MasterCodeRepository,
     private val calibrationStore: CalibrationStore,
+    private val importer: PrintedCodeImporter,
 ) : ViewModel(), ScannerListener {
 
     private data class ScanData(
@@ -54,13 +56,15 @@ class ScannerViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.Eagerly, ScanData())
 
     private val phase = MutableStateFlow<ScanPhase>(ScanPhase.Searching)
+    private val pendingImport = MutableStateFlow<PrintedCodeImporter.Candidate?>(null)
     private var feedbackJob: Job? = null
 
-    val uiState: StateFlow<ScannerUiState> = combine(data, phase) { d, p ->
-        ScannerUiState(mode = mode, phase = p, calibrationRows = calibrationRows(d))
+    val uiState: StateFlow<ScannerUiState> = combine(data, phase, pendingImport) { d, p, pending ->
+        ScannerUiState(mode = mode, phase = p, calibrationRows = calibrationRows(d), pendingImport = pending)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ScannerUiState(mode = mode))
 
     override fun onCodeDetected(raw: String): ProbeDecision {
+        if (mode == ScannerMode.Import) return onImportScanned(raw)
         val target = targetOf(raw)
         if (target != null) {
             feedbackJob?.cancel()
@@ -88,6 +92,46 @@ class ScannerViewModel @Inject constructor(
         when (mode) {
             ScannerMode.Test -> showFeedback(testFeedback(target, measurement))
             ScannerMode.Calibrate -> calibrate(target, measurement)
+            ScannerMode.Import -> Unit
+        }
+    }
+
+    // Import braucht keine Lampenmessung, es geht nur darum, welcher Ausdruck das ist
+    private fun onImportScanned(raw: String): ProbeDecision {
+        if (pendingImport.value != null) return ProbeDecision.Ignore
+        viewModelScope.launch {
+            when (val candidate = importer.classify(raw)) {
+                is PrintedCodeImporter.Candidate.AlreadyActive -> showFeedback(ScanFeedback.AlreadyActive(candidate.name))
+                PrintedCodeImporter.Candidate.NotUrbalarm -> showFeedback(ScanFeedback.Foreign)
+                else -> pendingImport.value = candidate
+            }
+        }
+        return ProbeDecision.Ignore
+    }
+
+    fun confirmDeletedStation(name: String) = finishImport { candidate ->
+        val deleted = candidate as? PrintedCodeImporter.Candidate.DeletedStation ?: return@finishImport null
+        importer.restoreDeleted(deleted, name) to name.trim()
+    }
+
+    fun confirmImport() = finishImport { candidate ->
+        when (candidate) {
+            is PrintedCodeImporter.Candidate.OutdatedStation -> importer.reactivateOutdated(candidate) to candidate.station.name
+            is PrintedCodeImporter.Candidate.OtherMaster -> importer.adoptMaster(candidate) to null
+            else -> null
+        }
+    }
+
+    fun dismissImport() {
+        pendingImport.value = null
+    }
+
+    private fun finishImport(action: suspend (PrintedCodeImporter.Candidate) -> Pair<PrintedCodeImporter.Result, String?>?) {
+        val candidate = pendingImport.value ?: return
+        viewModelScope.launch {
+            val (result, name) = action(candidate) ?: return@launch
+            pendingImport.value = null
+            showFeedback(if (result == PrintedCodeImporter.Result.Imported) ScanFeedback.Imported(name) else ScanFeedback.ImportLocked)
         }
     }
 

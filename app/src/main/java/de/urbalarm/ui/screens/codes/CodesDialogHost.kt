@@ -6,6 +6,7 @@ import androidx.compose.ui.res.stringResource
 import de.urbalarm.R
 import de.urbalarm.qr.QrPayloadCodec
 import de.urbalarm.ui.components.ConfirmDialog
+import de.urbalarm.ui.components.StationNameDialog
 
 // Zeigt den gerade aktiven Dialog des Codes-Tabs an.
 @Composable

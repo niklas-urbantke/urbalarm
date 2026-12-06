@@ -311,4 +311,19 @@
     <string name="backup_invalid">Das ist keine urbalarm-Sicherung</string>
     <string name="backup_locked">In der Sperrfrist lässt sich kein Backup einspielen.</string>
     <string name="backup_failed">Die Datei ließ sich nicht lesen oder schreiben</string>
+
+    <!-- Ausdruck einscannen -->
+    <string name="import_title">Ausdruck einscannen</string>
+    <string name="import_hint">Scanne einen gedruckten urbalarm-Code, zum Beispiel von einem versehentlich gelöschten Ort.</string>
+    <string name="import_deleted_title">Gelöschten Ort zurückholen</string>
+    <string name="import_outdated_title">Alten Ausdruck von %1$s wieder gültig machen?</string>
+    <string name="import_outdated_message">Dieser Ausdruck gilt dann wieder für %1$s. Der zuletzt erzeugte Code dieses Orts wird ungültig.</string>
+    <string name="import_master_title">Diesen Master-Code übernehmen?</string>
+    <string name="import_master_message">Der eingescannte Code wird zum Master-Code. Der bisherige wird ungültig.</string>
+    <string name="import_confirm">Übernehmen</string>
+    <string name="import_done_station">%1$s ist wieder da</string>
+    <string name="import_done_master">Master-Code übernommen</string>
+    <string name="import_locked">In der Sperrfrist geht das nicht, nur gelöschte Orte lassen sich zurückholen.</string>
+    <string name="import_already_station">%1$s ist bereits aktiv</string>
+    <string name="import_already_master">Das ist bereits der aktuelle Master-Code</string>
 </resources>

@@ -1,4 +1,4 @@
-package de.urbalarm.ui.screens.codes
+package de.urbalarm.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,7 +24,7 @@ import de.urbalarm.ui.theme.Dimens
 // Eingabe eines Ortsnamens. Vorschläge lassen sich mit einem Tipp übernehmen.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun StationNameDialog(
+fun StationNameDialog(
     title: String,
     initialName: String,
     suggestions: List<String>,

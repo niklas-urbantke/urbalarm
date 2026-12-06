@@ -21,8 +21,8 @@ internal fun phaseTitle(phase: ScanPhase): String = when (phase) {
 }
 
 @Composable
-internal fun phaseHint(phase: ScanPhase): String? = when (phase) {
-    ScanPhase.Searching -> stringResource(R.string.scanner_searching_hint)
+internal fun phaseHint(phase: ScanPhase, mode: ScannerMode): String? = when (phase) {
+    ScanPhase.Searching -> stringResource(if (mode == ScannerMode.Import) R.string.import_hint else R.string.scanner_searching_hint)
     is ScanPhase.Checking -> stringResource(R.string.scanner_checking_hint)
     is ScanPhase.Feedback -> feedbackHint(phase.feedback)
 }
@@ -38,6 +38,9 @@ private fun feedbackTitle(feedback: ScanFeedback): String = when (feedback) {
     is ScanFeedback.Outdated -> stringResource(R.string.scanner_outdated, feedback.stationName)
     ScanFeedback.Unknown -> stringResource(R.string.scanner_unknown)
     ScanFeedback.Foreign -> stringResource(R.string.scanner_foreign)
+    is ScanFeedback.Imported -> feedback.name?.let { stringResource(R.string.import_done_station, it) } ?: stringResource(R.string.import_done_master)
+    ScanFeedback.ImportLocked -> stringResource(R.string.import_locked)
+    is ScanFeedback.AlreadyActive -> feedback.name?.let { stringResource(R.string.import_already_station, it) } ?: stringResource(R.string.import_already_master)
 }
 
 @Composable

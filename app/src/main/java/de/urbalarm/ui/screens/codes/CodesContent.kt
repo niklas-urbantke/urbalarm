@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Tune
@@ -40,6 +41,7 @@ data class CodesActions(
     val onExport: () -> Unit = {},
     val onTestScanner: () -> Unit = {},
     val onCalibrate: () -> Unit = {},
+    val onImportPrinted: () -> Unit = {},
 )
 
 @Composable
@@ -55,6 +57,9 @@ fun CodesContent(
         title = stringResource(R.string.nav_codes),
         snackbarHostState = snackbarHostState,
         actions = {
+            IconButton(onClick = actions.onImportPrinted) {
+                Icon(Icons.Outlined.DocumentScanner, contentDescription = stringResource(R.string.import_title))
+            }
             IconButton(onClick = actions.onTestScanner, enabled = state.stations.isNotEmpty()) {
                 Icon(Icons.Outlined.QrCodeScanner, contentDescription = stringResource(R.string.codes_test_scanner))
             }

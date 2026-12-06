@@ -24,11 +24,14 @@ fun ScannerContent(
     state: ScannerUiState,
     onBack: () -> Unit,
     cameraContent: @Composable () -> Unit,
+    importActions: ImportActions = ImportActions(),
 ) {
     val title = when (state.mode) {
         ScannerMode.Test -> R.string.scanner_title_test
         ScannerMode.Calibrate -> R.string.scanner_title_calibrate
+        ScannerMode.Import -> R.string.import_title
     }
+    ImportDialogs(state.pendingImport, importActions)
     AppScreenScaffold(
         title = stringResource(title),
         navigationIcon = {

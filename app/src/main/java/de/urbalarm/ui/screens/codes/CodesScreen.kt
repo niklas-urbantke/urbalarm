@@ -53,6 +53,7 @@ fun CodesScreen(onOpenScanner: (ScannerMode) -> Unit, viewModel: CodesViewModel 
             onExport = { exportLauncher.launch(exportFileName) },
             onTestScanner = { onOpenScanner(ScannerMode.Test) },
             onCalibrate = { onOpenScanner(ScannerMode.Calibrate) },
+            onImportPrinted = { onOpenScanner(ScannerMode.Import) },
         ),
     )
 }

@@ -37,8 +37,8 @@ fun ScanPhase.toFrame(): ScannerFrame = when (this) {
     ScanPhase.Searching -> ScannerFrame.Idle
     is ScanPhase.Checking -> ScannerFrame.Checking
     is ScanPhase.Feedback -> when (feedback) {
-        is ScanFeedback.Accepted, is ScanFeedback.Calibrated -> ScannerFrame.Success
-        is ScanFeedback.TooFar, is ScanFeedback.NoTorch -> ScannerFrame.Hint
+        is ScanFeedback.Accepted, is ScanFeedback.Calibrated, is ScanFeedback.Imported -> ScannerFrame.Success
+        is ScanFeedback.TooFar, is ScanFeedback.NoTorch, is ScanFeedback.AlreadyActive -> ScannerFrame.Hint
         else -> ScannerFrame.Error
     }
 }

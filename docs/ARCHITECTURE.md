@@ -108,6 +108,8 @@ Vorhanden:
   `domain/usecase/MorningRecorder` hält Morgen fest (aus `RingingController`, `EarlyWakeSkip`,
   `AlarmReceiver`, `BootReceiver`); Room-Tabelle `morning_records`
 - `ui/screens/stats`: Statistik-Tab
+- `domain/usecase/PrintedCodeImporter`: ordnet eingescannte Ausdrucke ein (gelöschter Ort, alter
+  Ausdruck, anderer Master-Code) und holt sie zurück; Scanner-Modus `Import`
 - `domain/backup/BackupSnapshot`, `domain/usecase/BackupManager` (sammeln, wiederherstellen mit
   Sperrfrist-Prüfung); `data/backup`: `BackupCodec` (PBKDF2 und AES-GCM), `BackupRecords`
   (Klartext-Format), `BackupFiles` (Storage Access Framework)
@@ -117,7 +119,7 @@ Vorhanden:
 - `ui/format`: Anzeigeformate (Uhrzeit, Wochentage in der Sprache der App, Countdown)
 - `ui/screens/alarms` (Liste) und `ui/screens/alarmeditor` (Route `alarm/{alarmId}`, 0 = neu),
   `ui/screens/earlywake` (Route `earlywake/{alarmId}`)
-- `ui/components/InfoCard`: gemeinsame Hinweiskarte (Info, Warnung)
+- `ui/components/InfoCard`: gemeinsame Hinweiskarte (Info, Warnung), `StationNameDialog`
 - `ui/screens/codes`: `CodesScreen` (ViewModel-Anbindung), `CodesContent` (zustandslos,
   für Screenshots), Karten, Dialoge, `CodesViewModel`
 

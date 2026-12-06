@@ -35,6 +35,11 @@ fun ScannerScreen(onBack: () -> Unit, viewModel: ScannerViewModel = hiltViewMode
             state = state,
             onBack = onBack,
             cameraContent = { CameraPreview(listener = viewModel, modifier = Modifier.fillMaxSize()) },
+            importActions = ImportActions(
+                onNameConfirmed = viewModel::confirmDeletedStation,
+                onConfirm = viewModel::confirmImport,
+                onDismiss = viewModel::dismissImport,
+            ),
         )
     } else {
         CameraPermissionContent(

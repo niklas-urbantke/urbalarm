@@ -37,7 +37,7 @@ internal fun ScannerStatusPanel(state: ScannerUiState, modifier: Modifier = Modi
             verticalArrangement = Arrangement.spacedBy(Dimens.spaceS),
         ) {
             Text(phaseTitle(state.phase), style = MaterialTheme.typography.titleLarge)
-            phaseHint(state.phase)?.let {
+            phaseHint(state.phase, state.mode)?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = UrbalarmTheme.extendedColors.mutedContent)
             }
             (state.phase as? ScanPhase.Feedback)?.feedback?.measurementOrNull()?.let {

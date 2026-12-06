@@ -27,8 +27,11 @@ Phase 13 zu einem Drittel: Statistik mit Serie fertig (jeder Morgen wird festgeh
 früh wach und unterwegs). Widget fertig (Glance, nächster Alarm, Sperrfrist, Serie), am Gerät
 registriert, aber noch nicht auf dem Homescreen platziert und angesehen. Backup fertig
 (verschlüsselt mit Passwort, Einstellungen, Bereich „Sicherung“), Export und Import am Gerät
-geprüft. Als Nächstes: „Ausdruck einscannen“ (gelöschte Orte und alten Master-Code per Scan
-zurückholen, Wunsch des Nutzers), danach Phase 14.
+geprüft. Zusätzlich auf Wunsch des Nutzers „Ausdruck einscannen“ (Codes-Tab): gelöschte Orte
+per Scan zurückholen (immer erlaubt), alte Ausdrucke wieder gültig machen und Master-Code
+übernehmen (nicht in der Sperrfrist). Am Gerät nur bis zum Scanner geprüft, ein echter Scan
+eines gelöschten Ausdrucks steht aus. Als Nächstes: Phase 14 (README-Feinschliff,
+Release-Workflows, Keystore).
 
 ## Phasen
 
