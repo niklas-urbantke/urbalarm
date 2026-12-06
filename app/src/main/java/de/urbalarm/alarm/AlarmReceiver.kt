@@ -6,6 +6,8 @@ import android.content.Intent
 import android.util.Log
 import dagger.hilt.android.AndroidEntryPoint
 import de.urbalarm.di.ApplicationScope
+import de.urbalarm.domain.repository.RunPreferences
+import de.urbalarm.domain.schedule.WatchdogPolicy
 import de.urbalarm.ui.ringing.RingingActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -17,10 +19,34 @@ class AlarmReceiver : BroadcastReceiver() {
 
     @Inject lateinit var scheduleSync: AlarmScheduleSync
     @Inject lateinit var controller: RingingController
+    @Inject lateinit var runPreferences: RunPreferences
     @Inject @ApplicationScope lateinit var scope: CoroutineScope
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != ACTION_FIRE) return
+        when (intent.action) {
+            ACTION_FIRE -> onFire(context, intent)
+            ACTION_WATCHDOG -> onWatchdog(context, intent)
+        }
+    }
+
+    private fun onWatchdog(context: Context, intent: Intent) {
+        val alarmId = intent.getLongExtra(EXTRA_ALARM_ID, -1L)
+        val expectedAt = intent.getLongExtra(EXTRA_EXPECTED_AT, 0L)
+        val pending = goAsync()
+        scope.launch {
+            try {
+                val hasUnfinished = controller.activeRun.value?.isFinished == false
+                if (WatchdogPolicy.shouldStart(hasUnfinished, runPreferences.lastRunStartedAtMillis(), expectedAt)) {
+                    Log.w(LOG_TAG, "Wächter startet Alarm $alarmId, der normale Alarm kam nicht")
+                    if (controller.startRun(alarmId)) openRingingScreen(context)
+                }
+            } finally {
+                pending.finish()
+            }
+        }
+    }
+
+    private fun onFire(context: Context, intent: Intent) {
         val isTrial = intent.getBooleanExtra(EXTRA_TRIAL, false)
         val alarmId = if (isTrial) RingingController.TRIAL_ALARM_ID else intent.getLongExtra(EXTRA_ALARM_ID, -1L)
 
@@ -47,6 +73,8 @@ class AlarmReceiver : BroadcastReceiver() {
 
     companion object {
         const val ACTION_FIRE = "de.urbalarm.action.FIRE_ALARM"
+        const val ACTION_WATCHDOG = "de.urbalarm.action.WATCHDOG"
+        const val EXTRA_EXPECTED_AT = "expected_at"
         const val EXTRA_ALARM_ID = "alarm_id"
         const val EXTRA_TRIAL = "trial"
         private const val LOG_TAG = "urbalarm.alarm"

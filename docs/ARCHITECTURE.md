@@ -76,6 +76,8 @@ Vorhanden:
   (nächste Weckzeiten plus Orte), `DeviceProtectedRunPreferences`, `RunRecords` (Speicherformat
   mit kotlinx.serialization, getrennt vom Domänenmodell)
 - `alarm/BootReceiver` (Fortsetzen, Neueintragen, verpassten Alarm nachholen),
+  `TimeChangeReceiver` (neu eintragen nach Zeitänderung), Wächter-Alarm im `AlarmScheduler` mit
+  Regeln in `domain/schedule/WatchdogPolicy`,
   `RunSnapshotLoader` (Daten aus der Datenbank oder vor dem Entsperren aus dem Spiegel),
   `DeviceUnlockState`
 - `guard`: `RelaunchGuard` (holt den Klingel-Bildschirm zurück), `OverlayAnchor` (1-Pixel-Overlay,

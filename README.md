@@ -32,6 +32,8 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
   App-Übersicht). Die Alarmlautstärke springt bei jeder Änderung zurück auf Maximum.
 - Ein laufender Alarm übersteht Abstürze und Neustarts. War das Handy zur Weckzeit aus, klingelt es
   direkt nach dem Hochfahren.
+- Ein Wächter-Alarm nach der Zeit seit dem Booten fängt eine zurückgestellte Uhr und eine nicht
+  angesprungene App ab.
 
 - Alarme mit Uhrzeit, Wochentagen, Klingelton und Sperrfrist (0 bis 12 Stunden). Sie werden exakt
   über den AlarmManager geplant und erscheinen als Wecker in der Statusleiste.

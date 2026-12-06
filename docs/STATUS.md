@@ -4,14 +4,10 @@ Stand: 2026-12-06
 
 ## Aktuelle Phase
 
-Phase 3 (Scanner + Bildschirm-Erkennung) umgesetzt, der Praxistest auf dem Gerät steht noch aus:
-gedruckten Code und abfotografierten Code auf einem zweiten Bildschirm scannen, Messwerte
-vergleichen (`adb logcat -s urbalarm.scan`), Grenzwerte in `LivenessThresholds` bei Bedarf
-anpassen. Phase 5 und 6 (Klingeln + Zustandsmaschine) umgesetzt, gemeinsam, weil sich Klingeln ohne
-Abschalten über die Codes nicht sicher testen lässt. Ein einfacher Probealarm (Play-Symbol in der
-Alarmliste, mit Abbrechen-Knopf) ist schon dabei. Gerätetest steht aus. Als Nächstes: Phase 7,
-Guard Stufe 1 (Activity holt sich zurück, Boot-Resume mit dauerhaftem ActiveRunStore,
-Wächter-Alarm, Uhrzeit-Schutz).
+Phase 7 (Guard Stufe 1) abgeschlossen, ein echter Neustart-Test steht noch aus. Als Nächstes:
+Phase 8, Guard Stufe 2 (Accessibility-Service schließt Benachrichtigungsleiste, Einstellungen und
+Power-Menü während des Alarms und blockt in der Sperrfrist die App-Info von urbalarm,
+Device-Admin gegen Deinstallation).
 
 ## Phasen
 
@@ -21,7 +17,7 @@ Wächter-Alarm, Uhrzeit-Schutz).
 - [x] 4. Alarme: Liste, Editor, Planung, Sperrfrist-Regeln
 - [x] 5. Klingeln: Receiver, Foreground Service, Full-Screen-Activity, Lautsprecher-Zwang
 - [x] 6. Zustandsmaschine mit Route, Cooldown, Strafcodes, Schritten, Master-Code
-- [ ] 7. Guard Stufe 1, Boot-Resume, Wächter-Alarm, Uhrzeit-Schutz
+- [x] 7. Guard Stufe 1, Boot-Resume, Wächter-Alarm, Uhrzeit-Schutz
 - [ ] 8. Guard Stufe 2 (Accessibility, Device-Admin)
 - [ ] 9. Wach-Check und Früh-wach-Abschaltung
 - [ ] 10. Standortprüfung
@@ -60,7 +56,11 @@ Wächter-Alarm, Uhrzeit-Schutz).
   absichtlicher Absturz (`am crash`) während eines Probealarms, Android startet den Dienst neu,
   Ton und Klingel-Bildschirm sind wieder da. Ein echter Neustart ist noch nicht getestet, ebenso
   wenig der Betrieb vor dem ersten Entsperren (unklar, ob ML Kit dort Dateien schreiben muss).
-- Noch offen in Phase 7: Wächter-Alarm und Schutz gegen Zurückstellen der Uhr.
+- Wächter-Alarm: Zu jedem Alarm ein zweiter Eintrag nach der Uhr seit dem Booten
+  (`ELAPSED_REALTIME_WAKEUP`, 90 s nach der Weckzeit, `WatchdogPolicy`). Er startet den Vorgang,
+  falls der normale Alarm nicht kam (Absturz oder zurückgestellte Uhr). In der Sperrfrist wird ein
+  bestehender Wächter nie neu berechnet. `TimeChangeReceiver` trägt nach Zeit- oder
+  Zeitzonenänderung neu ein. Auf dem Gerät noch nicht mit einem echten Alarm getestet.
 - Die Benachrichtigungsleiste bleibt während des Alarms erreichbar, der Wächter holt den
   Bildschirm aber sofort zurück. Das Schließen der Leiste übernimmt der Accessibility-Service.
 - Die Orte des Nutzers: Küche, Wohnzimmer, Bad, Balkon (auch als Vorschläge im Dialog hinterlegt).

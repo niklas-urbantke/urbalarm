@@ -61,6 +61,15 @@
             android:exported="false" />
 
         <receiver
+            android:name=".alarm.TimeChangeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
             android:name=".alarm.BootReceiver"
             android:directBootAware="true"
             android:exported="true">

@@ -1,5 +1,6 @@
 package de.urbalarm.data.directboot
 
+import androidx.core.content.edit
 import de.urbalarm.domain.repository.RunPreferences
 import javax.inject.Inject
 
@@ -8,13 +9,14 @@ class DeviceProtectedRunPreferences @Inject constructor(private val store: Devic
     override fun lastFirstStation(): String? = store.prefs.getString(KEY_LAST_FIRST, null)
 
     override fun setLastFirstStation(stationId: String) {
-        store.prefs.edit().putString(KEY_LAST_FIRST, stationId).apply()
+        store.prefs.edit { putString(KEY_LAST_FIRST, stationId) }
     }
 
     override fun lastRunStartedAtMillis(): Long = store.prefs.getLong(KEY_LAST_STARTED, 0L)
 
     override fun setLastRunStartedAtMillis(value: Long) {
-        store.prefs.edit().putLong(KEY_LAST_STARTED, value).commit()
+        // Sofort schreiben, der Wächter verlässt sich nach einem Neustart darauf
+        store.prefs.edit(commit = true) { putLong(KEY_LAST_STARTED, value) }
     }
 
     private companion object {

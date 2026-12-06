@@ -1,5 +1,6 @@
 package de.urbalarm.data.directboot
 
+import androidx.core.content.edit
 import de.urbalarm.domain.repository.MirrorContent
 import de.urbalarm.domain.repository.ScheduleMirror
 import javax.inject.Inject
@@ -12,7 +13,7 @@ class DeviceProtectedScheduleMirror @Inject constructor(private val store: Devic
     }
 
     override fun write(content: MirrorContent) {
-        store.prefs.edit().putString(KEY, RunRecords.json.encodeToString(RunRecords.toRecord(content))).apply()
+        store.prefs.edit { putString(KEY, RunRecords.json.encodeToString(RunRecords.toRecord(content))) }
     }
 
     private companion object {
