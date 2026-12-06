@@ -7,8 +7,8 @@ Stand: 2026-12-06
 Alle 14 Phasen umgesetzt. Phase 14: README überarbeitet, Signatur-Konfiguration,
 GitHub-Release-Workflow, Skripte für Keystore, GitHub-Secrets, Forgejo-Release und Aufräumen der
 Actions (`docs/RELEASE.md`). Release-Build mit R8 am Gerät geprüft, dabei fehlende Keep-Regeln
-für ML Kit gefunden und ergänzt. Noch nicht passiert: Keystore anlegen, Remotes einrichten,
-erster Release. Dafür braucht es die Entscheidung und die Ziel-Repos des Nutzers.
+für ML Kit gefunden und ergänzt. Remotes eingerichtet, erster Release v0.1.0 auf GitHub über
+die Action (Signatur-Keystore unter `~/.config/urbalarm`, Secrets im GitHub-Repo).
 
 Auf dem Testgerät läuft zurzeit die verkleinerte Release-Variante, signiert mit dem
 Debug-Schlüssel (gleiche Signatur wie die Debug-Builds, Daten bleiben bei Updates erhalten).
@@ -71,7 +71,8 @@ Debug-Schlüssel (gleiche Signatur wie die Debug-Builds, Daten bleiben bei Updat
 - Annahmen aus dem Plan, die der Nutzer noch ändern kann: max. 3 Strafcodes, Wach-Check nach
   5 min, Früh-wach-Fenster 60 min, Standort-Radius 1 km, Backup passwortverschlüsselt,
   Package `de.urbalarm`.
-- Remotes `forgejo` und `github` sind noch nicht eingerichtet (erst bei der ersten Push-Anweisung).
+- Remotes (seit 2026-12-07): `github` = https://github.com/niklas-urbantke/urbalarm (privat),
+  `forgejo` = http://localhost:3000/niklas.urbantke/urbalarm.git
 - Wechsel vom Debug-Schlüssel auf den echten Release-Keystore erfordert eine Neuinstallation, die
   App-Daten gehen dabei verloren. Vorher ein Backup erstellen und danach einspielen, sonst sind
   die Geheimnisse der aufgehängten Codes weg.

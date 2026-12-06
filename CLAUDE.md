@@ -39,8 +39,9 @@ versteckten QR-Codes in einer täglich neu gewürfelten Reihenfolge scannt.
 
 ### Git
 - Lokales Git, Push nur auf ausdrückliche Anweisung mit Zielangabe.
-- Remotes: `forgejo` (lokale Instanz, `127.0.0.1:3000`) und `github`, getrennt. Das Ziel wird bei
-  der Push-Abfrage gewählt.
+- Remotes: `github` (https://github.com/niklas-urbantke/urbalarm, privat) und `forgejo`
+  (http://localhost:3000/niklas.urbantke/urbalarm.git), getrennt. Das Ziel wird bei der
+  Push-Abfrage gewählt.
 - Nach jeder Änderung ein Commit. Der Nutzer hat selbstständiges Committen ausdrücklich
   freigegeben. Bei jedem Commit kurz zeigen, was hineingeht (Dateien und Message).
 - Keine Claude-Annotation, kein `Co-Authored-By`. Git-Autor bleibt der lokal konfigurierte Nutzer.
