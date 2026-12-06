@@ -16,6 +16,6 @@ object WatchdogPolicy {
     fun elapsedTrigger(alarmAtWallMillis: Long, nowWallMillis: Long, nowElapsedMillis: Long): Long =
         nowElapsedMillis + (alarmAtWallMillis - nowWallMillis).coerceAtLeast(0) + DELAY.toMillis()
 
-    fun shouldStart(hasUnfinishedRun: Boolean, lastRunStartedAtMillis: Long, expectedAtWallMillis: Long): Boolean =
-        !hasUnfinishedRun && lastRunStartedAtMillis < expectedAtWallMillis - START_TOLERANCE.toMillis()
+    fun shouldStart(hasUnfinishedRun: Boolean, lastAlarmHandledAtMillis: Long, expectedAtWallMillis: Long): Boolean =
+        !hasUnfinishedRun && lastAlarmHandledAtMillis < expectedAtWallMillis - START_TOLERANCE.toMillis()
 }

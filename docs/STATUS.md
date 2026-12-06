@@ -13,7 +13,11 @@ Sperrfrist.
 Phase 9 abgeschlossen: Wach-Check (5 min nach dem letzten Ort, Rechenaufgabe mit eigenem
 Ziffernfeld, 2 min Zeit, sonst Neustart mit neuer Route) und Früh-wach-Abschaltung (in der
 Stunde vor dem Alarm: Rechenaufgabe, 40 Zeichen, „I AM AWAKE“). Beides ist auf dem Gerät noch
-nicht im echten Ablauf getestet. Als Nächstes: Phase 10, Standortprüfung.
+nicht im echten Ablauf getestet. 
+Phase 10 abgeschlossen: Zuhause per aktuellem Standort oder Adresse (Einstellungen, Bereich
+„Unterwegs“), Prüfung zur Weckzeit mit höchstens 15 s, Ausfall nur bei sicher mehr als 1 km
+Entfernung. Auf dem Gerät noch nicht getestet (braucht Standort „Immer erlauben“). Als Nächstes:
+Phase 11, ADB-Schnittstelle.
 
 ## Phasen
 
@@ -26,7 +30,7 @@ nicht im echten Ablauf getestet. Als Nächstes: Phase 10, Standortprüfung.
 - [x] 7. Guard Stufe 1, Boot-Resume, Wächter-Alarm, Uhrzeit-Schutz
 - [x] 8. Guard Stufe 2 (Accessibility, Device-Admin), Gerätetest offen
 - [x] 9. Wach-Check und Früh-wach-Abschaltung
-- [ ] 10. Standortprüfung
+- [x] 10. Standortprüfung
 - [ ] 11. ADB-Schnittstelle + Skript + Doku
 - [ ] 12. Setup-Assistent, Probealarm, Akku-Warnung
 - [ ] 13. Statistik/Streak, Widget, Backup/Export

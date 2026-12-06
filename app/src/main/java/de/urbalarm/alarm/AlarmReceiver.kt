@@ -9,6 +9,8 @@ import de.urbalarm.di.ApplicationScope
 import de.urbalarm.domain.repository.AlarmRepository
 import de.urbalarm.domain.repository.RunPreferences
 import de.urbalarm.domain.schedule.WatchdogPolicy
+import de.urbalarm.domain.time.TimeSource
+import de.urbalarm.location.LocationGate
 import de.urbalarm.ui.ringing.RingingActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -22,6 +24,8 @@ class AlarmReceiver : BroadcastReceiver() {
     @Inject lateinit var controller: RingingController
     @Inject lateinit var runPreferences: RunPreferences
     @Inject lateinit var alarms: AlarmRepository
+    @Inject lateinit var locationGate: LocationGate
+    @Inject lateinit var time: TimeSource
     @Inject @ApplicationScope lateinit var scope: CoroutineScope
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -39,9 +43,9 @@ class AlarmReceiver : BroadcastReceiver() {
             try {
                 val hasUnfinished = controller.activeRun.value?.isFinished == false
                 if (!isStillDue(alarmId, expectedAt)) return@launch
-                if (WatchdogPolicy.shouldStart(hasUnfinished, runPreferences.lastRunStartedAtMillis(), expectedAt)) {
+                if (WatchdogPolicy.shouldStart(hasUnfinished, runPreferences.lastAlarmHandledAtMillis(), expectedAt)) {
                     Log.w(LOG_TAG, "Wächter startet Alarm $alarmId, der normale Alarm kam nicht")
-                    if (controller.startRun(alarmId)) openRingingScreen(context)
+                    if (!skipBecauseAway() && controller.startRun(alarmId)) openRingingScreen(context)
                 }
             } finally {
                 pending.finish()
@@ -56,6 +60,13 @@ class AlarmReceiver : BroadcastReceiver() {
         alarm.isEnabled && alarm.skippedOccurrenceMillis != expectedAt
     }.getOrDefault(true)
 
+    // Weit weg von zu Hause: Termin gilt als erledigt, damit Wächter und Neustart nichts nachholen
+    private suspend fun skipBecauseAway(): Boolean {
+        if (!locationGate.shouldSkip()) return false
+        runPreferences.setLastAlarmHandledAtMillis(time.now().toInstant().toEpochMilli())
+        return true
+    }
+
     private fun onFire(context: Context, intent: Intent) {
         val isTrial = intent.getBooleanExtra(EXTRA_TRIAL, false)
         val alarmId = if (isTrial) RingingController.TRIAL_ALARM_ID else intent.getLongExtra(EXTRA_ALARM_ID, -1L)
@@ -63,7 +74,8 @@ class AlarmReceiver : BroadcastReceiver() {
         val pending = goAsync()
         scope.launch {
             try {
-                val started = controller.startRun(alarmId, isTrial)
+                val skippedAway = !isTrial && skipBecauseAway()
+                val started = !skippedAway && controller.startRun(alarmId, isTrial)
                 Log.i(LOG_TAG, "Alarm $alarmId fällig, Weckvorgang gestartet: $started")
                 if (started) openRingingScreen(context)
                 // Wiederholende Alarme gleich für den nächsten Termin eintragen

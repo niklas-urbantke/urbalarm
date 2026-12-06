@@ -10,8 +10,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import de.urbalarm.R
@@ -23,11 +25,19 @@ import de.urbalarm.ui.theme.Dimens
 data class SettingsActions(
     val onSetup: (Protection) -> Unit = {},
     val onOpenAppDetails: () -> Unit = {},
+    val onUseCurrentLocation: () -> Unit = {},
+    val onEnterAddress: () -> Unit = {},
+    val onClearHome: () -> Unit = {},
+    val onFixLocationPermission: () -> Unit = {},
 )
 
 @Composable
-fun SettingsContent(state: SettingsUiState, actions: SettingsActions) {
-    AppScreenScaffold(title = stringResource(R.string.nav_settings)) { padding ->
+fun SettingsContent(
+    state: SettingsUiState,
+    actions: SettingsActions,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+) {
+    AppScreenScaffold(title = stringResource(R.string.nav_settings), snackbarHostState = snackbarHostState) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(Dimens.screenPadding),
@@ -54,6 +64,8 @@ fun SettingsContent(state: SettingsUiState, actions: SettingsActions) {
                     )
                 }
             }
+            item { Text(stringResource(R.string.home_section), style = MaterialTheme.typography.titleMedium) }
+            item { HomeSection(state, actions) }
         }
     }
 }

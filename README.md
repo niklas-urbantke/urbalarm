@@ -40,6 +40,9 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
   Benachrichtigungsleiste und Power-Menü und schützt urbalarm in der Sperrfrist vor dem Beenden
   über die Einstellungen. Ein Geräteadministrator verhindert die Deinstallation.
 - Schutz-Übersicht in den Einstellungen mit Status und direktem Sprung zur passenden Einstellung.
+- Unterwegs: Ist man zur Weckzeit sicher mehr als 1 km von zu Hause entfernt, fällt der Alarm aus.
+  Zuhause wird per Standort oder Adresse festgelegt. Bei fehlendem, ungenauem oder vorgetäuschtem
+  Standort klingelt es normal. In der Sperrfrist lässt sich Zuhause nicht ändern.
 - Ein Wächter-Alarm nach der Zeit seit dem Booten fängt eine zurückgestellte Uhr und eine nicht
   angesprungene App ab.
 

@@ -5,7 +5,8 @@ interface RunPreferences {
     fun lastFirstStation(): String?
     fun setLastFirstStation(stationId: String)
 
-    // Wann zuletzt ein Weckvorgang gestartet wurde, damit der Wächter keinen doppelt startet
-    fun lastRunStartedAtMillis(): Long
-    fun setLastRunStartedAtMillis(value: Long)
+    // Wann zuletzt ein Termin erledigt wurde, also gestartet oder bewusst ausgelassen (Standort).
+    // Wächter und Neustart-Nachholen starten dadurch nichts doppelt.
+    fun lastAlarmHandledAtMillis(): Long
+    fun setLastAlarmHandledAtMillis(value: Long)
 }

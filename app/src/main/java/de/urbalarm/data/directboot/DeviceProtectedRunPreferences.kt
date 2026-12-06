@@ -12,9 +12,9 @@ class DeviceProtectedRunPreferences @Inject constructor(private val store: Devic
         store.prefs.edit { putString(KEY_LAST_FIRST, stationId) }
     }
 
-    override fun lastRunStartedAtMillis(): Long = store.prefs.getLong(KEY_LAST_STARTED, 0L)
+    override fun lastAlarmHandledAtMillis(): Long = store.prefs.getLong(KEY_LAST_STARTED, 0L)
 
-    override fun setLastRunStartedAtMillis(value: Long) {
+    override fun setLastAlarmHandledAtMillis(value: Long) {
         // Sofort schreiben, der Wächter verlässt sich nach einem Neustart darauf
         store.prefs.edit(commit = true) { putLong(KEY_LAST_STARTED, value) }
     }

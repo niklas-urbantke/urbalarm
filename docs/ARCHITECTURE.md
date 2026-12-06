@@ -83,6 +83,10 @@ Vorhanden:
   Regeln in `domain/schedule/WatchdogPolicy`,
   `RunSnapshotLoader` (Daten aus der Datenbank oder vor dem Entsperren aus dem Spiegel),
   `DeviceUnlockState`
+- `domain/location`: `HomeLocation`, `LocationFix`, `HomeProximityPolicy` (Entscheidung und
+  Haversine-Entfernung); `domain/usecase/HomeLocationEditor` (Sperrfrist beachten)
+- `location`: `CurrentLocationProvider` (LocationManager, ohne Play Services), `AddressGeocoder`,
+  `LocationGate` (Prüfung zur Weckzeit, genutzt von `AlarmReceiver` und `BootReceiver`)
 - `guard`: `RelaunchGuard` (holt den Klingel-Bildschirm zurück), `OverlayAnchor` (1-Pixel-Overlay,
   nötig für Activity-Starts aus dem Hintergrund ab Android 15), `RingingScreenTracker`,
   `VolumeGuard`, `LockdownAccessibilityService` (Sperre Stufe 2, Regeln in `LockdownPolicy`,

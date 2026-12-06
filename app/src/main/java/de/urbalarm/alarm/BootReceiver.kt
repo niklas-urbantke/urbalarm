@@ -9,6 +9,7 @@ import de.urbalarm.di.ApplicationScope
 import de.urbalarm.domain.repository.RunPreferences
 import de.urbalarm.domain.repository.ScheduleMirror
 import de.urbalarm.domain.time.TimeSource
+import de.urbalarm.location.LocationGate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import java.time.Duration
@@ -26,6 +27,7 @@ class BootReceiver : BroadcastReceiver() {
     @Inject lateinit var runPreferences: RunPreferences
     @Inject lateinit var unlockState: DeviceUnlockState
     @Inject lateinit var time: TimeSource
+    @Inject lateinit var locationGate: LocationGate
     @Inject @ApplicationScope lateinit var scope: CoroutineScope
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -58,9 +60,13 @@ class BootReceiver : BroadcastReceiver() {
         val now = time.now().toInstant().toEpochMilli()
         val missed = mirror.read()?.triggers
             ?.filter { it.triggerAtMillis <= now && now - it.triggerAtMillis <= MISSED_GRACE.toMillis() }
-            ?.filter { it.triggerAtMillis > runPreferences.lastRunStartedAtMillis() }
+            ?.filter { it.triggerAtMillis > runPreferences.lastAlarmHandledAtMillis() }
             ?.maxByOrNull { it.triggerAtMillis }
             ?: return
+        if (locationGate.shouldSkip()) {
+            runPreferences.setLastAlarmHandledAtMillis(now)
+            return
+        }
         Log.i(LOG_TAG, "Verpassten Alarm ${missed.alarmId} nach dem Neustart nachgeholt")
         controller.startRun(missed.alarmId)
     }

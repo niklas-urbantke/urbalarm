@@ -18,13 +18,13 @@ class WatchdogPolicyTest {
     @Test
     fun `alarm already rang normally, watchdog stays quiet`() {
         val expected = 100 * hour
-        assertFalse(WatchdogPolicy.shouldStart(hasUnfinishedRun = false, lastRunStartedAtMillis = expected, expectedAtWallMillis = expected))
-        assertFalse(WatchdogPolicy.shouldStart(hasUnfinishedRun = true, lastRunStartedAtMillis = 0, expectedAtWallMillis = expected))
+        assertFalse(WatchdogPolicy.shouldStart(hasUnfinishedRun = false, lastAlarmHandledAtMillis = expected, expectedAtWallMillis = expected))
+        assertFalse(WatchdogPolicy.shouldStart(hasUnfinishedRun = true, lastAlarmHandledAtMillis = 0, expectedAtWallMillis = expected))
     }
 
     @Test
     fun `clock set back or app did not start, watchdog starts the run`() {
         val expected = 100 * hour
-        assertTrue(WatchdogPolicy.shouldStart(hasUnfinishedRun = false, lastRunStartedAtMillis = expected - 24 * hour, expectedAtWallMillis = expected))
+        assertTrue(WatchdogPolicy.shouldStart(hasUnfinishedRun = false, lastAlarmHandledAtMillis = expected - 24 * hour, expectedAtWallMillis = expected))
     }
 }

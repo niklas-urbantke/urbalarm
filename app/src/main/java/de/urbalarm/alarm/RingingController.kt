@@ -72,7 +72,7 @@ class RingingController @Inject constructor(
         ).copy(snapshot = snapshot)
 
         run.currentTarget?.let(runPreferences::setLastFirstStation)
-        if (!isTrial) runPreferences.setLastRunStartedAtMillis(now().toEpochMilli())
+        if (!isTrial) runPreferences.setLastAlarmHandledAtMillis(now().toEpochMilli())
         runStore.save(run)
         resumedInThisProcess = true
         stepCounter.start()

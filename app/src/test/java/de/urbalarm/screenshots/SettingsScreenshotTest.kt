@@ -3,7 +3,10 @@ package de.urbalarm.screenshots
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import de.urbalarm.domain.location.GeoPoint
+import de.urbalarm.domain.location.HomeLocation
 import de.urbalarm.setup.Protection
+import de.urbalarm.ui.screens.settings.LocationAccess
 import de.urbalarm.ui.screens.settings.SettingsActions
 import de.urbalarm.ui.screens.settings.SettingsContent
 import de.urbalarm.ui.screens.settings.SettingsUiState
@@ -27,9 +30,21 @@ class SettingsScreenshotTest {
     @Test
     fun protectionOverview() {
         val state = SettingsUiState(
-            mapOf(Protection.FullScreen to true, Protection.Overlay to true, Protection.Accessibility to false, Protection.DeviceAdmin to false),
+            protections = mapOf(Protection.FullScreen to true, Protection.Overlay to true, Protection.Accessibility to false, Protection.DeviceAdmin to false),
         )
         composeRule.setContent { UrbalarmTheme { SettingsContent(state = state, actions = SettingsActions()) } }
         captureScreenRoboImage(screenshotPath("11_settings_protection"))
+    }
+
+    @OptIn(ExperimentalRoborazziApi::class)
+    @Test
+    fun homeLocation() {
+        val state = SettingsUiState(
+            protections = Protection.entries.associateWith { true },
+            home = HomeLocation(GeoPoint(50.9413, 6.9583), label = "Domkloster 4, Köln"),
+            locationAccess = LocationAccess.Always,
+        )
+        composeRule.setContent { UrbalarmTheme { SettingsContent(state = state, actions = SettingsActions()) } }
+        captureScreenRoboImage(screenshotPath("14_settings_home"))
     }
 }

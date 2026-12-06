@@ -220,4 +220,22 @@
     <string name="early_wake_wrong">Das stimmt nicht, versuch es noch einmal.</string>
     <string name="early_wake_done">Der heutige Alarm fällt aus. Guten Morgen!</string>
     <string name="early_wake_not_allowed">Das geht nur in der Stunde vor dem Alarm.</string>
+
+    <!-- Zuhause und Standort -->
+    <string name="home_section">Unterwegs</string>
+    <string name="home_title">Zuhause</string>
+    <string name="home_not_set">Nicht festgelegt, der Alarm klingelt überall.</string>
+    <string name="home_coordinates">%1$.4f, %2$.4f</string>
+    <string name="home_explanation">Bist du zur Weckzeit sicher mehr als 1 km von hier entfernt, fällt der Alarm an diesem Tag aus. Ohne Standort, bei ungenauer oder vorgetäuschter Messung klingelt er normal.</string>
+    <string name="home_use_current">Aktueller Standort</string>
+    <string name="home_enter_address">Adresse eingeben</string>
+    <string name="home_address_label">Straße, Hausnummer, Ort</string>
+    <string name="home_clear">Entfernen</string>
+    <string name="home_saved">Zuhause gespeichert</string>
+    <string name="home_cleared">Zuhause entfernt, der Alarm klingelt überall</string>
+    <string name="home_no_location">Kein Standort ermittelt. Ist der Standort eingeschaltet?</string>
+    <string name="home_address_not_found">Adresse nicht gefunden. Besteht eine Internetverbindung?</string>
+    <string name="home_locked">In der Sperrfrist lässt sich Zuhause nicht ändern.</string>
+    <string name="home_permission_none">Ohne Standort-Erlaubnis kann urbalarm nicht prüfen, ob du zu Hause bist. Der Alarm klingelt dann immer.</string>
+    <string name="home_permission_background">Für die Prüfung zur Weckzeit braucht urbalarm den Standort „Immer erlauben“. In der App-Info unter Berechtigungen, Standort.</string>
 </resources>
