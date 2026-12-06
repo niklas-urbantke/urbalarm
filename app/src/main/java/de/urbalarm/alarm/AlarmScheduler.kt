@@ -31,6 +31,16 @@ class AlarmScheduler @Inject constructor(
         }
     }
 
+    // Probealarm über denselben Weg wie ein echter Alarm, z. B. um den Sperrbildschirm zu testen
+    @SuppressLint("MissingPermission")
+    fun scheduleTrial(triggerAtMillis: Long) {
+        val intent = Intent(context, AlarmReceiver::class.java)
+            .setAction(AlarmReceiver.ACTION_FIRE)
+            .putExtra(AlarmReceiver.EXTRA_TRIAL, true)
+        val operation = PendingIntent.getBroadcast(context, TRIAL_REQUEST_CODE, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        alarmManager.setAlarmClock(AlarmManager.AlarmClockInfo(triggerAtMillis, showPendingIntent()), operation)
+    }
+
     fun cancel(alarmId: Long) {
         alarmManager.cancel(firePendingIntent(alarmId))
     }
@@ -60,5 +70,6 @@ class AlarmScheduler @Inject constructor(
 
     private companion object {
         const val SHOW_REQUEST_CODE = -1
+        const val TRIAL_REQUEST_CODE = -2
     }
 }

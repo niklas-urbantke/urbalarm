@@ -12,7 +12,9 @@ data class AlarmItem(
 data class AlarmListUiState(
     val items: List<AlarmItem> = emptyList(),
     val hasEnoughStations: Boolean = true,
+    // Ohne Vollbild-Erlaubnis erscheint der Alarm nicht über dem Sperrbildschirm
+    val canShowFullScreen: Boolean = true,
     val isLoading: Boolean = true,
 )
 
-enum class AlarmListEvent { ToggleBlockedByLock, NotEnoughStations, OpenRinging, RunAlreadyActive }
+enum class AlarmListEvent { ToggleBlockedByLock, NotEnoughStations, OpenRinging, RunAlreadyActive, TrialScheduled }

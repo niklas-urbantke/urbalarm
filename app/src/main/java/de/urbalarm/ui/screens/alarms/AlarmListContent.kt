@@ -11,13 +11,17 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import de.urbalarm.R
@@ -32,6 +36,8 @@ data class AlarmListActions(
     val onOpen: (id: Long) -> Unit = {},
     val onToggle: (id: Long, enabled: Boolean) -> Unit = { _, _ -> },
     val onTrial: () -> Unit = {},
+    val onTrialDelayed: () -> Unit = {},
+    val onFixFullScreen: () -> Unit = {},
 )
 
 @Composable
@@ -40,11 +46,20 @@ fun AlarmListContent(
     actions: AlarmListActions,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
+    var showTrialDialog by remember { mutableStateOf(false) }
+    if (showTrialDialog) {
+        TrialDialog(
+            onNow = { showTrialDialog = false; actions.onTrial() },
+            onDelayed = { showTrialDialog = false; actions.onTrialDelayed() },
+            onDismiss = { showTrialDialog = false },
+        )
+    }
+
     AppScreenScaffold(
         title = stringResource(R.string.nav_alarms),
         snackbarHostState = snackbarHostState,
         actions = {
-            IconButton(onClick = actions.onTrial, enabled = state.hasEnoughStations) {
+            IconButton(onClick = { showTrialDialog = true }, enabled = state.hasEnoughStations) {
                 Icon(Icons.Outlined.PlayCircle, contentDescription = stringResource(R.string.alarm_trial))
             }
         },
@@ -56,7 +71,7 @@ fun AlarmListContent(
             )
         },
     ) { padding ->
-        if (!state.isLoading && state.items.isEmpty() && state.hasEnoughStations) {
+        if (!state.isLoading && state.items.isEmpty() && state.hasEnoughStations && state.canShowFullScreen) {
             EmptyState(
                 icon = Icons.Outlined.Alarm,
                 title = stringResource(R.string.alarms_empty_title),
@@ -75,6 +90,17 @@ fun AlarmListContent(
             ),
             verticalArrangement = Arrangement.spacedBy(Dimens.listItemSpacing),
         ) {
+            if (!state.canShowFullScreen) {
+                item {
+                    InfoCard(
+                        icon = Icons.Outlined.Warning,
+                        text = stringResource(R.string.alarm_fullscreen_missing),
+                        tone = InfoTone.Warning,
+                        actionLabel = stringResource(R.string.alarm_fullscreen_fix),
+                        onAction = actions.onFixFullScreen,
+                    )
+                }
+            }
             if (!state.isLoading && !state.hasEnoughStations) {
                 item {
                     InfoCard(icon = Icons.Outlined.QrCode2, text = stringResource(R.string.alarm_needs_stations), tone = InfoTone.Warning)

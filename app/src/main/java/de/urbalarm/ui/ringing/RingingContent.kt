@@ -1,5 +1,6 @@
 package de.urbalarm.ui.ringing
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -71,7 +73,13 @@ fun RingingContent(
                 }
             }
             if (state.isTrial && state.stage !is RingingStage.Finished) {
-                OutlinedButton(onClick = onCancelTrial, modifier = Modifier.fillMaxWidth()) {
+                // Auf Rot und Grün in der Vordergrundfarbe, sonst wäre der Knopf kaum lesbar
+                OutlinedButton(
+                    onClick = onCancelTrial,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = content),
+                    border = BorderStroke(Dimens.borderThin, content),
+                ) {
                     Text(stringResource(R.string.ringing_cancel_trial))
                 }
             }

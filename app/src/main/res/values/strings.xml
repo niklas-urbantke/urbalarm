@@ -143,6 +143,8 @@
     <string name="alarm_error_disabled">In der Sperrfrist lässt sich der Alarm nicht löschen oder deaktivieren.</string>
     <string name="alarm_error_lock_shortened">Die Sperrfrist lässt sich jetzt nicht verkürzen.</string>
     <string name="alarm_error_stations">Lege zuerst mindestens zwei Orte an.</string>
+    <string name="alarm_fullscreen_missing">Vollbild-Benachrichtigungen sind nicht erlaubt. Ohne sie erscheint der Alarm nicht über dem Sperrbildschirm.</string>
+    <string name="alarm_fullscreen_fix">Erlauben</string>
     <string name="alarm_error_run_active">Es läuft bereits ein Weckvorgang.</string>
 
     <!-- Klingeln -->
@@ -167,4 +169,8 @@
         <item quantity="other">Zu wenig bewegt: mindestens %1$d Schritte, gezählt %2$d.</item>
     </plurals>
     <string name="alarm_trial">Probealarm</string>
+    <string name="alarm_trial_message">Der Probealarm läuft wie ein echter, lässt sich aber jederzeit abbrechen. Mit Verzögerung kannst du vorher das Handy sperren und prüfen, ob der Alarm über dem Sperrbildschirm erscheint.</string>
+    <string name="alarm_trial_now">Jetzt starten</string>
+    <string name="alarm_trial_delayed">In 30 Sekunden</string>
+    <string name="alarm_trial_scheduled">Probealarm in 30 Sekunden. Sperr jetzt das Handy.</string>
 </resources>

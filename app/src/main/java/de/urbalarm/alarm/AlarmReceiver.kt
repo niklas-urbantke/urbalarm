@@ -21,12 +21,13 @@ class AlarmReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != ACTION_FIRE) return
-        val alarmId = intent.getLongExtra(EXTRA_ALARM_ID, -1L)
+        val isTrial = intent.getBooleanExtra(EXTRA_TRIAL, false)
+        val alarmId = if (isTrial) RingingController.TRIAL_ALARM_ID else intent.getLongExtra(EXTRA_ALARM_ID, -1L)
 
         val pending = goAsync()
         scope.launch {
             try {
-                val started = controller.startRun(alarmId)
+                val started = controller.startRun(alarmId, isTrial)
                 Log.i(LOG_TAG, "Alarm $alarmId fällig, Weckvorgang gestartet: $started")
                 if (started) openRingingScreen(context)
                 // Wiederholende Alarme gleich für den nächsten Termin eintragen
@@ -47,6 +48,7 @@ class AlarmReceiver : BroadcastReceiver() {
     companion object {
         const val ACTION_FIRE = "de.urbalarm.action.FIRE_ALARM"
         const val EXTRA_ALARM_ID = "alarm_id"
+        const val EXTRA_TRIAL = "trial"
         private const val LOG_TAG = "urbalarm.alarm"
     }
 }

@@ -44,8 +44,15 @@ Wächter-Alarm, Uhrzeit-Schutz).
   Handys beendet ihn. Wird in Phase 7 durch einen dauerhaften Speicher ersetzt.
 - Laufzeit-Berechtigungen (Benachrichtigungen, Bewegungsdaten) fragt vorerst `MainActivity` beim
   Start ab. Der Einrichtungsassistent (Phase 12) ersetzt das.
-- Klärung am Gerät: Öffnet sich der Klingel-Bildschirm auch bei entsperrtem Handy? Der
-  `AlarmReceiver` versucht dafür einen direkten Activity-Start zusätzlich zur Vollbild-Benachrichtigung.
+- Gerätetest 2026-12-06 (Motorola, Android 17): Probealarm klingelt, Ton mit USAGE_ALARM über den
+  Lautsprecher, Abbrechen beendet Dienst und Ton. Gesperrt: Der direkte Activity-Start aus dem
+  Hintergrund wird von Android blockiert (BAL). Die Vollbild-Benachrichtigung wurde zunächst
+  abgelehnt, weil per APK installierte Apps ab Android 14 die Erlaubnis nicht automatisch
+  bekommen. Nach dem Erlauben erscheint der Alarm über dem Sperrbildschirm. Die Alarmliste warnt
+  jetzt, wenn die Erlaubnis fehlt.
+- Offene Lücke (Phase 7/8): Über eine andere Benachrichtigung kommt man aus dem Klingel-Bildschirm
+  heraus. Zurückholen aus dem Hintergrund braucht die Erlaubnis "Über anderen Apps einblenden"
+  (Ausnahme von der BAL-Sperre), die Benachrichtigungsleiste schließt der Accessibility-Service.
 - Die Orte des Nutzers: Küche, Wohnzimmer, Bad, Balkon (auch als Vorschläge im Dialog hinterlegt).
 
 - Annahmen aus dem Plan, die der Nutzer noch ändern kann: max. 3 Strafcodes, Wach-Check nach
