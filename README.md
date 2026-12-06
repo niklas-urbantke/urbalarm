@@ -26,8 +26,9 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 - Ein Alarm lässt sich erst aktivieren, wenn mindestens zwei Orte angelegt sind.
 - Orte anlegen, umbenennen, löschen. Jeder Ort bekommt einen QR-Code mit zufälligem 128-Bit-Geheimnis.
 - Codes neu erzeugen: Der alte Ausdruck ist danach wertlos, zum Beispiel wenn jemand ihn abfotografiert hat.
-- Master-Code als Notausgang, getrennt neu erzeugbar.
-- Export als druckfertiges A4-PDF: zwei Orte pro Seite mit Schnittlinie, der Master-Code auf einer eigenen Seite.
+- Master-Code als Notausgang, neu erzeugbar oder mit eigenem Text.
+- Export als druckfertiges A4-PDF: Jeder Code ist exakt 7 x 7 cm groß und beschriftet, 6 Codes pro
+  Seite, gestrichelte Schnittlinien. Der Master-Code ist als letzter Eintrag dabei.
 - Scanner mit Bildschirm-Erkennung: Die Taschenlampe blitzt kurz auf, bei eingefrorener Belichtung.
   Papier wird dabei in den weißen Feldern viel heller als in den schwarzen, die Glasscheibe eines
   Displays spiegelt dagegen überall gleich. Dazu kommt eine Prüfung auf Pixelraster und Moiré.

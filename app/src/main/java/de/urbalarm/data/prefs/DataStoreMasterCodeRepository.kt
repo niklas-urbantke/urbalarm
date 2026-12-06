@@ -32,6 +32,10 @@ class DataStoreMasterCodeRepository @Inject constructor(
         dataStore.edit { it[KEY_SECRET] = secretGenerator.newSecret() }
     }
 
+    override suspend fun setSecret(secret: String) {
+        dataStore.edit { it[KEY_SECRET] = secret }
+    }
+
     private suspend fun ensureExists() {
         dataStore.edit { prefs ->
             if (prefs[KEY_SECRET] == null) prefs[KEY_SECRET] = secretGenerator.newSecret()

@@ -22,7 +22,7 @@ fun formatTime(time: LocalTime): String = time.format(timeFormatter)
 
 // Sprache der App-Ressourcen, nicht die Java-Standardsprache
 @Composable
-private fun appLocale(): Locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+private fun appLocale(): Locale = LocalConfiguration.current.locales[0]
 
 @Composable
 fun dayShortName(day: DayOfWeek): String = day.getDisplayName(TextStyle.SHORT, appLocale())

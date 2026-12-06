@@ -8,4 +8,7 @@ interface MasterCodeRepository {
     fun observeMasterCode(): Flow<MasterCode>
     suspend fun getMasterCode(): MasterCode
     suspend fun regenerate()
+
+    // Eigener Text statt Zufallsgeheimnis. Der Aufrufer prüft vorher MasterCodeRules.
+    suspend fun setSecret(secret: String)
 }

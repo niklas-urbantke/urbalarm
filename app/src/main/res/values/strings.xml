@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">urbalarm</string>
 
     <!-- Navigation -->
@@ -40,6 +40,14 @@
     <string name="codes_delete_message">Der Ort wird bei künftigen Alarmen nicht mehr abgefragt.</string>
     <string name="codes_master_title">Master-Code</string>
     <string name="codes_master_description">Beendet jeden Alarm sofort. Drucke ihn aus und verstecke ihn an einem schwer erreichbaren Ort. Jede Nutzung beendet deine Serie.</string>
+    <string name="codes_master_set_text">Eigener Text</string>
+    <string name="codes_master_set_text_title">Eigener Master-Text</string>
+    <plurals name="codes_master_set_text_message">
+        <item quantity="one">Der Text steht lesbar im QR-Code und ersetzt das Zufallsgeheimnis. Mindestens %1$d Zeichen, keine Zeilenumbrüche. Der alte Master-Code ist danach ungültig, drucke den neuen aus.</item>
+        <item quantity="other">Der Text steht lesbar im QR-Code und ersetzt das Zufallsgeheimnis. Mindestens %1$d Zeichen, keine Zeilenumbrüche. Der alte Master-Code ist danach ungültig, drucke den neuen aus.</item>
+    </plurals>
+    <string name="codes_master_set_text_label">Text</string>
+    <string name="codes_master_text_saved">Master-Text gespeichert. Jetzt neu drucken.</string>
     <string name="codes_master_regenerate_title">Master-Code neu erzeugen?</string>
     <string name="codes_master_regenerate_message">Der alte Master-Code wird sofort ungültig. Drucke den neuen aus, bevor der nächste Alarm klingelt.</string>
     <string name="codes_export">Als PDF drucken</string>
@@ -65,9 +73,8 @@
 
     <!-- Druckvorlage -->
     <string name="print_station_hint">urbalarm: diesen Code beim Wecken scannen</string>
-    <string name="print_master_title">Master-Code</string>
-    <string name="print_master_hint">urbalarm: Notausgang</string>
-    <string name="print_master_explanation">Dieser Code beendet jeden laufenden Alarm sofort. Verstecke ihn getrennt von den anderen Codes an einem schwer erreichbaren Ort, zum Beispiel im Keller oder bei Freunden. Die Nutzung wird in der Statistik vermerkt und beendet deine Serie. Wenn du ihn neu erzeugst, ist dieser Ausdruck wertlos.</string>
+    <string name="print_master_title">Master-Code (Notausgang)</string>
+    <string name="print_master_hint">Beendet jeden Alarm sofort. Getrennt verstecken.</string>
 
     <!-- Scanner -->
     <string name="scanner_title_test">Scanner testen</string>
@@ -103,7 +110,7 @@
     <string name="alarm_days_workdays">Werktags</string>
     <string name="alarm_days_weekend">Wochenende</string>
     <string name="alarm_rings_in">Klingelt %1$s</string>
-    <string name="alarm_countdown_hours_minutes">in %1$d Std. %2$d Min.</string>
+    <string name="alarm_countdown_hours_minutes" tools:ignore="PluralsCandidate">in %1$d Std. %2$d Min.</string>
     <plurals name="alarm_countdown_days">
         <item quantity="one">in %1$d Tag %2$d Std.</item>
         <item quantity="other">in %1$d Tagen %2$d Std.</item>

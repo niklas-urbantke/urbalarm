@@ -20,7 +20,7 @@ data class CodesUiState(
 }
 
 // Einmalige Rückmeldungen an die Oberfläche
-enum class CodesEvent { ExportSucceeded, ExportFailed, BlockedByLock, BlockedTooFew }
+enum class CodesEvent { ExportSucceeded, ExportFailed, BlockedByLock, BlockedTooFew, MasterTextSaved }
 
 // Welcher Dialog gerade offen ist. Ein einziges Feld statt vieler Booleans.
 sealed interface CodesDialog {
@@ -31,4 +31,5 @@ sealed interface CodesDialog {
     data class DeleteStation(val station: Station) : CodesDialog
     data object ShowMaster : CodesDialog
     data object RegenerateMaster : CodesDialog
+    data object SetMasterText : CodesDialog
 }

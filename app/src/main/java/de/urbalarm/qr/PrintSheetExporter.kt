@@ -6,12 +6,10 @@ import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
-import android.net.Uri
 import android.graphics.pdf.PdfDocument
-import android.text.Layout
-import android.text.StaticLayout
+import android.net.Uri
 import android.text.TextPaint
-import androidx.core.graphics.withTranslation
+import android.text.TextUtils
 import dagger.hilt.android.qualifiers.ApplicationContext
 import de.urbalarm.R
 import de.urbalarm.domain.model.MasterCode
@@ -19,12 +17,23 @@ import de.urbalarm.domain.model.Station
 import java.io.OutputStream
 import javax.inject.Inject
 
-// Erzeugt das Druck-PDF: zwei Orte pro A4-Seite mit Schnittlinie, der Master-Code bekommt eine
-// eigene Seite, damit man ihn getrennt verstecken kann.
+// Erzeugt das Druck-PDF: QR-Codes in exakt 7 x 7 cm, so viele pro A4-Seite wie hineinpassen,
+// jeweils mit Ortsname darüber und Hinweis darunter. Der Master-Code kommt als letzter Eintrag
+// dazu und ist an seiner Beschriftung erkennbar. Gestrichelte Linien zeigen, wo geschnitten wird.
 class PrintSheetExporter @Inject constructor(
     @ApplicationContext private val context: Context,
     private val qrRenderer: QrBitmapRenderer,
 ) {
+
+    private data class PrintItem(val title: String, val hint: String, val payload: String)
+
+    private val layout = PrintSheetLayout(
+        pageWidth = PrintSheetStyle.PAGE_WIDTH.toFloat(),
+        pageHeight = PrintSheetStyle.PAGE_HEIGHT.toFloat(),
+        margin = PrintSheetStyle.PAGE_MARGIN,
+        minCellWidth = PrintSheetStyle.CELL_MIN_WIDTH,
+        minCellHeight = PrintSheetStyle.CELL_MIN_HEIGHT,
+    )
 
     private val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         color = PrintSheetStyle.TEXT
@@ -37,15 +46,14 @@ class PrintSheetExporter @Inject constructor(
         textSize = PrintSheetStyle.HINT_SIZE
         textAlign = Paint.Align.CENTER
     }
-    private val bodyPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = PrintSheetStyle.TEXT
-        textSize = PrintSheetStyle.BODY_SIZE
-    }
     private val cutPaint = Paint().apply {
         color = PrintSheetStyle.CUT_LINE
         strokeWidth = PrintSheetStyle.CUT_LINE_WIDTH
         pathEffect = DashPathEffect(floatArrayOf(PrintSheetStyle.CUT_DASH, PrintSheetStyle.CUT_DASH), 0f)
     }
+
+    // Ohne Glättung, damit die Modulkanten scharf bleiben
+    private val qrPaint = Paint().apply { isFilterBitmap = false }
 
     // Schreibt direkt in eine vom Nutzer gewählte Datei (Storage Access Framework).
     fun exportTo(uri: Uri, stations: List<Station>, masterCode: MasterCode) {
@@ -54,88 +62,55 @@ class PrintSheetExporter @Inject constructor(
     }
 
     fun export(stations: List<Station>, masterCode: MasterCode, output: OutputStream) {
-        val document = PdfDocument()
-        var pageNumber = 1
+        val items = stations.map { station ->
+            PrintItem(station.name, context.getString(R.string.print_station_hint), QrPayloadCodec.encode(station))
+        } + PrintItem(
+            context.getString(R.string.print_master_title),
+            context.getString(R.string.print_master_hint),
+            QrPayloadCodec.encode(masterCode),
+        )
 
-        stations.chunked(STATIONS_PER_PAGE).forEach { pair ->
-            val page = document.startPage(pageInfo(pageNumber++))
-            drawStationPage(page.canvas, pair)
+        val document = PdfDocument()
+        for (pageIndex in 0 until layout.pageCount(items.size)) {
+            val pageInfo = PdfDocument.PageInfo.Builder(PrintSheetStyle.PAGE_WIDTH, PrintSheetStyle.PAGE_HEIGHT, pageIndex + 1).create()
+            val page = document.startPage(pageInfo)
+            drawCutLines(page.canvas)
+            items.indices
+                .filter { layout.cell(it).page == pageIndex }
+                .forEach { drawItem(page.canvas, layout.cell(it), items[it]) }
             document.finishPage(page)
         }
-
-        val masterPage = document.startPage(pageInfo(pageNumber))
-        drawMasterPage(masterPage.canvas, masterCode)
-        document.finishPage(masterPage)
-
         document.writeTo(output)
         document.close()
     }
 
-    private fun pageInfo(number: Int) =
-        PdfDocument.PageInfo.Builder(PrintSheetStyle.PAGE_WIDTH, PrintSheetStyle.PAGE_HEIGHT, number).create()
-
-    private fun drawStationPage(canvas: Canvas, stations: List<Station>) {
-        val halfHeight = PrintSheetStyle.PAGE_HEIGHT / 2f
-        stations.forEachIndexed { index, station ->
-            drawCodeBlock(
-                canvas = canvas,
-                top = index * halfHeight,
-                height = halfHeight,
-                title = station.name,
-                hint = context.getString(R.string.print_station_hint),
-                payload = QrPayloadCodec.encode(station),
-            )
-        }
-        if (stations.size == STATIONS_PER_PAGE) {
-            canvas.drawLine(PrintSheetStyle.PAGE_MARGIN, halfHeight, PrintSheetStyle.PAGE_WIDTH - PrintSheetStyle.PAGE_MARGIN, halfHeight, cutPaint)
-        }
+    private fun drawCutLines(canvas: Canvas) {
+        val pageWidth = PrintSheetStyle.PAGE_WIDTH.toFloat()
+        val pageHeight = PrintSheetStyle.PAGE_HEIGHT.toFloat()
+        layout.verticalCuts().forEach { x -> canvas.drawLine(x, 0f, x, pageHeight, cutPaint) }
+        layout.horizontalCuts().forEach { y -> canvas.drawLine(0f, y, pageWidth, y, cutPaint) }
     }
 
-    private fun drawMasterPage(canvas: Canvas, masterCode: MasterCode) {
-        val blockHeight = PrintSheetStyle.PAGE_HEIGHT / 2f
-        drawCodeBlock(
-            canvas = canvas,
-            top = 0f,
-            height = blockHeight,
-            title = context.getString(R.string.print_master_title),
-            hint = context.getString(R.string.print_master_hint),
-            payload = QrPayloadCodec.encode(masterCode),
-        )
-
-        // Erklärtext unter dem Code, mit Zeilenumbruch
-        val textWidth = (PrintSheetStyle.PAGE_WIDTH - 2 * PrintSheetStyle.PAGE_MARGIN).toInt()
-        val text = context.getString(R.string.print_master_explanation)
-        val layout = StaticLayout.Builder.obtain(text, 0, text.length, bodyPaint, textWidth)
-            .setAlignment(Layout.Alignment.ALIGN_NORMAL)
-            .build()
-        canvas.withTranslation(PrintSheetStyle.PAGE_MARGIN, blockHeight + PrintSheetStyle.PAGE_MARGIN) {
-            layout.draw(this)
-        }
-    }
-
-    private fun drawCodeBlock(canvas: Canvas, top: Float, height: Float, title: String, hint: String, payload: String) {
-        val centerX = PrintSheetStyle.PAGE_WIDTH / 2f
-        val qrSize = PrintSheetStyle.QR_SIZE.toFloat()
+    private fun drawItem(canvas: Canvas, cell: PrintCell, item: PrintItem) {
+        val centerX = cell.left + cell.width / 2f
+        val qrSize = PrintSheetStyle.QR_SIZE
         val contentHeight = PrintSheetStyle.TITLE_SIZE + PrintSheetStyle.TITLE_GAP + qrSize +
             PrintSheetStyle.HINT_GAP + PrintSheetStyle.HINT_SIZE
-        var y = top + (height - contentHeight) / 2f
+        val textWidth = cell.width - 2 * PrintSheetStyle.QUIET_ZONE
+        var y = cell.top + (cell.height - contentHeight) / 2f
 
         y += PrintSheetStyle.TITLE_SIZE
-        canvas.drawText(title, centerX, y, titlePaint)
+        canvas.drawText(ellipsize(item.title, titlePaint, textWidth), centerX, y, titlePaint)
         y += PrintSheetStyle.TITLE_GAP
 
-        val bitmap = qrRenderer.render(payload, PrintSheetStyle.QR_SIZE * QR_OVERSAMPLING)
-        canvas.drawBitmap(bitmap, null, RectF(centerX - qrSize / 2f, y, centerX + qrSize / 2f, y + qrSize), null)
+        val bitmap = qrRenderer.renderForPrint(item.payload, PrintSheetStyle.PIXELS_PER_MODULE)
+        canvas.drawBitmap(bitmap, null, RectF(centerX - qrSize / 2f, y, centerX + qrSize / 2f, y + qrSize), qrPaint)
         bitmap.recycle()
         y += qrSize + PrintSheetStyle.HINT_GAP + PrintSheetStyle.HINT_SIZE
 
-        canvas.drawText(hint, centerX, y, hintPaint)
+        canvas.drawText(ellipsize(item.hint, hintPaint, textWidth), centerX, y, hintPaint)
     }
 
-    private companion object {
-        const val STATIONS_PER_PAGE = 2
-
-        // Bitmap höher auflösen als die Seitenpunkte, damit der Druck scharf wird
-        const val QR_OVERSAMPLING = 4
-    }
+    private fun ellipsize(text: String, paint: TextPaint, width: Float): String =
+        TextUtils.ellipsize(text, paint, width, TextUtils.TruncateAt.END).toString()
 }

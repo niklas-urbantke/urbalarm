@@ -31,7 +31,7 @@ class FakeAlarmRepository(initial: List<Alarm> = emptyList()) : AlarmRepository 
 
 class FakeStationRepository(initial: List<Station> = emptyList()) : StationRepository {
     private val state = MutableStateFlow(initial)
-    var regenerated = mutableListOf<String>()
+    val regenerated = mutableListOf<String>()
 
     override fun observeStations(): Flow<List<Station>> = state
     override suspend fun getStations(): List<Station> = state.value

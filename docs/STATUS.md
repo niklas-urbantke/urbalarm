@@ -29,8 +29,11 @@ Foreground Service, Vollbild über dem Sperrbildschirm, Lautsprecher-Zwang).
 
 ## Offene Punkte
 
-- Der PDF-Export ist auf dem Motorola Signature geprüft (2026-12-06): Layout korrekt, alle Codes
-  inkl. Master per `zbarimg` lesbar. Einen Unit-Test gibt es dafür nicht, weil Robolectric
+- Der Nutzer hat einen eigenen Master-Text. Er gibt ihn selbst in der App ein (Codes, Master-Code,
+  "Eigener Text"). Der Text gehört nicht ins Repo.
+
+- Der PDF-Export ist auf dem Motorola Signature geprüft (2026-12-06): Codes exakt 70 mm,
+  6 pro Seite, alle inkl. Master per `zbarimg` lesbar. Einen Unit-Test gibt es dafür nicht, weil Robolectric
   `PdfDocument` nicht ausführen kann.
 - Auf dem Testgerät sind die Test-Orte "Küche" und "Bad" angelegt, das Test-PDF liegt in
   `Download/urbalarm-codes.pdf`. Vor dem echten Einsatz neu erzeugen oder löschen.

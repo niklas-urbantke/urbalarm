@@ -32,6 +32,7 @@ fun CodesScreen(onOpenScanner: (ScannerMode) -> Unit, viewModel: CodesViewModel 
                 CodesEvent.ExportFailed -> R.string.codes_export_failed
                 CodesEvent.BlockedByLock -> R.string.codes_blocked_lock
                 CodesEvent.BlockedTooFew -> R.string.codes_blocked_too_few
+                CodesEvent.MasterTextSaved -> R.string.codes_master_text_saved
             }
             snackbarHostState.showSnackbar(resources.getString(message))
         }
@@ -47,6 +48,7 @@ fun CodesScreen(onOpenScanner: (ScannerMode) -> Unit, viewModel: CodesViewModel 
             onRegenerate = viewModel::regenerateStation,
             onDelete = viewModel::deleteStation,
             onRegenerateMaster = viewModel::regenerateMaster,
+            onSetMasterText = viewModel::setMasterText,
             onExport = { exportLauncher.launch(exportFileName) },
             onTestScanner = { onOpenScanner(ScannerMode.Test) },
             onCalibrate = { onOpenScanner(ScannerMode.Calibrate) },

@@ -39,8 +39,13 @@ class QrPayloadCodecTest {
             "other:abc:00ff",
             "urbalarm::00ff",
             "urbalarm:abc:",
-            "urbalarm:abc:00ff:extra",
         ).forEach { assertNull(it, QrPayloadCodec.decode(it)) }
+    }
+
+    @Test
+    fun `master text may contain colons, dashes and apostrophes`() {
+        val text = "it's-a:long-phrase:with-colons"
+        assertEquals(QrPayload.MasterCode(text), QrPayloadCodec.decode(QrPayloadCodec.encode(MasterCode(text))))
     }
 
     @Test

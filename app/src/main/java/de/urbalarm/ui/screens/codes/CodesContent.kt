@@ -35,6 +35,7 @@ data class CodesActions(
     val onRegenerate: (id: String) -> Unit = {},
     val onDelete: (id: String) -> Unit = {},
     val onRegenerateMaster: () -> Unit = {},
+    val onSetMasterText: (String) -> Unit = {},
     val onExport: () -> Unit = {},
     val onTestScanner: () -> Unit = {},
     val onCalibrate: () -> Unit = {},
@@ -112,6 +113,7 @@ fun CodesContent(
                     MasterCodeCard(
                         onShow = { dialog = CodesDialog.ShowMaster },
                         onRegenerate = { dialog = CodesDialog.RegenerateMaster },
+                        onSetText = { dialog = CodesDialog.SetMasterText },
                     )
                 }
             }

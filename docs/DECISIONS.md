@@ -2,6 +2,16 @@
 
 Ergänzungen und Abweichungen gegenüber `docs/PLAN.md`, neueste oben.
 
+## 2026-12-06: Druckvorlage mit 7 x 7 cm, eigener Master-Text
+- Auf Wunsch des Nutzers ist jeder QR-Code exakt 7 x 7 cm groß, mit Ortsname darüber und Hinweis
+  darunter. Pro A4-Seite passen 6 Codes (2 x 3), das Raster wird in `PrintSheetLayout` aus den
+  Maßen berechnet. Der Master-Code steht nicht mehr auf einer eigenen Seite, sondern als letzter
+  Eintrag im Raster, damit möglichst wenig Papier verbraucht wird. Er ist an der Beschriftung
+  "Master-Code (Notausgang)" erkennbar und wird einfach ausgeschnitten.
+- Der Master-Code kann statt des Zufallsgeheimnisses einen eigenen Text enthalten (mindestens
+  12 Zeichen, keine Zeilenumbrüche). Der Text wird nur in der App eingegeben und liegt nur auf dem
+  Gerät, bewusst nie im Repo, weil das Repo veröffentlicht werden soll.
+
 ## 2026-12-06: Bildschirm-Erkennung über den Reflexionskontrast
 Statt drei getrennter Detektoren (Taschenlampe, Moiré, Glanz) gibt es zwei Signale:
 1. Reflexionstest: Belichtung und Weißabgleich einfrieren, je ein Bild ohne und mit Lampe.

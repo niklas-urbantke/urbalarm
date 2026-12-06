@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import de.urbalarm.domain.lock.LockWindowPolicy
+import de.urbalarm.domain.model.MasterCodeRules
 import de.urbalarm.domain.repository.AlarmRepository
 import de.urbalarm.domain.repository.MasterCodeRepository
 import de.urbalarm.domain.repository.StationRepository
@@ -67,6 +68,14 @@ class CodesViewModel @Inject constructor(
 
     fun regenerateMaster() {
         viewModelScope.launch { masterCodeRepository.regenerate() }
+    }
+
+    fun setMasterText(text: String) {
+        if (!MasterCodeRules.isValid(text)) return
+        viewModelScope.launch {
+            masterCodeRepository.setSecret(MasterCodeRules.normalize(text))
+            eventChannel.send(CodesEvent.MasterTextSaved)
+        }
     }
 
     fun exportPdf(uri: Uri) {

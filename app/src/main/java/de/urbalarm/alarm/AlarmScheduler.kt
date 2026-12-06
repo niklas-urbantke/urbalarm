@@ -1,5 +1,6 @@
 package de.urbalarm.alarm
 
+import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
@@ -34,6 +35,9 @@ class AlarmScheduler @Inject constructor(
         alarmManager.cancel(firePendingIntent(alarmId))
     }
 
+    // Lint kennt nur SCHEDULE_EXACT_ALARM. Wecker-Apps bekommen ab Android 13 stattdessen
+    // USE_EXACT_ALARM, das ohne Rückfrage gilt und im Manifest steht.
+    @SuppressLint("MissingPermission")
     private fun schedule(alarmId: Long, triggerAtMillis: Long) {
         val info = AlarmManager.AlarmClockInfo(triggerAtMillis, showPendingIntent())
         alarmManager.setAlarmClock(info, firePendingIntent(alarmId))

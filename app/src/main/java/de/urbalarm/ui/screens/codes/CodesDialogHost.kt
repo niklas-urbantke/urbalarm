@@ -67,6 +67,11 @@ internal fun CodesDialogHost(
             )
         }
 
+        CodesDialog.SetMasterText -> MasterTextDialog(
+            onConfirm = { actions.onSetMasterText(it); onDismiss() },
+            onDismiss = onDismiss,
+        )
+
         CodesDialog.RegenerateMaster -> ConfirmDialog(
             title = stringResource(R.string.codes_master_regenerate_title),
             message = stringResource(R.string.codes_master_regenerate_message),
