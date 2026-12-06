@@ -26,7 +26,12 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 - Nach jedem Scan 60 Sekunden Ruhe, der nächste Ort ist sofort scannbar. Läuft die Zeit ab,
   klingelt es wieder und ein schon gescannter Ort kommt als Strafe dazu (höchstens 3 pro Morgen).
 - Zwischen zwei Codes muss der Schrittzähler mindestens 5 Schritte zählen.
-- Master-Code beendet den Alarm sofort. Probealarm mit Abbrechen-Knopf zum Ausprobieren.
+- Master-Code beendet den Alarm sofort. Probealarm mit Abbrechen-Knopf zum Ausprobieren, auch
+  zeitversetzt, um den Sperrbildschirm zu testen.
+- Der Klingel-Bildschirm holt sich zurück, wenn man ihn verlässt (Home, andere Benachrichtigung,
+  App-Übersicht). Die Alarmlautstärke springt bei jeder Änderung zurück auf Maximum.
+- Ein laufender Alarm übersteht Abstürze und Neustarts. War das Handy zur Weckzeit aus, klingelt es
+  direkt nach dem Hochfahren.
 
 - Alarme mit Uhrzeit, Wochentagen, Klingelton und Sperrfrist (0 bis 12 Stunden). Sie werden exakt
   über den AlarmManager geplant und erscheinen als Wecker in der Statusleiste.

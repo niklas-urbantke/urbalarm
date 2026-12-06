@@ -71,6 +71,13 @@ Vorhanden:
 - `alarm/AlarmService`: Vordergrund-Dienst, spielt Ton und Vibration nur in der Phase Ringing
 - `alarm/AudioController` (Alarmton, voller Pegel, immer eingebauter Lautsprecher),
   `VibrationController`, `AlarmNotifications` (Vollbild-Benachrichtigung)
+- `data/directboot`: geräteverschlüsselter Speicher, lesbar vor dem ersten Entsperren.
+  `DeviceProtectedActiveRunStore` (laufender Weckvorgang), `DeviceProtectedScheduleMirror`
+  (nächste Weckzeiten plus Orte), `DeviceProtectedRunPreferences`, `RunRecords` (Speicherformat
+  mit kotlinx.serialization, getrennt vom Domänenmodell)
+- `alarm/BootReceiver` (Fortsetzen, Neueintragen, verpassten Alarm nachholen),
+  `RunSnapshotLoader` (Daten aus der Datenbank oder vor dem Entsperren aus dem Spiegel),
+  `DeviceUnlockState`
 - `guard`: `RelaunchGuard` (holt den Klingel-Bildschirm zurück), `OverlayAnchor` (1-Pixel-Overlay,
   nötig für Activity-Starts aus dem Hintergrund ab Android 15), `RingingScreenTracker`,
   `VolumeGuard`
@@ -102,6 +109,10 @@ Vorhanden:
 4. Im Cooldown schweigt der Service. Läuft der Cooldown ab, setzt der Controller per
    `AlarmStateMachine.onCooldownExpired` einen Strafcode und es klingelt wieder.
 5. Nach dem letzten Ort oder dem Master-Code ist der Vorgang beendet, der Service stoppt.
+
+Der Vorgang trägt eine Momentaufnahme (`RunSnapshot`) von Orten, Master-Code und Ton. Scans werden
+nur dagegen geprüft. Dadurch wirken Änderungen an Orten während des Alarms nicht, und Dienst und
+Klingel-Bildschirm brauchen keine Datenbank, funktionieren also auch direkt nach einem Neustart.
 
 ## Design-System
 

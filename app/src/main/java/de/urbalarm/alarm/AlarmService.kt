@@ -9,8 +9,6 @@ import android.os.PowerManager
 import dagger.hilt.android.AndroidEntryPoint
 import de.urbalarm.R
 import de.urbalarm.di.ApplicationScope
-import de.urbalarm.domain.repository.AlarmRepository
-import de.urbalarm.domain.repository.StationRepository
 import de.urbalarm.domain.run.ActiveRun
 import de.urbalarm.domain.run.RunPhase
 import de.urbalarm.guard.RelaunchGuard
@@ -30,8 +28,6 @@ class AlarmService : Service() {
     @Inject lateinit var audio: AudioController
     @Inject lateinit var vibration: VibrationController
     @Inject lateinit var notifications: AlarmNotifications
-    @Inject lateinit var alarms: AlarmRepository
-    @Inject lateinit var stations: StationRepository
     @Inject lateinit var relaunchGuard: RelaunchGuard
     @Inject lateinit var volumeGuard: VolumeGuard
     @Inject @ApplicationScope lateinit var scope: CoroutineScope
@@ -56,7 +52,13 @@ class AlarmService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (observeJob == null) observeJob = scope.launch { observeRun() }
+        if (observeJob == null) {
+            observeJob = scope.launch {
+                // Nach einem Absturz startet Android den Dienst neu, dann den Vorgang fortsetzen
+                controller.resumeIfActive(startService = false)
+                observeRun()
+            }
+        }
         return START_STICKY
     }
 
@@ -66,11 +68,10 @@ class AlarmService : Service() {
             .collect { run -> react(run) }
     }
 
-    private suspend fun react(run: ActiveRun?) {
+    private fun react(run: ActiveRun?) {
         when (run?.phase) {
             RunPhase.Ringing -> {
-                val soundUri = alarms.getAlarm(run.alarmId)?.soundUri
-                audio.start(soundUri)
+                audio.start(run.snapshot.soundUri)
                 vibration.start()
                 volumeGuard.start()
                 notifications.update(targetText(run))
@@ -85,8 +86,8 @@ class AlarmService : Service() {
         }
     }
 
-    private suspend fun targetText(run: ActiveRun): String {
-        val name = stations.getStations().firstOrNull { it.id == run.currentTarget }?.name ?: return getString(R.string.notification_ringing_text)
+    private fun targetText(run: ActiveRun): String {
+        val name = run.snapshot.stationName(run.currentTarget) ?: return getString(R.string.notification_ringing_text)
         return getString(R.string.notification_next_station, name)
     }
 

@@ -2,15 +2,14 @@ package de.urbalarm.alarm
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.core.content.ContextCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import de.urbalarm.di.ApplicationScope
-import de.urbalarm.domain.model.Station
+import de.urbalarm.domain.model.MasterCode
 import de.urbalarm.domain.repository.ActiveRunStore
 import de.urbalarm.domain.repository.AlarmRepository
-import de.urbalarm.domain.repository.MasterCodeRepository
 import de.urbalarm.domain.repository.RunPreferences
-import de.urbalarm.domain.repository.StationRepository
 import de.urbalarm.domain.run.ActiveRun
 import de.urbalarm.domain.run.AlarmStateMachine
 import de.urbalarm.domain.run.AlarmStateMachine.Outcome
@@ -43,8 +42,7 @@ class RingingController @Inject constructor(
     @ApplicationContext private val context: Context,
     @ApplicationScope private val scope: CoroutineScope,
     private val runStore: ActiveRunStore,
-    private val stations: StationRepository,
-    private val masterCode: MasterCodeRepository,
+    private val snapshotLoader: RunSnapshotLoader,
     private val alarms: AlarmRepository,
     private val calibrations: CalibrationStore,
     private val runPreferences: RunPreferences,
@@ -57,32 +55,53 @@ class RingingController @Inject constructor(
 
     private val mutex = Mutex()
     private var cooldownJob: Job? = null
+    private var resumedInThisProcess = false
 
     suspend fun startRun(alarmId: Long, isTrial: Boolean = false): Boolean = mutex.withLock {
         if (runStore.activeRun.value?.isFinished == false) return false
-        val stationList = stations.getStations()
-        if (stationList.isEmpty()) return false
+        val snapshot = snapshotLoader.load(alarmId) ?: return false
+        if (snapshot.stations.isEmpty()) return false
 
         val run = machine.start(
             alarmId = alarmId,
-            stationIds = stationList.map { it.id },
+            stationIds = snapshot.stations.map { it.id },
             previousFirst = runPreferences.lastFirstStation(),
-            now = time.now().toInstant(),
+            now = now(),
             isTrial = isTrial,
-            neverFirst = stationList.filter { it.neverFirst }.map { it.id }.toSet(),
-        )
-        run.currentTarget?.let { runPreferences.setLastFirstStation(it) }
+            neverFirst = snapshot.stations.filter { it.neverFirst }.map { it.id }.toSet(),
+        ).copy(snapshot = snapshot)
+
+        run.currentTarget?.let(runPreferences::setLastFirstStation)
+        if (!isTrial) runPreferences.setLastRunStartedAtMillis(now().toEpochMilli())
         runStore.save(run)
+        resumedInThisProcess = true
         stepCounter.start()
         startService()
         true
     }
 
+    // Setzt einen gespeicherten Weckvorgang fort, z. B. nach einem Neustart oder Absturz.
+    // Pro Prozess nur einmal, sonst ginge der Schrittstand verloren.
+    suspend fun resumeIfActive(startService: Boolean) = mutex.withLock {
+        val run = runStore.activeRun.value?.takeUnless { it.isFinished } ?: return@withLock
+        if (!resumedInThisProcess) {
+            resumedInThisProcess = true
+            // Der Schrittzähler beginnt nach einem Neustart wieder bei null
+            val resumed = run.copy(stepsAtLastScan = run.stepsAtLastScan?.let { 0L })
+            runStore.save(resumed)
+            stepCounter.start()
+            scheduleCooldownExpiry(resumed)
+            Log.i(LOG_TAG, "Weckvorgang für Alarm ${run.alarmId} fortgesetzt")
+        }
+        if (startService) startService()
+    }
+
     suspend fun handleScan(raw: String, sample: LivenessSample?): ScanAttemptResult = mutex.withLock {
         val run = runStore.activeRun.value?.takeUnless { it.isFinished } ?: return ScanAttemptResult.NoActiveRun
-        val stationList = stations.getStations()
+        val snapshot = run.snapshot
+        val master = snapshot.masterSecret?.let(::MasterCode)
 
-        when (val result = ScanValidator.validate(raw, stationList, masterCode.getMasterCode())) {
+        when (val result = ScanValidator.validate(raw, snapshot.stations, master)) {
             ScanResult.Foreign, ScanResult.Unknown -> ScanAttemptResult.Unknown
             is ScanResult.Outdated -> ScanAttemptResult.Outdated(result.station.name)
             ScanResult.Master -> {
@@ -97,7 +116,7 @@ class RingingController @Inject constructor(
                 when (val outcome = transition.outcome) {
                     Outcome.Accepted -> ScanAttemptResult.Accepted(result.station.name)
                     Outcome.Completed -> ScanAttemptResult.Completed
-                    is Outcome.WrongStation -> ScanAttemptResult.WrongStation(nameOf(outcome.expected, stationList))
+                    is Outcome.WrongStation -> ScanAttemptResult.WrongStation(snapshot.stationName(outcome.expected) ?: outcome.expected)
                     is Outcome.NotEnoughSteps -> ScanAttemptResult.NotEnoughSteps(outcome.required, outcome.counted)
                     else -> ScanAttemptResult.Unknown
                 }
@@ -114,11 +133,12 @@ class RingingController @Inject constructor(
     }
 
     // Prüft, ob ein abfotografierter Code vorliegt. Ohne Lampe am Gerät gibt es keine Messung,
-    // dann wird der Scan ohne diese Prüfung akzeptiert.
+    // dann wird der Scan ohne diese Prüfung akzeptiert. Vor dem ersten Entsperren sind die
+    // Kalibrierwerte nicht lesbar, dann gelten die Standardgrenzen.
     private suspend fun livenessProblem(key: String, sample: LivenessSample?): ScanAttemptResult? {
         sample ?: return null
-        val thresholds = LivenessThresholds.resolve(calibrations.observeAll().first(), key)
-        return when (LivenessEvaluator.evaluate(sample, thresholds)) {
+        val stored = runCatching { calibrations.observeAll().first() }.getOrDefault(emptyMap())
+        return when (LivenessEvaluator.evaluate(sample, LivenessThresholds.resolve(stored, key))) {
             is LivenessVerdict.Genuine -> null
             is LivenessVerdict.ScreenSuspected -> ScanAttemptResult.ScreenSuspected
             is LivenessVerdict.Inconclusive -> ScanAttemptResult.TooFar
@@ -159,22 +179,24 @@ class RingingController @Inject constructor(
 
     private suspend fun disableIfOneShot(run: ActiveRun) {
         if (run.isTrial) return
-        val alarm = alarms.getAlarm(run.alarmId) ?: return
-        // Direkt über das Repository: Der Alarm hat geklingelt, die Sperrfrist ist vorbei
-        if (!alarm.isRepeating) alarms.save(alarm.copy(isEnabled = false))
+        // Vor dem ersten Entsperren ist die Datenbank nicht erreichbar, dann bleibt es beim Spiegel
+        runCatching {
+            val alarm = alarms.getAlarm(run.alarmId) ?: return
+            // Direkt über das Repository: Der Alarm hat geklingelt, die Sperrfrist ist vorbei
+            if (!alarm.isRepeating) alarms.save(alarm.copy(isEnabled = false))
+        }.onFailure { Log.w(LOG_TAG, "Einmal-Alarm konnte nicht deaktiviert werden", it) }
     }
 
     private fun startService() {
-        ContextCompat.startForegroundService(context, Intent(context, AlarmService::class.java))
+        runCatching { ContextCompat.startForegroundService(context, Intent(context, AlarmService::class.java)) }
+            .onFailure { Log.w(LOG_TAG, "AlarmService konnte nicht gestartet werden", it) }
     }
-
-    private fun nameOf(stationId: String, list: List<Station>) =
-        list.firstOrNull { it.id == stationId }?.name ?: stationId
 
     private fun now() = time.now().toInstant()
 
     companion object {
         const val TRIAL_ALARM_ID = -1L
         private const val FINISHED_DISPLAY_MS = 4_000L
+        private const val LOG_TAG = "urbalarm.run"
     }
 }

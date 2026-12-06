@@ -40,8 +40,6 @@ Wächter-Alarm, Uhrzeit-Schutz).
   `PdfDocument` nicht ausführen kann.
 - Auf dem Testgerät sind die Test-Orte "Küche" und "Bad" angelegt, das Test-PDF liegt in
   `Download/urbalarm-codes.pdf`. Vor dem echten Einsatz neu erzeugen oder löschen.
-- Der laufende Weckvorgang liegt noch im Speicher (`InMemoryActiveRunStore`). Ein Neustart des
-  Handys beendet ihn. Wird in Phase 7 durch einen dauerhaften Speicher ersetzt.
 - Laufzeit-Berechtigungen (Benachrichtigungen, Bewegungsdaten) fragt vorerst `MainActivity` beim
   Start ab. Der Einrichtungsassistent (Phase 12) ersetzt das.
 - Gerätetest 2026-12-06 (Motorola, Android 17): Probealarm klingelt, Ton mit USAGE_ALARM über den
@@ -54,8 +52,15 @@ Wächter-Alarm, Uhrzeit-Schutz).
   wenn er nicht vorne ist (Gerätetest: Home-Taste, nach ca. 1 s wieder da). Voraussetzung ist die
   Erlaubnis "Über anderen Apps einblenden" plus ein sichtbares 1-Pixel-Overlay (`OverlayAnchor`),
   weil Android 15+ sonst den Start aus dem Hintergrund blockiert. `VolumeGuard` setzt die
-  Lautstärke bei jeder Änderung zurück. Noch offen in Phase 7: dauerhafter ActiveRunStore,
-  Boot-Resume, Wächter-Alarm, Uhrzeit-Schutz.
+  Lautstärke bei jeder Änderung zurück.
+- Neustart-Schutz umgesetzt: Der laufende Weckvorgang liegt mit einer Momentaufnahme von Orten,
+  Master-Code und Ton im geräteverschlüsselten Speicher (`data/directboot`). Ein Spiegel der
+  nächsten Weckzeiten erlaubt das Neueintragen schon vor dem ersten Entsperren. `BootReceiver`
+  setzt fort, trägt neu ein und holt einen verpassten Alarm (bis 6 h) sofort nach. Gerätetest:
+  absichtlicher Absturz (`am crash`) während eines Probealarms, Android startet den Dienst neu,
+  Ton und Klingel-Bildschirm sind wieder da. Ein echter Neustart ist noch nicht getestet, ebenso
+  wenig der Betrieb vor dem ersten Entsperren (unklar, ob ML Kit dort Dateien schreiben muss).
+- Noch offen in Phase 7: Wächter-Alarm und Schutz gegen Zurückstellen der Uhr.
 - Die Benachrichtigungsleiste bleibt während des Alarms erreichbar, der Wächter holt den
   Bildschirm aber sofort zurück. Das Schließen der Leiste übernimmt der Accessibility-Service.
 - Die Orte des Nutzers: Küche, Wohnzimmer, Bad, Balkon (auch als Vorschläge im Dialog hinterlegt).

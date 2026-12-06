@@ -41,6 +41,9 @@ class AlarmScheduler @Inject constructor(
         alarmManager.setAlarmClock(AlarmManager.AlarmClockInfo(triggerAtMillis, showPendingIntent()), operation)
     }
 
+    // Für den Neustart vor dem ersten Entsperren: Termine direkt aus dem Spiegel eintragen
+    fun scheduleAt(alarmId: Long, triggerAtMillis: Long) = schedule(alarmId, triggerAtMillis)
+
     fun cancel(alarmId: Long) {
         alarmManager.cancel(firePendingIntent(alarmId))
     }

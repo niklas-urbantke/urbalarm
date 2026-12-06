@@ -6,9 +6,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import de.urbalarm.alarm.RingingController
 import de.urbalarm.alarm.ScanAttemptResult
 import de.urbalarm.domain.model.MasterCode
-import de.urbalarm.domain.model.Station
-import de.urbalarm.domain.repository.MasterCodeRepository
-import de.urbalarm.domain.repository.StationRepository
 import de.urbalarm.domain.run.ActiveRun
 import de.urbalarm.domain.run.RunPhase
 import de.urbalarm.domain.scan.ScanResult
@@ -31,32 +28,27 @@ import java.time.Duration
 import java.time.Instant
 import javax.inject.Inject
 
+// Arbeitet nur mit der Momentaufnahme im laufenden Vorgang, nie mit der Datenbank. So funktioniert
+// der Bildschirm auch nach einem Neustart, bevor das Handy entsperrt wurde.
 @HiltViewModel
 class RingingViewModel @Inject constructor(
     private val controller: RingingController,
-    stationRepository: StationRepository,
-    masterCodeRepository: MasterCodeRepository,
     private val timeSource: TimeSource,
 ) : ViewModel(), ScannerListener {
 
     private data class ScanFeedbackState(val isChecking: Boolean = false, val feedback: ScanAttemptResult? = null)
 
-    // Eager, weil der Analyse-Thread synchron darauf zugreift
-    private val stations: StateFlow<List<Station>> =
-        stationRepository.observeStations().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
-    private val masterCode: StateFlow<MasterCode?> =
-        masterCodeRepository.observeMasterCode().stateIn(viewModelScope, SharingStarted.Eagerly, null)
-
     private val scanState = MutableStateFlow(ScanFeedbackState())
     private var feedbackJob: Job? = null
 
     val uiState: StateFlow<RingingUiState> =
-        combine(controller.activeRun, stations, scanState, secondTicks()) { run, stationList, scan, now ->
-            toUiState(run, stationList, scan, now)
+        combine(controller.activeRun, scanState, secondTicks()) { run, scan, now ->
+            toUiState(run, scan, now)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), RingingUiState())
 
     override fun onCodeDetected(raw: String): ProbeDecision {
-        val result = ScanValidator.validate(raw, stations.value, masterCode.value)
+        val snapshot = controller.activeRun.value?.snapshot ?: return ProbeDecision.Ignore
+        val result = ScanValidator.validate(raw, snapshot.stations, snapshot.masterSecret?.let(::MasterCode))
         if (result is ScanResult.StationMatch || result is ScanResult.Master) {
             feedbackJob?.cancel()
             scanState.value = ScanFeedbackState(isChecking = true)
@@ -84,9 +76,9 @@ class RingingViewModel @Inject constructor(
         }
     }
 
-    private fun toUiState(run: ActiveRun?, stationList: List<Station>, scan: ScanFeedbackState, now: Instant): RingingUiState {
+    private fun toUiState(run: ActiveRun?, scan: ScanFeedbackState, now: Instant): RingingUiState {
         run ?: return RingingUiState(stage = RingingStage.Finished(endedByMaster = false))
-        val targetName = stationList.firstOrNull { it.id == run.currentTarget }?.name.orEmpty()
+        val targetName = run.snapshot.stationName(run.currentTarget).orEmpty()
         val stage = when (val phase = run.phase) {
             RunPhase.Ringing -> RingingStage.Ringing(targetName)
             is RunPhase.Cooldown -> RingingStage.Cooldown(targetName, Duration.between(now, phase.endsAt).seconds.coerceAtLeast(0))
