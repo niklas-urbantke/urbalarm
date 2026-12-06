@@ -13,6 +13,8 @@ data class Alarm(
     // null bedeutet: Standard-Alarmton des Systems
     val soundUri: String? = null,
     val label: String = "",
+    // Ein einzelner Termin, der wegen "früh wach" ausfällt (Zeitpunkt in Epoch-Millisekunden)
+    val skippedOccurrenceMillis: Long? = null,
 ) {
     val isRepeating: Boolean get() = days.isNotEmpty()
     val isNew: Boolean get() = id == NEW_ID

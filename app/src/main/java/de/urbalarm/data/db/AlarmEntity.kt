@@ -18,6 +18,7 @@ data class AlarmEntity(
     @ColumnInfo(name = "lock_window_hours") val lockWindowHours: Int,
     @ColumnInfo(name = "sound_uri") val soundUri: String?,
     val label: String,
+    @ColumnInfo(name = "skipped_occurrence") val skippedOccurrenceMillis: Long? = null,
 )
 
 fun AlarmEntity.toDomain() = Alarm(
@@ -28,6 +29,7 @@ fun AlarmEntity.toDomain() = Alarm(
     lockWindowHours = lockWindowHours,
     soundUri = soundUri,
     label = label,
+    skippedOccurrenceMillis = skippedOccurrenceMillis,
 )
 
 fun Alarm.toEntity() = AlarmEntity(
@@ -39,4 +41,5 @@ fun Alarm.toEntity() = AlarmEntity(
     lockWindowHours = lockWindowHours,
     soundUri = soundUri,
     label = label,
+    skippedOccurrenceMillis = skippedOccurrenceMillis,
 )

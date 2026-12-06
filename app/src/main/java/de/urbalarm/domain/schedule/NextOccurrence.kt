@@ -5,7 +5,8 @@ import java.time.ZonedDateTime
 
 object NextOccurrence {
 
-    private const val DAYS_TO_SEARCH = 8L
+    // Eine Woche plus ein Tag, falls genau ein Termin übersprungen wird
+    private const val DAYS_TO_SEARCH = 15L
 
     // Nächster Klingelzeitpunkt strikt nach "now". Fällt die Uhrzeit in die Lücke der
     // Sommerzeitumstellung, verschiebt ZonedDateTime sie automatisch nach hinten.
@@ -15,7 +16,8 @@ object NextOccurrence {
             val date = now.toLocalDate().plusDays(offset)
             if (alarm.isRepeating && date.dayOfWeek !in alarm.days) continue
             val candidate = ZonedDateTime.of(date, alarm.time, now.zone)
-            if (candidate.isAfter(now)) return candidate
+            val isSkipped = candidate.toInstant().toEpochMilli() == alarm.skippedOccurrenceMillis
+            if (candidate.isAfter(now) && !isSkipped) return candidate
         }
         return null
     }

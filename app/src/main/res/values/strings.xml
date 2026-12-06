@@ -207,4 +207,17 @@
     <string name="protection_admin_description">urbalarm lässt sich nicht deinstallieren, solange der Schutz aktiv ist.</string>
     <string name="protection_restricted_hint">Ist der Schalter für die Bedienungshilfe ausgegraut? Android sperrt ihn bei Apps, die nicht aus dem Play Store kommen. Öffne die App-Info, tippe oben rechts auf das Drei-Punkte-Menü und wähle „Eingeschränkte Einstellungen zulassen“.</string>
     <string name="protection_open_app_details">App-Info öffnen</string>
+
+    <!-- Früh wach -->
+    <string name="early_wake_action">Schon wach? Heute abschalten</string>
+    <string name="early_wake_title">Früh wach</string>
+    <string name="early_wake_step" tools:ignore="PluralsCandidate">Schritt %1$d von 3</string>
+    <string name="early_wake_math">Löse die Aufgabe.</string>
+    <string name="early_wake_characters">Tippe die Zeichen exakt ab. Leerzeichen sind egal, Groß- und Kleinschreibung nicht.</string>
+    <string name="early_wake_phrase">Tippe zum Schluss diesen Satz.</string>
+    <string name="early_wake_input_label">Eingabe</string>
+    <string name="early_wake_submit">Weiter</string>
+    <string name="early_wake_wrong">Das stimmt nicht, versuch es noch einmal.</string>
+    <string name="early_wake_done">Der heutige Alarm fällt aus. Guten Morgen!</string>
+    <string name="early_wake_not_allowed">Das geht nur in der Stunde vor dem Alarm.</string>
 </resources>

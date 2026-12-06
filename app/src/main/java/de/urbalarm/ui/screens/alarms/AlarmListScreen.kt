@@ -16,7 +16,11 @@ import de.urbalarm.setup.SystemSettings
 import de.urbalarm.ui.ringing.RingingActivity
 
 @Composable
-fun AlarmListScreen(onOpenEditor: (alarmId: Long) -> Unit, viewModel: AlarmListViewModel = hiltViewModel()) {
+fun AlarmListScreen(
+    onOpenEditor: (alarmId: Long) -> Unit,
+    onEarlyWake: (alarmId: Long) -> Unit,
+    viewModel: AlarmListViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val resources = LocalResources.current
@@ -54,6 +58,7 @@ fun AlarmListScreen(onOpenEditor: (alarmId: Long) -> Unit, viewModel: AlarmListV
             onTrialDelayed = viewModel::scheduleTrial,
             onFixFullScreen = { context.startActivity(SystemSettings.fullScreenIntentSettings(context)) },
             onFixOverlay = { context.startActivity(SystemSettings.overlaySettings(context)) },
+            onEarlyWake = onEarlyWake,
         ),
     )
 }

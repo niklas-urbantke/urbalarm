@@ -39,6 +39,7 @@ data class AlarmListActions(
     val onTrialDelayed: () -> Unit = {},
     val onFixFullScreen: () -> Unit = {},
     val onFixOverlay: () -> Unit = {},
+    val onEarlyWake: (id: Long) -> Unit = {},
 )
 
 @Composable
@@ -123,6 +124,7 @@ fun AlarmListContent(
                     item = item,
                     onClick = { actions.onOpen(item.alarm.id) },
                     onToggle = { actions.onToggle(item.alarm.id, it) },
+                    onEarlyWake = { actions.onEarlyWake(item.alarm.id) },
                 )
             }
         }

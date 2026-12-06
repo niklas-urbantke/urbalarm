@@ -26,12 +26,14 @@ data class ExtendedTypography(
     val ringingTarget: TextStyle,
     val clockLarge: TextStyle,
     val countdown: TextStyle,
+    val proofCode: TextStyle,
 )
 
 internal val AppExtendedTypography = ExtendedTypography(
     ringingTarget = TextStyle(fontFamily = FontFamily.Default, fontWeight = FontWeight.Black, fontSize = 56.sp, lineHeight = 64.sp),
     clockLarge = TextStyle(fontFamily = FontFamily.Default, fontWeight = FontWeight.Light, fontSize = 72.sp, lineHeight = 80.sp),
     countdown = TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 40.sp, lineHeight = 48.sp),
+    proofCode = TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Medium, fontSize = 22.sp, lineHeight = 34.sp, letterSpacing = 1.sp),
 )
 
 internal val LocalExtendedTypography = staticCompositionLocalOf { AppExtendedTypography }

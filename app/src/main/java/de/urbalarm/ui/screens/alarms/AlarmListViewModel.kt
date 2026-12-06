@@ -13,6 +13,7 @@ import de.urbalarm.domain.repository.StationRepository
 import de.urbalarm.domain.schedule.NextOccurrence
 import de.urbalarm.domain.time.TimeSource
 import de.urbalarm.domain.usecase.AlarmEditor
+import de.urbalarm.domain.wake.EarlyWakePolicy
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -53,6 +54,7 @@ class AlarmListViewModel @Inject constructor(
                     alarm = alarm,
                     untilNext = NextOccurrence.of(alarm, now)?.let { Duration.between(now, it) },
                     isLocked = LockWindowPolicy.isLocked(alarm, now),
+                    canEarlyWake = EarlyWakePolicy.canSkip(alarm, now),
                 )
             },
             hasEnoughStations = stations.size >= AlarmEditor.MIN_STATIONS,

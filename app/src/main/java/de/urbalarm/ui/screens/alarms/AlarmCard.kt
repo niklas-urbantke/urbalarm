@@ -14,6 +14,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +31,7 @@ internal fun AlarmCard(
     item: AlarmItem,
     onClick: () -> Unit,
     onToggle: (Boolean) -> Unit,
+    onEarlyWake: () -> Unit,
 ) {
     val alarm = item.alarm
     val contentColor = if (alarm.isEnabled) MaterialTheme.colorScheme.onSurface else UrbalarmTheme.extendedColors.mutedContent
@@ -53,6 +55,9 @@ internal fun AlarmCard(
                     )
                 }
                 if (item.isLocked) LockBadge()
+                if (item.canEarlyWake) {
+                    TextButton(onClick = onEarlyWake) { Text(stringResource(R.string.early_wake_action)) }
+                }
             }
             // In der Sperrfrist lässt sich ein aktiver Alarm nicht ausschalten
             Switch(

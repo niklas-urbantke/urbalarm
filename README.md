@@ -28,6 +28,8 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 - Zwischen zwei Codes muss der Schrittzähler mindestens 5 Schritte zählen.
 - Wach-Check: 5 Minuten nach dem letzten Ort erscheint eine Kopfrechenaufgabe mit Ziffernfeld.
   Wer sie nicht innerhalb von 2 Minuten löst, startet den ganzen Morgen von vorn.
+- Früh wach: In der Stunde vor dem Alarm lässt sich der heutige Termin abschalten, nach einer
+  Rechenaufgabe, 40 exakt abgetippten Zeichen und dem Satz „I AM AWAKE“.
 - Master-Code beendet den Alarm sofort. Probealarm mit Abbrechen-Knopf zum Ausprobieren, auch
   zeitversetzt, um den Sperrbildschirm zu testen.
 - Der Klingel-Bildschirm holt sich zurück, wenn man ihn verlässt (Home, andere Benachrichtigung,

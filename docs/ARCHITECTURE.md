@@ -64,8 +64,11 @@ Vorhanden:
   ändert Alarme und Orte nur über diese beiden Klassen, nie direkt über die Repositories.
 - `alarm`: `AlarmScheduler` (`setAlarmClock`), `AlarmScheduleSync` (hält AlarmManager und
   Datenbank automatisch synchron, wird in `UrbalarmApp` gestartet), `AlarmReceiver`, `AlarmSounds`
-- `domain/run` (reines Kotlin, unit-getestet): `ActiveRun`, `RunPhase`, `RunConfig`,
-  `RouteShuffler`, `AlarmStateMachine` (Scan, Cooldown-Ablauf mit Strafcode, Master-Code)
+- `domain/run` (reines Kotlin, unit-getestet): `ActiveRun`, `RunPhase` (Ringing, Cooldown,
+  WakeCheckPending, WakeCheck, Finished), `RunConfig`, `RouteShuffler`, `AlarmStateMachine`
+  (Scan, Cooldown-Ablauf mit Strafcode, Wach-Check, Master-Code)
+- `domain/wake`: `MathTask`, `AwakeProof` (40 Zeichen und Satz), `EarlyWakePolicy`;
+  `domain/usecase/EarlyWakeSkip` überspringt einen Termin (`Alarm.skippedOccurrenceMillis`)
 - `alarm/RingingController`: steuert einen Weckvorgang (Route würfeln, Scan prüfen inkl.
   Bildschirm-Erkennung, Cooldown-Timer, Ende, Einmal-Alarme deaktivieren)
 - `alarm/AlarmService`: Vordergrund-Dienst, spielt Ton und Vibration nur in der Phase Ringing
@@ -91,7 +94,8 @@ Vorhanden:
 - `ui/ringing`: `RingingActivity` (über dem Sperrbildschirm, Zurück und Lautstärketasten
   wirkungslos), `RingingViewModel`, `RingingContent`
 - `ui/format`: Anzeigeformate (Uhrzeit, Wochentage in der Sprache der App, Countdown)
-- `ui/screens/alarms` (Liste) und `ui/screens/alarmeditor` (Route `alarm/{alarmId}`, 0 = neu)
+- `ui/screens/alarms` (Liste) und `ui/screens/alarmeditor` (Route `alarm/{alarmId}`, 0 = neu),
+  `ui/screens/earlywake` (Route `earlywake/{alarmId}`)
 - `ui/components/InfoCard`: gemeinsame Hinweiskarte (Info, Warnung)
 - `ui/screens/codes`: `CodesScreen` (ViewModel-Anbindung), `CodesContent` (zustandslos,
   für Screenshots), Karten, Dialoge, `CodesViewModel`

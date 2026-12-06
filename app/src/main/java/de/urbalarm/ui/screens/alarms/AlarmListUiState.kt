@@ -7,6 +7,8 @@ data class AlarmItem(
     val alarm: Alarm,
     val untilNext: Duration?,
     val isLocked: Boolean,
+    // Im Fenster vor dem Klingeln: "Schon wach? Heute abschalten"
+    val canEarlyWake: Boolean = false,
 )
 
 data class AlarmListUiState(

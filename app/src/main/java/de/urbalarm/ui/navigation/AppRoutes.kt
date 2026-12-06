@@ -1,6 +1,7 @@
 package de.urbalarm.ui.navigation
 
 import de.urbalarm.ui.screens.alarmeditor.AlarmEditorViewModel
+import de.urbalarm.ui.screens.earlywake.EarlyWakeViewModel
 import de.urbalarm.ui.screens.scanner.ScannerMode
 import de.urbalarm.ui.screens.scanner.ScannerViewModel
 
@@ -13,4 +14,8 @@ object AppRoutes {
     const val ALARM_EDITOR_PATTERN = "alarm/{${AlarmEditorViewModel.ARG_ALARM_ID}}"
 
     fun alarmEditor(alarmId: Long) = "alarm/$alarmId"
+
+    const val EARLY_WAKE_PATTERN = "earlywake/{${EarlyWakeViewModel.ARG_ALARM_ID}}"
+
+    fun earlyWake(alarmId: Long) = "earlywake/$alarmId"
 }

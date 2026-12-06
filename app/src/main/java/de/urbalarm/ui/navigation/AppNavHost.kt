@@ -22,6 +22,8 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import de.urbalarm.ui.screens.alarmeditor.AlarmEditorScreen
 import de.urbalarm.ui.screens.alarmeditor.AlarmEditorViewModel
+import de.urbalarm.ui.screens.earlywake.EarlyWakeScreen
+import de.urbalarm.ui.screens.earlywake.EarlyWakeViewModel
 import de.urbalarm.ui.screens.scanner.ScannerScreen
 import de.urbalarm.ui.screens.scanner.ScannerViewModel
 import de.urbalarm.ui.screens.alarms.AlarmListScreen
@@ -45,7 +47,10 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             modifier = Modifier.padding(innerPadding),
         ) {
             composable(TopLevelDestination.Alarms.route) {
-                AlarmListScreen(onOpenEditor = { id -> navController.navigate(AppRoutes.alarmEditor(id)) })
+                AlarmListScreen(
+                    onOpenEditor = { id -> navController.navigate(AppRoutes.alarmEditor(id)) },
+                    onEarlyWake = { id -> navController.navigate(AppRoutes.earlyWake(id)) },
+                )
             }
             composable(
                 route = AppRoutes.ALARM_EDITOR_PATTERN,
@@ -58,6 +63,12 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             }
             composable(TopLevelDestination.Stats.route) { StatsScreen() }
             composable(TopLevelDestination.Settings.route) { SettingsScreen() }
+            composable(
+                route = AppRoutes.EARLY_WAKE_PATTERN,
+                arguments = listOf(navArgument(EarlyWakeViewModel.ARG_ALARM_ID) { type = NavType.LongType }),
+            ) {
+                EarlyWakeScreen(onClose = { navController.popBackStack() })
+            }
             composable(
                 route = AppRoutes.SCANNER_PATTERN,
                 arguments = listOf(navArgument(ScannerViewModel.ARG_MODE) { type = NavType.StringType }),

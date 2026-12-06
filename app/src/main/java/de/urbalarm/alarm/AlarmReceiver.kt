@@ -6,6 +6,7 @@ import android.content.Intent
 import android.util.Log
 import dagger.hilt.android.AndroidEntryPoint
 import de.urbalarm.di.ApplicationScope
+import de.urbalarm.domain.repository.AlarmRepository
 import de.urbalarm.domain.repository.RunPreferences
 import de.urbalarm.domain.schedule.WatchdogPolicy
 import de.urbalarm.ui.ringing.RingingActivity
@@ -20,6 +21,7 @@ class AlarmReceiver : BroadcastReceiver() {
     @Inject lateinit var scheduleSync: AlarmScheduleSync
     @Inject lateinit var controller: RingingController
     @Inject lateinit var runPreferences: RunPreferences
+    @Inject lateinit var alarms: AlarmRepository
     @Inject @ApplicationScope lateinit var scope: CoroutineScope
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -36,6 +38,7 @@ class AlarmReceiver : BroadcastReceiver() {
         scope.launch {
             try {
                 val hasUnfinished = controller.activeRun.value?.isFinished == false
+                if (!isStillDue(alarmId, expectedAt)) return@launch
                 if (WatchdogPolicy.shouldStart(hasUnfinished, runPreferences.lastRunStartedAtMillis(), expectedAt)) {
                     Log.w(LOG_TAG, "Wächter startet Alarm $alarmId, der normale Alarm kam nicht")
                     if (controller.startRun(alarmId)) openRingingScreen(context)
@@ -45,6 +48,13 @@ class AlarmReceiver : BroadcastReceiver() {
             }
         }
     }
+
+    // Gelöschte, abgeschaltete oder per "früh wach" übersprungene Termine braucht der Wächter
+    // nicht nachzuholen. Ist die Datenbank vor dem ersten Entsperren nicht lesbar, gilt der Termin.
+    private suspend fun isStillDue(alarmId: Long, expectedAt: Long): Boolean = runCatching {
+        val alarm = alarms.getAlarm(alarmId) ?: return false
+        alarm.isEnabled && alarm.skippedOccurrenceMillis != expectedAt
+    }.getOrDefault(true)
 
     private fun onFire(context: Context, intent: Intent) {
         val isTrial = intent.getBooleanExtra(EXTRA_TRIAL, false)
