@@ -56,12 +56,13 @@ Abfrage an den Nutzer mit diesen Optionen:
 5. Sonstiges (selbst eintragen)
 
 ### Releases
-- GitHub: Workflow `.github/workflows/release.yml` baut eine signierte APK und hängt sie ans
-  Release.
-- Forgejo: APK lokal bauen und per API ans Release hängen (`scripts/forgejo-release.sh`).
-- Nach jedem Release Build-Artifacts und Actions-Cache/Storage löschen
-  (`scripts/cleanup-github-actions.sh`), lokale Build-Ausgaben aufräumen.
-- Keystore und `keystore.properties` liegen nie im Repo.
+Ablauf und Einrichtung stehen in `docs/RELEASE.md`. Kurz:
+- GitHub: Tag `v<version>` pushen, `.github/workflows/release.yml` baut die signierte APK und
+  hängt sie ans Release. Danach `scripts/cleanup-github-actions.sh` (Artifacts und Caches löschen).
+- Forgejo: `scripts/forgejo-release.sh` baut lokal, legt das Release per API an und räumt auf.
+- Keystore und `keystore.properties` liegen nie im Repo (`scripts/create-keystore.sh`).
+- Vor dem ersten Release fragen, ob der Keystore angelegt werden soll, und die Ziel-Repos
+  erfragen.
 
 ### Code
 - Klare Schichten: `domain` (reines Kotlin, keine Android-Abhängigkeit), `data`, Plattform-Pakete

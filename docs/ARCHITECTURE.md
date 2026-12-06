@@ -156,3 +156,11 @@ Klingel-Bildschirm brauchen keine Datenbank, funktionieren also auch direkt nach
 | `ui/theme/Dimens.kt` | Abstände und Größen |
 | `ui/theme/Shape.kt` | Eckenradien |
 | `ui/theme/Theme.kt` | `UrbalarmTheme` (immer dunkel) |
+
+## Build und Release
+
+- `app/build.gradle.kts`: Signatur aus `keystore.properties` oder Umgebungsvariablen, Task
+  `printVersionName` für die Skripte, R8 im Release-Build (Regeln in `app/proguard-rules.pro`)
+- `.github/workflows/release.yml`: Release bei Tag `v*`, ohne Artifacts und Cache
+- `scripts/`: `create-keystore.sh`, `upload-github-secrets.sh`, `forgejo-release.sh`,
+  `cleanup-github-actions.sh`, `urbalarm-adb.sh` (Release-Skripte siehe `docs/RELEASE.md`)

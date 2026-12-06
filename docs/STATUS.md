@@ -4,35 +4,14 @@ Stand: 2026-12-06
 
 ## Aktuelle Phase
 
-Phase 8 (Guard Stufe 2) umgesetzt, auf dem Gerät noch nicht aktiviert: Der Nutzer muss im Tab
-Einstellungen die Bedienungshilfe „urbalarm Sperre“ und den Deinstallationsschutz einschalten
-(bei Sideload vorher „Eingeschränkte Einstellungen zulassen“). Danach am Gerät testen:
-Benachrichtigungsleiste und Power-Menü während eines Probealarms, App-Info von urbalarm in der
-Sperrfrist.
+Alle 14 Phasen umgesetzt. Phase 14: README überarbeitet, Signatur-Konfiguration,
+GitHub-Release-Workflow, Skripte für Keystore, GitHub-Secrets, Forgejo-Release und Aufräumen der
+Actions (`docs/RELEASE.md`). Release-Build mit R8 am Gerät geprüft, dabei fehlende Keep-Regeln
+für ML Kit gefunden und ergänzt. Noch nicht passiert: Keystore anlegen, Remotes einrichten,
+erster Release. Dafür braucht es die Entscheidung und die Ziel-Repos des Nutzers.
 
-Phase 9 abgeschlossen: Wach-Check (5 min nach dem letzten Ort, Rechenaufgabe mit eigenem
-Ziffernfeld, 2 min Zeit, sonst Neustart mit neuer Route) und Früh-wach-Abschaltung (in der
-Stunde vor dem Alarm: Rechenaufgabe, 40 Zeichen, „I AM AWAKE“). Beides ist auf dem Gerät noch
-nicht im echten Ablauf getestet. 
-Phase 10 abgeschlossen: Zuhause per aktuellem Standort oder Adresse (Einstellungen, Bereich
-„Unterwegs“), Prüfung zur Weckzeit mit höchstens 15 s, Ausfall nur bei sicher mehr als 1 km
-Entfernung. Auf dem Gerät noch nicht getestet (braucht Standort „Immer erlauben“). 
-Phase 11 abgeschlossen: ADB-Schnittstelle (`docs/ADB.md`, `scripts/urbalarm-adb.sh`), am Gerät
-geprüft. 
-Phase 12 abgeschlossen: Einrichtungsassistent (erscheint beim ersten Start, sonst über
-Einstellungen, „Einrichtung öffnen“), Akku-Ausnahme, abendliche Akku-Warnung zu Beginn der
-Sperrfrist (mindestens 8 h vor dem Alarm, unter 30 % ohne Laden). Assistent am Gerät geprüft,
-die Akku-Warnung noch nicht. 
-Phase 13 zu einem Drittel: Statistik mit Serie fertig (jeder Morgen wird festgehalten, auch
-früh wach und unterwegs). Widget fertig (Glance, nächster Alarm, Sperrfrist, Serie), am Gerät
-registriert, aber noch nicht auf dem Homescreen platziert und angesehen. Backup fertig
-(verschlüsselt mit Passwort, Einstellungen, Bereich „Sicherung“), Export und Import am Gerät
-geprüft. Zusätzlich auf Wunsch des Nutzers „Ausdruck einscannen“ (Codes-Tab): gelöschte Orte
-per Scan zurückholen (immer erlaubt), alte Ausdrucke wieder gültig machen und Master-Code
-übernehmen (nicht in der Sperrfrist). Am Gerät nur bis zum Scanner geprüft, ein echter Scan
-eines gelöschten Ausdrucks steht aus. Jeder Code lässt sich auch einzeln drucken (Menü am Ort,
-„Drucken“ beim Master-Code), in derselben Größe, am Gerät geprüft. Als Nächstes: Phase 14 (README-Feinschliff,
-Release-Workflows, Keystore).
+Auf dem Testgerät läuft zurzeit die verkleinerte Release-Variante, signiert mit dem
+Debug-Schlüssel (gleiche Signatur wie die Debug-Builds, Daten bleiben bei Updates erhalten).
 
 ## Phasen
 
@@ -49,7 +28,7 @@ Release-Workflows, Keystore).
 - [x] 11. ADB-Schnittstelle + Skript + Doku
 - [x] 12. Setup-Assistent, Probealarm, Akku-Warnung
 - [x] 13. Statistik/Streak, Widget, Backup/Export
-- [ ] 14. README-Feinschliff, Release-Workflows, Keystore
+- [x] 14. README-Feinschliff, Release-Workflows, Keystore (Keystore selbst noch nicht angelegt)
 
 ## Offene Punkte
 
@@ -93,3 +72,6 @@ Release-Workflows, Keystore).
   5 min, Früh-wach-Fenster 60 min, Standort-Radius 1 km, Backup passwortverschlüsselt,
   Package `de.urbalarm`.
 - Remotes `forgejo` und `github` sind noch nicht eingerichtet (erst bei der ersten Push-Anweisung).
+- Wechsel vom Debug-Schlüssel auf den echten Release-Keystore erfordert eine Neuinstallation, die
+  App-Daten gehen dabei verloren. Vorher ein Backup erstellen und danach einspielen, sonst sind
+  die Geheimnisse der aufgehängten Codes weg.

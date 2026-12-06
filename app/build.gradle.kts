@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -6,6 +8,17 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.roborazzi)
 }
+
+// Signatur für Release-Builds: lokal aus keystore.properties (nicht im Repo, siehe
+// scripts/create-keystore.sh), in der GitHub-Action aus Umgebungsvariablen. Fehlt beides,
+// entsteht eine unsignierte APK.
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) file.inputStream().use(::load)
+}
+
+fun signingValue(property: String, environment: String): String? =
+    keystoreProperties.getProperty(property) ?: providers.environmentVariable(environment).orNull
 
 android {
     namespace = "de.urbalarm"
@@ -21,8 +34,20 @@ android {
         versionName = "0.1.0"
     }
 
+    signingConfigs {
+        create("release") {
+            signingValue("storeFile", "URBALARM_KEYSTORE_FILE")?.let { path ->
+                storeFile = file(path)
+                storePassword = signingValue("storePassword", "URBALARM_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "URBALARM_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "URBALARM_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release").takeIf { it.storeFile != null }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -98,4 +123,11 @@ dependencies {
     testImplementation(libs.roborazzi.compose)
     testImplementation(libs.roborazzi.junit.rule)
     debugImplementation(libs.compose.ui.test.manifest)
+}
+
+// Für die Release-Skripte: gibt die aktuelle Versionsnummer aus
+val appVersionName = android.defaultConfig.versionName
+tasks.register("printVersionName") {
+    val version = appVersionName
+    doLast { println(version) }
 }
