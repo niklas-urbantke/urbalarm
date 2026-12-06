@@ -43,6 +43,7 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
   direktem Sprung in die passende Einstellung, dazu der Probealarm.
 - Statistik: aktuelle und beste Serie ohne Notausgang, durchschnittliche Zeit bis wach,
   Strafcodes und die letzten Morgen.
+- Homescreen-Widget mit nächstem Alarm, Sperrfrist-Hinweis und aktueller Serie.
 - Abendliche Erinnerung ans Laden, wenn der Akku vor einem Alarm unter 30 % liegt.
 - Unterwegs: Ist man zur Weckzeit sicher mehr als 1 km von zu Hause entfernt, fällt der Alarm aus.
   Zuhause wird per Standort oder Adresse festgelegt. Bei fehlendem, ungenauem oder vorgetäuschtem

@@ -24,6 +24,7 @@ import de.urbalarm.scanner.liveness.LivenessSample
 import de.urbalarm.scanner.liveness.LivenessThresholds
 import de.urbalarm.scanner.liveness.LivenessVerdict
 import de.urbalarm.sensors.StepCounter
+import de.urbalarm.widget.WidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -51,6 +52,7 @@ class RingingController @Inject constructor(
     private val time: TimeSource,
     private val machine: AlarmStateMachine,
     private val recorder: MorningRecorder,
+    private val widgetUpdater: WidgetUpdater,
 ) {
 
     val activeRun: StateFlow<ActiveRun?> = runStore.activeRun
@@ -194,6 +196,7 @@ class RingingController @Inject constructor(
         stepCounter.stop()
         runStore.save(run)
         recorder.recordRun(run, now())
+        widgetUpdater.update()
         disableIfOneShot(run)
         // Kurz stehen lassen, damit der Bildschirm "Geschafft" zeigen kann
         scope.launch {

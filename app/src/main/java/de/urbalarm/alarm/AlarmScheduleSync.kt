@@ -14,6 +14,7 @@ import de.urbalarm.domain.run.RunSnapshot
 import de.urbalarm.domain.schedule.BatteryReminderPolicy
 import de.urbalarm.domain.schedule.NextOccurrence
 import de.urbalarm.domain.time.TimeSource
+import de.urbalarm.widget.WidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -34,6 +35,7 @@ class AlarmScheduleSync @Inject constructor(
     private val scheduler: AlarmScheduler,
     private val mirror: ScheduleMirror,
     private val time: TimeSource,
+    private val widgetUpdater: WidgetUpdater,
     @ApplicationScope private val scope: CoroutineScope,
 ) {
 
@@ -53,6 +55,7 @@ class AlarmScheduleSync @Inject constructor(
                     scheduler.sync(alarmList)
                     scheduler.scheduleBatteryReminder(BatteryReminderPolicy.reminderTime(alarmList, time.now())?.toInstant()?.toEpochMilli())
                     writeMirror(alarmList, stationList, master)
+                    widgetUpdater.update()
                 }
         }
     }

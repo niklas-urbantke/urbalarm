@@ -284,4 +284,11 @@
         <item quantity="one">%1$d Strafcode</item>
         <item quantity="other">%1$d Strafcodes</item>
     </plurals>
+
+    <!-- Widget -->
+    <string name="widget_label">urbalarm nächster Alarm</string>
+    <string name="widget_description">Nächster Alarm, Sperrfrist und aktuelle Serie</string>
+    <string name="widget_title">Nächster Alarm</string>
+    <string name="widget_no_alarm">Kein Alarm geplant</string>
+    <string name="widget_streak">Serie: %1$d</string>
 </resources>

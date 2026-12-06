@@ -24,7 +24,8 @@ Einstellungen, „Einrichtung öffnen“), Akku-Ausnahme, abendliche Akku-Warnun
 Sperrfrist (mindestens 8 h vor dem Alarm, unter 30 % ohne Laden). Assistent am Gerät geprüft,
 die Akku-Warnung noch nicht. 
 Phase 13 zu einem Drittel: Statistik mit Serie fertig (jeder Morgen wird festgehalten, auch
-früh wach und unterwegs). Als Nächstes: Widget, danach Backup.
+früh wach und unterwegs). Widget fertig (Glance, nächster Alarm, Sperrfrist, Serie), am Gerät
+registriert, aber noch nicht auf dem Homescreen platziert und angesehen. Als Nächstes: Backup.
 
 ## Phasen
 

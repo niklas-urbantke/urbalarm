@@ -30,5 +30,6 @@ object Dimens {
     val scannerFrameSize = 260.dp
     val scannerFrameRadius = 24.dp
     val borderThin = 1.dp
+    val widgetCornerRadius = 20.dp
     val borderThick = 3.dp
 }

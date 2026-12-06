@@ -108,6 +108,9 @@ Vorhanden:
   `domain/usecase/MorningRecorder` hält Morgen fest (aus `RingingController`, `EarlyWakeSkip`,
   `AlarmReceiver`, `BootReceiver`); Room-Tabelle `morning_records`
 - `ui/screens/stats`: Statistik-Tab
+- `widget`: `NextAlarmWidget` (Glance) mit `WidgetData`, `WidgetColors` und `WidgetText` (Farben
+  und Schrift aus der App-Palette), `WidgetUpdater` (aufgerufen von `AlarmScheduleSync` und
+  `RingingController`), `WidgetEntryPoint`
 - `ui/format`: Anzeigeformate (Uhrzeit, Wochentage in der Sprache der App, Countdown)
 - `ui/screens/alarms` (Liste) und `ui/screens/alarmeditor` (Route `alarm/{alarmId}`, 0 = neu),
   `ui/screens/earlywake` (Route `earlywake/{alarmId}`)
