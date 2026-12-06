@@ -58,6 +58,15 @@ Vorhanden:
   `LivenessMeasurement`, `LivenessThresholds` (Standard und kalibriert), `LivenessEvaluator`,
   `CalibrationStore` (Interface, Room-Implementierung in `data/repository`)
 - `ui/screens/scanner`: Scanner im Test- und Kalibriermodus, Route `scanner/{mode}`
+- `domain/model/Alarm`, `domain/schedule/NextOccurrence` (nächster Termin, Zeitumstellung),
+  `domain/lock/LockWindowPolicy` (Sperrfrist-Regeln), `domain/time/TimeSource`
+- `domain/usecase`: `AlarmEditor` und `StationEditor` setzen die Sperrfrist durch. Die Oberfläche
+  ändert Alarme und Orte nur über diese beiden Klassen, nie direkt über die Repositories.
+- `alarm`: `AlarmScheduler` (`setAlarmClock`), `AlarmScheduleSync` (hält AlarmManager und
+  Datenbank automatisch synchron, wird in `UrbalarmApp` gestartet), `AlarmReceiver`, `AlarmSounds`
+- `ui/format`: Anzeigeformate (Uhrzeit, Wochentage in der Sprache der App, Countdown)
+- `ui/screens/alarms` (Liste) und `ui/screens/alarmeditor` (Route `alarm/{alarmId}`, 0 = neu)
+- `ui/components/InfoCard`: gemeinsame Hinweiskarte (Info, Warnung)
 - `ui/screens/codes`: `CodesScreen` (ViewModel-Anbindung), `CodesContent` (zustandslos,
   für Screenshots), Karten, Dialoge, `CodesViewModel`
 

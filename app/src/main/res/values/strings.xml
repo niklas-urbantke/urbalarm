@@ -48,6 +48,9 @@
     <string name="codes_export_file_name">urbalarm-codes.pdf</string>
     <string name="codes_export_success">PDF gespeichert</string>
     <string name="codes_export_failed">PDF konnte nicht gespeichert werden</string>
+    <string name="codes_blocked_lock">Gesperrt: Ein Alarm ist in seiner Sperrfrist.</string>
+    <string name="codes_blocked_too_few">Nicht möglich: Ein aktiver Alarm braucht mindestens zwei Orte.</string>
+    <string name="codes_locked_hint">Sperrfrist aktiv. Bis zum nächsten Alarm kannst du Orte hinzufügen und umbenennen, aber nicht löschen oder neu erzeugen.</string>
     <plurals name="codes_minimum_hint">
         <item quantity="one">Lege noch einen Ort an. Für einen Alarm brauchst du mindestens zwei.</item>
         <item quantity="other">Lege noch %1$d Orte an. Für einen Alarm brauchst du mindestens zwei.</item>
@@ -92,4 +95,45 @@
     <string name="scanner_permission_title">Kamera nicht freigegeben</string>
     <string name="scanner_permission_message">Ohne Kamera kann urbalarm die Codes in deiner Wohnung nicht scannen.</string>
     <string name="scanner_permission_button">Kamera freigeben</string>
+
+    <!-- Alarme -->
+    <string name="alarm_add">Alarm anlegen</string>
+    <string name="alarm_days_once">Einmalig</string>
+    <string name="alarm_days_daily">Täglich</string>
+    <string name="alarm_days_workdays">Werktags</string>
+    <string name="alarm_days_weekend">Wochenende</string>
+    <string name="alarm_rings_in">Klingelt %1$s</string>
+    <string name="alarm_countdown_hours_minutes">in %1$d Std. %2$d Min.</string>
+    <plurals name="alarm_countdown_days">
+        <item quantity="one">in %1$d Tag %2$d Std.</item>
+        <item quantity="other">in %1$d Tagen %2$d Std.</item>
+    </plurals>
+    <plurals name="alarm_countdown_minutes">
+        <item quantity="one">in %1$d Minute</item>
+        <item quantity="other">in %1$d Minuten</item>
+    </plurals>
+    <string name="alarm_locked_badge">Sperrfrist aktiv</string>
+    <string name="alarm_needs_stations">Lege zuerst im Tab Codes mindestens zwei Orte an. Ohne sie lässt sich kein Alarm aktivieren.</string>
+    <string name="alarm_lock_none">keine</string>
+    <string name="alarm_lock_step">%1$d h</string>
+    <plurals name="alarm_lock_hours">
+        <item quantity="one">%1$d Stunde</item>
+        <item quantity="other">%1$d Stunden</item>
+    </plurals>
+
+    <!-- Alarm-Editor -->
+    <string name="alarm_editor_new">Neuer Alarm</string>
+    <string name="alarm_editor_edit">Alarm bearbeiten</string>
+    <string name="alarm_editor_days">Wiederholen</string>
+    <string name="alarm_editor_days_hint">Ohne Auswahl klingelt der Alarm einmal zur nächsten passenden Uhrzeit.</string>
+    <string name="alarm_editor_lock_title">Sperrfrist: %1$s</string>
+    <string name="alarm_editor_lock_hint">So lange vor dem Klingeln lässt sich der Alarm nicht mehr löschen, deaktivieren oder später stellen.</string>
+    <string name="alarm_editor_sound">Klingelton</string>
+    <string name="alarm_editor_sound_default">Standard-Alarmton</string>
+    <string name="alarm_editor_delete">Alarm löschen</string>
+    <string name="alarm_editor_locked">Sperrfrist aktiv. Du kannst den Alarm jetzt nur früher stellen. Löschen und Deaktivieren gehen erst nach dem Klingeln wieder.</string>
+    <string name="alarm_error_later">In der Sperrfrist kannst du den Alarm nur früher stellen.</string>
+    <string name="alarm_error_disabled">In der Sperrfrist lässt sich der Alarm nicht löschen oder deaktivieren.</string>
+    <string name="alarm_error_lock_shortened">Die Sperrfrist lässt sich jetzt nicht verkürzen.</string>
+    <string name="alarm_error_stations">Lege zuerst mindestens zwei Orte an.</string>
 </resources>

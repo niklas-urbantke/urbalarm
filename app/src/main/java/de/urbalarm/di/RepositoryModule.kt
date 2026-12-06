@@ -5,7 +5,11 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import de.urbalarm.data.prefs.DataStoreMasterCodeRepository
+import de.urbalarm.data.repository.RoomAlarmRepository
 import de.urbalarm.data.repository.RoomCalibrationStore
+import de.urbalarm.data.time.SystemTimeSource
+import de.urbalarm.domain.repository.AlarmRepository
+import de.urbalarm.domain.time.TimeSource
 import de.urbalarm.data.repository.RoomStationRepository
 import de.urbalarm.domain.repository.MasterCodeRepository
 import de.urbalarm.domain.repository.StationRepository
@@ -23,6 +27,14 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindMasterCodeRepository(impl: DataStoreMasterCodeRepository): MasterCodeRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAlarmRepository(impl: RoomAlarmRepository): AlarmRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTimeSource(impl: SystemTimeSource): TimeSource
 
     @Binds
     @Singleton

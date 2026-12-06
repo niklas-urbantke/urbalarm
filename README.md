@@ -8,9 +8,9 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 
 ## Screenshots
 
-| Codes | QR-Code anzeigen | Zu wenige Orte | Alarme |
+| Alarme | Alarm in der Sperrfrist | Codes | QR-Code anzeigen |
 |---|---|---|---|
-| <img src="docs/screenshots/02_codes_list.png" width="200" alt="Liste der Orte mit QR-Codes und Master-Code"> | <img src="docs/screenshots/04_codes_show_qr.png" width="200" alt="Großansicht eines QR-Codes"> | <img src="docs/screenshots/03_codes_too_few.png" width="200" alt="Hinweis, dass mindestens zwei Orte nötig sind"> | <img src="docs/screenshots/01_alarms_empty.png" width="200" alt="Alarmliste ohne Einträge"> |
+| <img src="docs/screenshots/07_alarm_list.png" width="200" alt="Alarmliste mit Countdown und Sperrfrist-Hinweis"> | <img src="docs/screenshots/08_alarm_editor_locked.png" width="200" alt="Alarm-Editor während der Sperrfrist"> | <img src="docs/screenshots/02_codes_list.png" width="200" alt="Liste der Orte mit QR-Codes und Master-Code"> | <img src="docs/screenshots/04_codes_show_qr.png" width="200" alt="Großansicht eines QR-Codes"> |
 
 | Bildschirm erkannt | Kalibrierung |
 |---|---|
@@ -18,6 +18,12 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 
 ## Bereits umgesetzt
 
+- Alarme mit Uhrzeit, Wochentagen, Klingelton und Sperrfrist (0 bis 12 Stunden). Sie werden exakt
+  über den AlarmManager geplant und erscheinen als Wecker in der Statusleiste.
+- Sperrfrist: In den Stunden vor dem Klingeln lassen sich Alarme nur noch früher stellen. Löschen,
+  Deaktivieren, späteres Klingeln und das Verkürzen der Sperrfrist sind gesperrt, ebenso das
+  Löschen und Neuerzeugen von Codes. Neue Alarme und neue Orte gehen immer.
+- Ein Alarm lässt sich erst aktivieren, wenn mindestens zwei Orte angelegt sind.
 - Orte anlegen, umbenennen, löschen. Jeder Ort bekommt einen QR-Code mit zufälligem 128-Bit-Geheimnis.
 - Codes neu erzeugen: Der alte Ausdruck ist danach wertlos, zum Beispiel wenn jemand ihn abfotografiert hat.
 - Master-Code als Notausgang, getrennt neu erzeugbar.

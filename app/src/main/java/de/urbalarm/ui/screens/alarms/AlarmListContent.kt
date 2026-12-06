@@ -1,0 +1,84 @@
+package de.urbalarm.ui.screens.alarms
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import de.urbalarm.R
+import de.urbalarm.ui.components.AppScreenScaffold
+import de.urbalarm.ui.components.EmptyState
+import de.urbalarm.ui.components.InfoCard
+import de.urbalarm.ui.components.InfoTone
+import de.urbalarm.ui.theme.Dimens
+
+data class AlarmListActions(
+    val onAdd: () -> Unit = {},
+    val onOpen: (id: Long) -> Unit = {},
+    val onToggle: (id: Long, enabled: Boolean) -> Unit = { _, _ -> },
+)
+
+@Composable
+fun AlarmListContent(
+    state: AlarmListUiState,
+    actions: AlarmListActions,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+) {
+    AppScreenScaffold(
+        title = stringResource(R.string.nav_alarms),
+        snackbarHostState = snackbarHostState,
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = actions.onAdd,
+                icon = { Icon(Icons.Outlined.Add, contentDescription = null) },
+                text = { Text(stringResource(R.string.alarm_add)) },
+            )
+        },
+    ) { padding ->
+        if (!state.isLoading && state.items.isEmpty() && state.hasEnoughStations) {
+            EmptyState(
+                icon = Icons.Outlined.Alarm,
+                title = stringResource(R.string.alarms_empty_title),
+                message = stringResource(R.string.alarms_empty_message),
+                modifier = Modifier.padding(padding),
+            )
+            return@AppScreenScaffold
+        }
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentPadding = PaddingValues(
+                start = Dimens.screenPadding,
+                end = Dimens.screenPadding,
+                top = Dimens.spaceS,
+                bottom = Dimens.fabClearance,
+            ),
+            verticalArrangement = Arrangement.spacedBy(Dimens.listItemSpacing),
+        ) {
+            if (!state.isLoading && !state.hasEnoughStations) {
+                item {
+                    InfoCard(icon = Icons.Outlined.QrCode2, text = stringResource(R.string.alarm_needs_stations), tone = InfoTone.Warning)
+                }
+            }
+            items(state.items, key = { it.alarm.id }) { item ->
+                AlarmCard(
+                    item = item,
+                    onClick = { actions.onOpen(item.alarm.id) },
+                    onToggle = { actions.onToggle(item.alarm.id, it) },
+                )
+            }
+        }
+    }
+}

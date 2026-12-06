@@ -1,0 +1,18 @@
+package de.urbalarm.ui.screens.alarms
+
+import de.urbalarm.domain.model.Alarm
+import java.time.Duration
+
+data class AlarmItem(
+    val alarm: Alarm,
+    val untilNext: Duration?,
+    val isLocked: Boolean,
+)
+
+data class AlarmListUiState(
+    val items: List<AlarmItem> = emptyList(),
+    val hasEnoughStations: Boolean = true,
+    val isLoading: Boolean = true,
+)
+
+enum class AlarmListEvent { ToggleBlockedByLock, NotEnoughStations }

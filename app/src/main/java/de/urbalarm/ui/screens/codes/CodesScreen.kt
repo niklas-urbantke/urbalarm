@@ -30,6 +30,8 @@ fun CodesScreen(onOpenScanner: (ScannerMode) -> Unit, viewModel: CodesViewModel 
             val message = when (event) {
                 CodesEvent.ExportSucceeded -> R.string.codes_export_success
                 CodesEvent.ExportFailed -> R.string.codes_export_failed
+                CodesEvent.BlockedByLock -> R.string.codes_blocked_lock
+                CodesEvent.BlockedTooFew -> R.string.codes_blocked_too_few
             }
             snackbarHostState.showSnackbar(resources.getString(message))
         }

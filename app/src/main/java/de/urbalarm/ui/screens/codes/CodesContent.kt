@@ -86,6 +86,9 @@ fun CodesContent(
             if (!state.isLoading && !state.hasEnoughStations) {
                 item { MinimumStationsHint(stationCount = state.stations.size) }
             }
+            if (state.isLocked) {
+                item { LockedStationsHint() }
+            }
             if (state.stations.isNotEmpty()) {
                 item {
                     Text(
@@ -97,6 +100,7 @@ fun CodesContent(
             items(state.stations, key = { it.id }) { station ->
                 StationCard(
                     station = station,
+                    canChange = !state.isLocked,
                     onShow = { dialog = CodesDialog.ShowStation(station) },
                     onRename = { dialog = CodesDialog.RenameStation(station) },
                     onRegenerate = { dialog = CodesDialog.RegenerateStation(station) },

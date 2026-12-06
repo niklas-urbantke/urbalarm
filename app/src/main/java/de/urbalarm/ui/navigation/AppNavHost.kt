@@ -20,6 +20,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import de.urbalarm.ui.screens.alarmeditor.AlarmEditorScreen
+import de.urbalarm.ui.screens.alarmeditor.AlarmEditorViewModel
 import de.urbalarm.ui.screens.scanner.ScannerScreen
 import de.urbalarm.ui.screens.scanner.ScannerViewModel
 import de.urbalarm.ui.screens.alarms.AlarmListScreen
@@ -42,7 +44,15 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             startDestination = TopLevelDestination.Alarms.route,
             modifier = Modifier.padding(innerPadding),
         ) {
-            composable(TopLevelDestination.Alarms.route) { AlarmListScreen() }
+            composable(TopLevelDestination.Alarms.route) {
+                AlarmListScreen(onOpenEditor = { id -> navController.navigate(AppRoutes.alarmEditor(id)) })
+            }
+            composable(
+                route = AppRoutes.ALARM_EDITOR_PATTERN,
+                arguments = listOf(navArgument(AlarmEditorViewModel.ARG_ALARM_ID) { type = NavType.LongType }),
+            ) {
+                AlarmEditorScreen(onClose = { navController.popBackStack() })
+            }
             composable(TopLevelDestination.Codes.route) {
                 CodesScreen(onOpenScanner = { mode -> navController.navigate(AppRoutes.scanner(mode)) })
             }

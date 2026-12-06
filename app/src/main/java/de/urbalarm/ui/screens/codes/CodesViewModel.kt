@@ -4,8 +4,12 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import de.urbalarm.domain.lock.LockWindowPolicy
+import de.urbalarm.domain.repository.AlarmRepository
 import de.urbalarm.domain.repository.MasterCodeRepository
 import de.urbalarm.domain.repository.StationRepository
+import de.urbalarm.domain.time.TimeSource
+import de.urbalarm.domain.usecase.StationEditor
 import de.urbalarm.qr.PrintSheetExporter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -23,12 +27,19 @@ import javax.inject.Inject
 class CodesViewModel @Inject constructor(
     private val stationRepository: StationRepository,
     private val masterCodeRepository: MasterCodeRepository,
+    private val stationEditor: StationEditor,
     private val printSheetExporter: PrintSheetExporter,
+    alarmRepository: AlarmRepository,
+    timeSource: TimeSource,
 ) : ViewModel() {
 
+    private val isLocked = combine(alarmRepository.observeAlarms(), timeSource.ticks()) { alarms, now ->
+        !LockWindowPolicy.canChangeStations(alarms, now)
+    }
+
     val uiState: StateFlow<CodesUiState> =
-        combine(stationRepository.observeStations(), masterCodeRepository.observeMasterCode()) { stations, master ->
-            CodesUiState(stations = stations, masterCode = master, isLoading = false)
+        combine(stationRepository.observeStations(), masterCodeRepository.observeMasterCode(), isLocked) { stations, master, locked ->
+            CodesUiState(stations = stations, masterCode = master, isLoading = false, isLocked = locked)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CodesUiState())
 
     private val eventChannel = Channel<CodesEvent>(Channel.BUFFERED)
@@ -39,11 +50,19 @@ class CodesViewModel @Inject constructor(
     fun renameStation(id: String, name: String) = launchIfNamed(name) { stationRepository.renameStation(id, it) }
 
     fun regenerateStation(id: String) {
-        viewModelScope.launch { stationRepository.regenerateSecret(id) }
+        viewModelScope.launch { report(stationEditor.regenerate(id)) }
     }
 
     fun deleteStation(id: String) {
-        viewModelScope.launch { stationRepository.deleteStation(id) }
+        viewModelScope.launch { report(stationEditor.delete(id)) }
+    }
+
+    private suspend fun report(result: StationEditor.Result) {
+        when (result) {
+            StationEditor.Result.Done -> Unit
+            StationEditor.Result.Locked -> eventChannel.send(CodesEvent.BlockedByLock)
+            StationEditor.Result.WouldLeaveTooFew -> eventChannel.send(CodesEvent.BlockedTooFew)
+        }
     }
 
     fun regenerateMaster() {

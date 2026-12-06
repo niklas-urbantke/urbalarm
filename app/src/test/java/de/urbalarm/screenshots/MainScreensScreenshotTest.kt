@@ -1,9 +1,11 @@
 package de.urbalarm.screenshots
 
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onRoot
-import com.github.takahirom.roborazzi.captureRoboImage
-import de.urbalarm.ui.navigation.AppNavHost
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.captureScreenRoboImage
+import de.urbalarm.ui.screens.alarms.AlarmListActions
+import de.urbalarm.ui.screens.alarms.AlarmListContent
+import de.urbalarm.ui.screens.alarms.AlarmListUiState
 import de.urbalarm.ui.theme.UrbalarmTheme
 import org.junit.Rule
 import org.junit.Test
@@ -20,9 +22,12 @@ class MainScreensScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    @OptIn(ExperimentalRoborazziApi::class)
     @Test
     fun alarmListEmpty() {
-        composeRule.setContent { UrbalarmTheme { AppNavHost() } }
-        composeRule.onRoot().captureRoboImage(screenshotPath("01_alarms_empty"))
+        composeRule.setContent {
+            UrbalarmTheme { AlarmListContent(state = AlarmListUiState(isLoading = false), actions = AlarmListActions()) }
+        }
+        captureScreenRoboImage(screenshotPath("01_alarms_empty"))
     }
 }

@@ -7,6 +7,8 @@ data class CodesUiState(
     val stations: List<Station> = emptyList(),
     val masterCode: MasterCode? = null,
     val isLoading: Boolean = true,
+    // Ein Alarm ist in seiner Sperrfrist: Orte löschen und neu erzeugen geht dann nicht
+    val isLocked: Boolean = false,
 ) {
     // Mit nur einem Ort gäbe es keine Reihenfolge und keinen Strafcode
     val hasEnoughStations: Boolean get() = stations.size >= MIN_STATIONS
@@ -18,7 +20,7 @@ data class CodesUiState(
 }
 
 // Einmalige Rückmeldungen an die Oberfläche
-enum class CodesEvent { ExportSucceeded, ExportFailed }
+enum class CodesEvent { ExportSucceeded, ExportFailed, BlockedByLock, BlockedTooFew }
 
 // Welcher Dialog gerade offen ist. Ein einziges Feld statt vieler Booleans.
 sealed interface CodesDialog {

@@ -38,6 +38,7 @@ import de.urbalarm.ui.theme.Dimens
 @Composable
 internal fun StationCard(
     station: Station,
+    canChange: Boolean,
     onShow: () -> Unit,
     onRename: () -> Unit,
     onRegenerate: () -> Unit,
@@ -63,13 +64,14 @@ internal fun StationCard(
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f),
             )
-            StationMenu(onShow = onShow, onRename = onRename, onRegenerate = onRegenerate, onDelete = onDelete)
+            StationMenu(canChange = canChange, onShow = onShow, onRename = onRename, onRegenerate = onRegenerate, onDelete = onDelete)
         }
     }
 }
 
 @Composable
 private fun StationMenu(
+    canChange: Boolean,
     onShow: () -> Unit,
     onRename: () -> Unit,
     onRegenerate: () -> Unit,
@@ -83,15 +85,16 @@ private fun StationMenu(
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             MenuEntry(R.string.codes_menu_show, Icons.Outlined.QrCode2) { expanded = false; onShow() }
             MenuEntry(R.string.codes_menu_rename, Icons.Outlined.Edit) { expanded = false; onRename() }
-            MenuEntry(R.string.codes_menu_regenerate, Icons.Outlined.Refresh) { expanded = false; onRegenerate() }
-            MenuEntry(R.string.action_delete, Icons.Outlined.Delete) { expanded = false; onDelete() }
+            MenuEntry(R.string.codes_menu_regenerate, Icons.Outlined.Refresh, enabled = canChange) { expanded = false; onRegenerate() }
+            MenuEntry(R.string.action_delete, Icons.Outlined.Delete, enabled = canChange) { expanded = false; onDelete() }
         }
     }
 }
 
 @Composable
-private fun MenuEntry(labelRes: Int, icon: ImageVector, onClick: () -> Unit) {
+private fun MenuEntry(labelRes: Int, icon: ImageVector, enabled: Boolean = true, onClick: () -> Unit) {
     DropdownMenuItem(
+        enabled = enabled,
         text = { Text(stringResource(labelRes)) },
         leadingIcon = { Icon(icon, contentDescription = null) },
         onClick = onClick,
