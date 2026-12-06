@@ -18,8 +18,11 @@ Phase 10 abgeschlossen: Zuhause per aktuellem Standort oder Adresse (Einstellung
 „Unterwegs“), Prüfung zur Weckzeit mit höchstens 15 s, Ausfall nur bei sicher mehr als 1 km
 Entfernung. Auf dem Gerät noch nicht getestet (braucht Standort „Immer erlauben“). 
 Phase 11 abgeschlossen: ADB-Schnittstelle (`docs/ADB.md`, `scripts/urbalarm-adb.sh`), am Gerät
-geprüft. Als Nächstes: Phase 12, Einrichtungsassistent mit Berechtigungsprüfung, Probealarm und
-Akku-Warnung.
+geprüft. 
+Phase 12 abgeschlossen: Einrichtungsassistent (erscheint beim ersten Start, sonst über
+Einstellungen, „Einrichtung öffnen“), Akku-Ausnahme, abendliche Akku-Warnung zu Beginn der
+Sperrfrist (mindestens 8 h vor dem Alarm, unter 30 % ohne Laden). Assistent am Gerät geprüft,
+die Akku-Warnung noch nicht. Als Nächstes: Phase 13, Statistik und Streak, Widget, Backup.
 
 ## Phasen
 
@@ -34,7 +37,7 @@ Akku-Warnung.
 - [x] 9. Wach-Check und Früh-wach-Abschaltung
 - [x] 10. Standortprüfung
 - [x] 11. ADB-Schnittstelle + Skript + Doku
-- [ ] 12. Setup-Assistent, Probealarm, Akku-Warnung
+- [x] 12. Setup-Assistent, Probealarm, Akku-Warnung
 - [ ] 13. Statistik/Streak, Widget, Backup/Export
 - [ ] 14. README-Feinschliff, Release-Workflows, Keystore
 
@@ -48,8 +51,6 @@ Akku-Warnung.
   `PdfDocument` nicht ausführen kann.
 - Auf dem Testgerät sind die Test-Orte "Küche" und "Bad" angelegt, das Test-PDF liegt in
   `Download/urbalarm-codes.pdf`. Vor dem echten Einsatz neu erzeugen oder löschen.
-- Laufzeit-Berechtigungen (Benachrichtigungen, Bewegungsdaten) fragt vorerst `MainActivity` beim
-  Start ab. Der Einrichtungsassistent (Phase 12) ersetzt das.
 - Gerätetest 2026-12-06 (Motorola, Android 17): Probealarm klingelt, Ton mit USAGE_ALARM über den
   Lautsprecher, Abbrechen beendet Dienst und Ton. Gesperrt: Der direkte Activity-Start aus dem
   Hintergrund wird von Android blockiert (BAL). Die Vollbild-Benachrichtigung wurde zunächst

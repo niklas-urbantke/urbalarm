@@ -8,9 +8,12 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -24,7 +27,9 @@ import de.urbalarm.ui.screens.alarmeditor.AlarmEditorScreen
 import de.urbalarm.ui.screens.alarmeditor.AlarmEditorViewModel
 import de.urbalarm.ui.screens.earlywake.EarlyWakeScreen
 import de.urbalarm.ui.screens.earlywake.EarlyWakeViewModel
+import de.urbalarm.ui.screens.scanner.ScannerMode
 import de.urbalarm.ui.screens.scanner.ScannerScreen
+import de.urbalarm.ui.screens.setup.SetupScreen
 import de.urbalarm.ui.screens.scanner.ScannerViewModel
 import de.urbalarm.ui.screens.alarms.AlarmListScreen
 import de.urbalarm.ui.screens.codes.CodesScreen
@@ -32,7 +37,16 @@ import de.urbalarm.ui.screens.settings.SettingsScreen
 import de.urbalarm.ui.screens.stats.StatsScreen
 
 @Composable
-fun AppNavHost(navController: NavHostController = rememberNavController()) {
+fun AppNavHost(
+    navController: NavHostController = rememberNavController(),
+    appViewModel: AppViewModel = hiltViewModel(),
+) {
+    // Beim allerersten Start direkt in den Einrichtungsassistenten
+    val setupCompleted by appViewModel.setupCompleted.collectAsStateWithLifecycle()
+    LaunchedEffect(setupCompleted) {
+        if (setupCompleted == false) navController.navigate(AppRoutes.SETUP)
+    }
+
     // Die Statusleiste übernehmen die einzelnen Screens über ihre TopAppBar
     val backStackEntry by navController.currentBackStackEntryAsState()
     val isTopLevel = TopLevelDestination.entries.any { it.route == backStackEntry?.destination?.route }
@@ -62,7 +76,16 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                 CodesScreen(onOpenScanner = { mode -> navController.navigate(AppRoutes.scanner(mode)) })
             }
             composable(TopLevelDestination.Stats.route) { StatsScreen() }
-            composable(TopLevelDestination.Settings.route) { SettingsScreen() }
+            composable(TopLevelDestination.Settings.route) {
+                SettingsScreen(onOpenSetup = { navController.navigate(AppRoutes.SETUP) })
+            }
+            composable(AppRoutes.SETUP) {
+                SetupScreen(
+                    onOpenCodes = { navController.navigate(TopLevelDestination.Codes.route) },
+                    onOpenCalibration = { navController.navigate(AppRoutes.scanner(ScannerMode.Calibrate)) },
+                    onFinished = { navController.popBackStack(TopLevelDestination.Alarms.route, inclusive = false) },
+                )
+            }
             composable(
                 route = AppRoutes.EARLY_WAKE_PATTERN,
                 arguments = listOf(navArgument(EarlyWakeViewModel.ARG_ALARM_ID) { type = NavType.LongType }),

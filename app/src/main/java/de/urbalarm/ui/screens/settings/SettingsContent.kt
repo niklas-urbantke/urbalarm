@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.MaterialTheme
@@ -29,6 +30,7 @@ data class SettingsActions(
     val onEnterAddress: () -> Unit = {},
     val onClearHome: () -> Unit = {},
     val onFixLocationPermission: () -> Unit = {},
+    val onOpenSetup: () -> Unit = {},
 )
 
 @Composable
@@ -43,6 +45,14 @@ fun SettingsContent(
             contentPadding = PaddingValues(Dimens.screenPadding),
             verticalArrangement = Arrangement.spacedBy(Dimens.listItemSpacing),
         ) {
+            item {
+                InfoCard(
+                    icon = Icons.Outlined.Checklist,
+                    text = stringResource(R.string.setup_open_hint),
+                    actionLabel = stringResource(R.string.setup_open),
+                    onAction = actions.onOpenSetup,
+                )
+            }
             item { Text(stringResource(R.string.protection_section), style = MaterialTheme.typography.titleMedium) }
             if (state.allActive) {
                 item { InfoCard(icon = Icons.Outlined.Shield, text = stringResource(R.string.protection_all_active)) }

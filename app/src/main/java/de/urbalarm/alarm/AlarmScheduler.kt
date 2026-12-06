@@ -52,6 +52,17 @@ class AlarmScheduler @Inject constructor(
         alarmManager.setAlarmClock(AlarmManager.AlarmClockInfo(triggerAtMillis, showPendingIntent()), operation)
     }
 
+    // Ungenau reicht hier, ein paar Minuten Verschiebung spielen für die Akku-Erinnerung keine Rolle
+    fun scheduleBatteryReminder(triggerAtMillis: Long?) {
+        val operation = PendingIntent.getBroadcast(
+            context,
+            BATTERY_REQUEST_CODE,
+            Intent(context, BatteryReminderReceiver::class.java).setAction(BatteryReminderReceiver.ACTION_CHECK),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        if (triggerAtMillis == null) alarmManager.cancel(operation) else alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, operation)
+    }
+
     // Für den Neustart vor dem ersten Entsperren: Termine direkt aus dem Spiegel eintragen
     fun scheduleAt(alarmId: Long, triggerAtMillis: Long) = schedule(alarmId, triggerAtMillis)
 
@@ -112,6 +123,7 @@ class AlarmScheduler @Inject constructor(
     private companion object {
         const val SHOW_REQUEST_CODE = -1
         const val TRIAL_REQUEST_CODE = -2
+        const val BATTERY_REQUEST_CODE = -3
         const val WATCHDOG_REQUEST_OFFSET = 1_000_000
     }
 }

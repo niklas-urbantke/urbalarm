@@ -95,7 +95,12 @@ Vorhanden:
   Zustand aus `GuardState`), `UninstallAdminReceiver` (Geräteadministrator ohne Rechte)
 - `setup/SystemSettings`: Sprungziele in die Android-Einstellungen, `setup/ProtectionCheck`:
   Status der vier Schutzfunktionen
-- `ui/screens/settings`: Schutz-Übersicht mit Status und Knopf zum Einrichten
+- `ui/screens/settings`: Schutz-Übersicht mit Status und Knopf zum Einrichten, Bereich „Unterwegs“
+- `setup/SetupItem`, `setup/SetupCheck` (alle Punkte des Assistenten mit Status und Aktion),
+  `ui/screens/setup` (Route `setup`, beim ersten Start über `AppViewModel` aufgerufen)
+- `alarm/TrialStarter` (Probealarm sofort oder in 30 s, genutzt von Alarmliste und Assistent),
+  `alarm/BatteryReminderReceiver` mit Regeln in `domain/schedule/BatteryReminderPolicy`
+- `ui/components/ChecklistRow`: gemeinsame Zeile für Assistent und Schutz-Übersicht
 - `sensors/StepCounter`: Schrittdetektor während eines Weckvorgangs
 - `ui/ringing`: `RingingActivity` (über dem Sperrbildschirm, Zurück und Lautstärketasten
   wirkungslos), `RingingViewModel`, `RingingContent`

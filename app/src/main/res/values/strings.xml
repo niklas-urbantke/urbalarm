@@ -153,6 +153,9 @@
     <string name="notification_channel_ringing">Klingelnder Alarm</string>
     <string name="notification_ringing_title">urbalarm klingelt</string>
     <string name="notification_ringing_text">Steh auf und scanne deine Codes.</string>
+    <string name="notification_channel_reminders">Erinnerungen</string>
+    <string name="battery_reminder_title">Handy laden</string>
+    <string name="battery_reminder_text">Akku bei %1$d %%. Damit der Wecker morgen klingelt, häng das Handy über Nacht ans Ladekabel.</string>
     <string name="notification_next_station">Nächster Ort: %1$s</string>
     <string name="ringing_progress" tools:ignore="PluralsCandidate">Ort %1$d von %2$d</string>
     <string name="ringing_trial_prefix">Probealarm, %1$s</string>
@@ -238,4 +241,30 @@
     <string name="home_locked">In der Sperrfrist lässt sich Zuhause nicht ändern.</string>
     <string name="home_permission_none">Ohne Standort-Erlaubnis kann urbalarm nicht prüfen, ob du zu Hause bist. Der Alarm klingelt dann immer.</string>
     <string name="home_permission_background">Für die Prüfung zur Weckzeit braucht urbalarm den Standort „Immer erlauben“. In der App-Info unter Berechtigungen, Standort.</string>
+
+    <!-- Einrichtungsassistent -->
+    <string name="setup_title">Einrichtung</string>
+    <string name="setup_intro">Damit der Wecker zuverlässig klingelt und sich nicht austricksen lässt, braucht urbalarm ein paar Erlaubnisse. Hake die Punkte nacheinander ab.</string>
+    <string name="setup_required">Nötig</string>
+    <string name="setup_optional">Empfohlen</string>
+    <string name="setup_notifications_title">Benachrichtigungen</string>
+    <string name="setup_notifications_description">Für den Klingel-Bildschirm und die Erinnerung ans Laden.</string>
+    <string name="setup_camera_title">Kamera</string>
+    <string name="setup_camera_description">Zum Scannen der Codes in deiner Wohnung.</string>
+    <string name="setup_activity_title">Bewegungsdaten</string>
+    <string name="setup_activity_description">Der Schrittzähler prüft, ob du zwischen zwei Codes wirklich gelaufen bist.</string>
+    <string name="setup_battery_title">Akku-Optimierung</string>
+    <string name="setup_battery_description">Nimm urbalarm aus, damit Android den Wecker nachts nicht schlafen legt.</string>
+    <string name="setup_stations_title">Mindestens zwei Orte</string>
+    <string name="setup_stations_description">Lege die Orte an, drucke die Codes aus und häng sie auf.</string>
+    <string name="setup_calibration_title">Codes kalibrieren</string>
+    <string name="setup_calibration_description">Scanne jeden aufgehängten Code einmal an seinem Platz. Das schärft die Erkennung abfotografierter Codes.</string>
+    <string name="setup_action_allow">Erlauben</string>
+    <string name="setup_action_codes">Zu den Codes</string>
+    <string name="setup_action_calibrate">Kalibrieren</string>
+    <string name="setup_trial_title">Probealarm</string>
+    <string name="setup_incomplete">Noch nicht alle nötigen Punkte sind erledigt. Ohne sie klingelt der Wecker womöglich nicht oder lässt sich umgehen.</string>
+    <string name="setup_finish">Fertig</string>
+    <string name="setup_open_hint">Alle Erlaubnisse und Schutzfunktionen auf einen Blick, mit Probealarm.</string>
+    <string name="setup_open">Einrichtung öffnen</string>
 </resources>

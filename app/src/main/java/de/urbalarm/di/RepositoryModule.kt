@@ -6,6 +6,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import de.urbalarm.data.prefs.DataStoreHomeLocationRepository
 import de.urbalarm.data.prefs.DataStoreMasterCodeRepository
+import de.urbalarm.data.prefs.DataStoreSetupPreferences
 import de.urbalarm.data.repository.RoomAlarmRepository
 import de.urbalarm.data.repository.RoomCalibrationStore
 import de.urbalarm.data.time.SystemTimeSource
@@ -14,6 +15,7 @@ import de.urbalarm.domain.repository.HomeLocationRepository
 import de.urbalarm.domain.time.TimeSource
 import de.urbalarm.data.repository.RoomStationRepository
 import de.urbalarm.domain.repository.MasterCodeRepository
+import de.urbalarm.domain.repository.SetupPreferences
 import de.urbalarm.domain.repository.StationRepository
 import de.urbalarm.scanner.liveness.CalibrationStore
 import javax.inject.Singleton
@@ -37,6 +39,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindHomeLocationRepository(impl: DataStoreHomeLocationRepository): HomeLocationRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSetupPreferences(impl: DataStoreSetupPreferences): SetupPreferences
 
     @Binds
     @Singleton

@@ -12,9 +12,9 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 |---|---|---|---|
 | <img src="docs/screenshots/07_alarm_list.png" width="200" alt="Alarmliste mit Countdown und Sperrfrist-Hinweis"> | <img src="docs/screenshots/08_alarm_editor_locked.png" width="200" alt="Alarm-Editor während der Sperrfrist"> | <img src="docs/screenshots/02_codes_list.png" width="200" alt="Liste der Orte mit QR-Codes und Master-Code"> | <img src="docs/screenshots/04_codes_show_qr.png" width="200" alt="Großansicht eines QR-Codes"> |
 
-| Es klingelt | Cooldown | Wach-Check | Schutz |
+| Es klingelt | Cooldown | Wach-Check | Einrichtung |
 |---|---|---|---|
-| <img src="docs/screenshots/09_ringing.png" width="200" alt="Klingel-Bildschirm mit dem nächsten Ort"> | <img src="docs/screenshots/10_ringing_cooldown.png" width="200" alt="Cooldown mit Countdown bis zum nächsten Klingeln"> | <img src="docs/screenshots/12_wake_check.png" width="200" alt="Wach-Check mit Rechenaufgabe und Ziffernfeld"> | <img src="docs/screenshots/11_settings_protection.png" width="200" alt="Schutz-Übersicht in den Einstellungen"> |
+| <img src="docs/screenshots/09_ringing.png" width="200" alt="Klingel-Bildschirm mit dem nächsten Ort"> | <img src="docs/screenshots/10_ringing_cooldown.png" width="200" alt="Cooldown mit Countdown bis zum nächsten Klingeln"> | <img src="docs/screenshots/12_wake_check.png" width="200" alt="Wach-Check mit Rechenaufgabe und Ziffernfeld"> | <img src="docs/screenshots/15_setup.png" width="200" alt="Einrichtungsassistent als Checkliste"> |
 
 ## Bereits umgesetzt
 
@@ -39,7 +39,9 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 - Sperre Stufe 2 (optional einzuschalten): Ein Bedienungshilfe-Dienst schließt während des Alarms
   Benachrichtigungsleiste und Power-Menü und schützt urbalarm in der Sperrfrist vor dem Beenden
   über die Einstellungen. Ein Geräteadministrator verhindert die Deinstallation.
-- Schutz-Übersicht in den Einstellungen mit Status und direktem Sprung zur passenden Einstellung.
+- Einrichtungsassistent beim ersten Start: alle Erlaubnisse und Schutzfunktionen als Checkliste mit
+  direktem Sprung in die passende Einstellung, dazu der Probealarm.
+- Abendliche Erinnerung ans Laden, wenn der Akku vor einem Alarm unter 30 % liegt.
 - Unterwegs: Ist man zur Weckzeit sicher mehr als 1 km von zu Hause entfernt, fällt der Alarm aus.
   Zuhause wird per Standort oder Adresse festgelegt. Bei fehlendem, ungenauem oder vorgetäuschtem
   Standort klingelt es normal. In der Sperrfrist lässt sich Zuhause nicht ändern.

@@ -9,6 +9,7 @@ import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
+import de.urbalarm.MainActivity
 import de.urbalarm.R
 import de.urbalarm.ui.ringing.RingingActivity
 import javax.inject.Inject
@@ -26,6 +27,28 @@ class AlarmNotifications @Inject constructor(@ApplicationContext private val con
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }
         manager.createNotificationChannel(channel)
+        manager.createNotificationChannel(
+            NotificationChannel(CHANNEL_REMINDERS, context.getString(R.string.notification_channel_reminders), NotificationManager.IMPORTANCE_DEFAULT),
+        )
+    }
+
+    fun showBatteryReminder(percent: Int) {
+        ensureChannel()
+        val openApp = PendingIntent.getActivity(
+            context,
+            REQUEST_REMINDER,
+            Intent(context, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val notification = NotificationCompat.Builder(context, CHANNEL_REMINDERS)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(R.string.battery_reminder_title))
+            .setContentText(context.getString(R.string.battery_reminder_text, percent))
+            .setContentIntent(openApp)
+            .setAutoCancel(true)
+            .build()
+        // Ohne Erlaubnis für Benachrichtigungen bleibt die Erinnerung einfach aus
+        runCatching { manager.notify(BATTERY_NOTIFICATION_ID, notification) }
     }
 
     // Erst ab Android 14 kann der Nutzer die Vollbild-Erlaubnis entziehen, davor gilt sie immer
@@ -58,6 +81,9 @@ class AlarmNotifications @Inject constructor(@ApplicationContext private val con
     companion object {
         const val NOTIFICATION_ID = 1001
         private const val CHANNEL_RINGING = "ringing"
+        private const val CHANNEL_REMINDERS = "reminders"
         private const val REQUEST_RINGING = 1
+        private const val REQUEST_REMINDER = 2
+        private const val BATTERY_NOTIFICATION_ID = 1002
     }
 }

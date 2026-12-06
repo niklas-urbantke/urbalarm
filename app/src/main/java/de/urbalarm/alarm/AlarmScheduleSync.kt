@@ -11,6 +11,7 @@ import de.urbalarm.domain.repository.MirroredTrigger
 import de.urbalarm.domain.repository.ScheduleMirror
 import de.urbalarm.domain.repository.StationRepository
 import de.urbalarm.domain.run.RunSnapshot
+import de.urbalarm.domain.schedule.BatteryReminderPolicy
 import de.urbalarm.domain.schedule.NextOccurrence
 import de.urbalarm.domain.time.TimeSource
 import kotlinx.coroutines.CoroutineScope
@@ -50,6 +51,7 @@ class AlarmScheduleSync @Inject constructor(
                     (known - ids).forEach(scheduler::cancel)
                     known = ids
                     scheduler.sync(alarmList)
+                    scheduler.scheduleBatteryReminder(BatteryReminderPolicy.reminderTime(alarmList, time.now())?.toInstant()?.toEpochMilli())
                     writeMirror(alarmList, stationList, master)
                 }
         }

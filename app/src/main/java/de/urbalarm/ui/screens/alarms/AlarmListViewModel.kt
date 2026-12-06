@@ -4,8 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import de.urbalarm.alarm.AlarmNotifications
-import de.urbalarm.alarm.AlarmScheduler
-import de.urbalarm.alarm.RingingController
+import de.urbalarm.alarm.TrialStarter
 import de.urbalarm.domain.lock.LockWindowPolicy
 import de.urbalarm.guard.OverlayAnchor
 import de.urbalarm.domain.repository.AlarmRepository
@@ -30,10 +29,9 @@ import javax.inject.Inject
 class AlarmListViewModel @Inject constructor(
     alarmRepository: AlarmRepository,
     stationRepository: StationRepository,
+    timeSource: TimeSource,
     private val alarmEditor: AlarmEditor,
-    private val ringingController: RingingController,
-    private val alarmScheduler: AlarmScheduler,
-    private val timeSource: TimeSource,
+    private val trialStarter: TrialStarter,
     private val notifications: AlarmNotifications,
     private val overlay: OverlayAnchor,
 ) : ViewModel() {
@@ -83,29 +81,24 @@ class AlarmListViewModel @Inject constructor(
     }
 
     // Probealarm: läuft wie ein echter Alarm, lässt sich aber jederzeit abbrechen
-    fun startTrial() {
+    fun startTrial() = launchTrial(trialStarter::startNow)
+
+    // Zeitversetzt über den AlarmManager, damit man das Handy vorher sperren kann
+    fun scheduleTrial() = launchTrial(trialStarter::scheduleDelayed)
+
+    private fun launchTrial(start: suspend () -> TrialStarter.Result) {
         viewModelScope.launch {
-            val event = when {
-                !uiState.value.hasEnoughStations -> AlarmListEvent.NotEnoughStations
-                ringingController.startRun(RingingController.TRIAL_ALARM_ID, isTrial = true) -> AlarmListEvent.OpenRinging
-                else -> AlarmListEvent.RunAlreadyActive
+            val event = when (start()) {
+                TrialStarter.Result.Started -> AlarmListEvent.OpenRinging
+                TrialStarter.Result.Scheduled -> AlarmListEvent.TrialScheduled
+                TrialStarter.Result.NotEnoughStations -> AlarmListEvent.NotEnoughStations
+                TrialStarter.Result.AlreadyRunning -> AlarmListEvent.RunAlreadyActive
             }
             eventChannel.send(event)
         }
     }
 
-    // Zeitversetzt über den AlarmManager, damit man das Handy vorher sperren kann
-    fun scheduleTrial() {
-        viewModelScope.launch {
-            if (!uiState.value.hasEnoughStations) return@launch eventChannel.send(AlarmListEvent.NotEnoughStations)
-            val triggerAt = timeSource.now().plusSeconds(TRIAL_DELAY_SECONDS).toInstant().toEpochMilli()
-            alarmScheduler.scheduleTrial(triggerAt)
-            eventChannel.send(AlarmListEvent.TrialScheduled)
-        }
-    }
-
     private companion object {
         const val STOP_TIMEOUT_MS = 5_000L
-        const val TRIAL_DELAY_SECONDS = 30L
     }
 }

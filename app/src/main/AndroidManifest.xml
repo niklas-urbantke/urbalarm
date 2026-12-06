@@ -14,6 +14,8 @@
     <!-- Für Wecker-Apps mit USE_EXACT_ALARM vorgesehen -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Für die Bitte, urbalarm von der Akku-Optimierung auszunehmen -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
@@ -98,6 +100,10 @@
             android:authorities="de.urbalarm.adb"
             android:exported="true"
             tools:ignore="ExportedContentProvider" />
+
+        <receiver
+            android:name=".alarm.BatteryReminderReceiver"
+            android:exported="false" />
 
         <receiver
             android:name=".alarm.TimeChangeReceiver"
