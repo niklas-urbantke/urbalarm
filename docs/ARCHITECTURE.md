@@ -108,6 +108,9 @@ Vorhanden:
   `domain/usecase/MorningRecorder` hält Morgen fest (aus `RingingController`, `EarlyWakeSkip`,
   `AlarmReceiver`, `BootReceiver`); Room-Tabelle `morning_records`
 - `ui/screens/stats`: Statistik-Tab
+- `domain/backup/BackupSnapshot`, `domain/usecase/BackupManager` (sammeln, wiederherstellen mit
+  Sperrfrist-Prüfung); `data/backup`: `BackupCodec` (PBKDF2 und AES-GCM), `BackupRecords`
+  (Klartext-Format), `BackupFiles` (Storage Access Framework)
 - `widget`: `NextAlarmWidget` (Glance) mit `WidgetData`, `WidgetColors` und `WidgetText` (Farben
   und Schrift aus der App-Palette), `WidgetUpdater` (aufgerufen von `AlarmScheduleSync` und
   `RingingController`), `WidgetEntryPoint`

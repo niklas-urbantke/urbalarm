@@ -16,14 +16,17 @@ class RoomCalibrationStore @Inject constructor(
     override fun observeAll(): Flow<Map<String, LivenessMeasurement>> =
         dao.observeAll().map { list -> list.associate { it.codeKey to it.toMeasurement() } }
 
-    override suspend fun save(key: String, measurement: LivenessMeasurement) = dao.upsert(
-        CalibrationEntity(
-            codeKey = key,
-            lightGain = measurement.lightGain,
-            darkGain = measurement.darkGain,
-            texture = measurement.texture,
-            measuredAtMillis = System.currentTimeMillis(),
-        ),
+    override suspend fun save(key: String, measurement: LivenessMeasurement) = dao.upsert(entity(key, measurement))
+
+    override suspend fun replaceAll(calibrations: Map<String, LivenessMeasurement>) =
+        dao.replaceAll(calibrations.map { (key, measurement) -> entity(key, measurement) })
+
+    private fun entity(key: String, measurement: LivenessMeasurement) = CalibrationEntity(
+        codeKey = key,
+        lightGain = measurement.lightGain,
+        darkGain = measurement.darkGain,
+        texture = measurement.texture,
+        measuredAtMillis = System.currentTimeMillis(),
     )
 
     override suspend fun delete(key: String) = dao.delete(key)

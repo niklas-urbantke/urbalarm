@@ -3,6 +3,7 @@ package de.urbalarm.data.repository
 import de.urbalarm.data.db.StationDao
 import de.urbalarm.data.db.StationEntity
 import de.urbalarm.data.db.toDomain
+import de.urbalarm.data.db.toEntity
 import de.urbalarm.domain.model.Station
 import de.urbalarm.domain.repository.StationRepository
 import de.urbalarm.domain.security.SecretGenerator
@@ -39,4 +40,8 @@ class RoomStationRepository @Inject constructor(
     override suspend fun deleteStation(id: String) = dao.delete(id)
 
     override suspend fun setNeverFirst(id: String, neverFirst: Boolean) = dao.setNeverFirst(id, neverFirst)
+
+    override suspend fun restoreStation(station: Station) = dao.upsert(station.toEntity())
+
+    override suspend fun replaceAll(stations: List<Station>) = dao.replaceAll(stations.map { it.toEntity() })
 }

@@ -291,4 +291,24 @@
     <string name="widget_title">Nächster Alarm</string>
     <string name="widget_no_alarm">Kein Alarm geplant</string>
     <string name="widget_streak">Serie: %1$d</string>
+
+    <!-- Backup -->
+    <string name="backup_section">Sicherung</string>
+    <string name="backup_explanation">Orte samt Geheimnissen, Master-Code, Alarme, Zuhause und Kalibrierung in einer verschlüsselten Datei. Bei einem neuen Handy funktionieren damit die aufgehängten Ausdrucke weiter.</string>
+    <string name="backup_export">Backup erstellen</string>
+    <string name="backup_import">Backup einspielen</string>
+    <string name="backup_file_name">urbalarm-backup.json</string>
+    <string name="backup_password">Passwort</string>
+    <string name="backup_password_repeat">Passwort wiederholen</string>
+    <plurals name="backup_password_hint_export">
+        <item quantity="one">Mindestens %1$d Zeichen. Ohne das Passwort lässt sich das Backup nicht mehr öffnen.</item>
+        <item quantity="other">Mindestens %1$d Zeichen. Ohne das Passwort lässt sich das Backup nicht mehr öffnen.</item>
+    </plurals>
+    <string name="backup_password_hint_import">Das Einspielen ersetzt alle Orte, Alarme und Einstellungen auf diesem Handy.</string>
+    <string name="backup_saved">Backup gespeichert</string>
+    <string name="backup_restored">Backup eingespielt</string>
+    <string name="backup_wrong_password">Falsches Passwort oder beschädigte Datei</string>
+    <string name="backup_invalid">Das ist keine urbalarm-Sicherung</string>
+    <string name="backup_locked">In der Sperrfrist lässt sich kein Backup einspielen.</string>
+    <string name="backup_failed">Die Datei ließ sich nicht lesen oder schreiben</string>
 </resources>

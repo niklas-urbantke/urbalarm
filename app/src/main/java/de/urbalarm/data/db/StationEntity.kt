@@ -14,5 +14,8 @@ data class StationEntity(
     @ColumnInfo(name = "never_first", defaultValue = "0") val neverFirst: Boolean = false,
 )
 
+fun Station.toEntity() =
+    StationEntity(id = id, name = name, secret = secret, createdAtMillis = createdAtMillis, neverFirst = neverFirst)
+
 fun StationEntity.toDomain() =
     Station(id = id, name = name, secret = secret, createdAtMillis = createdAtMillis, neverFirst = neverFirst)

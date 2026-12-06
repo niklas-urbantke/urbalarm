@@ -24,4 +24,6 @@ class RoomAlarmRepository @Inject constructor(private val dao: AlarmDao) : Alarm
     }
 
     override suspend fun delete(id: Long) = dao.delete(id)
+
+    override suspend fun replaceAll(alarms: List<Alarm>) = dao.replaceAll(alarms.map { it.copy(id = Alarm.NEW_ID).toEntity() })
 }

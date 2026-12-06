@@ -25,7 +25,10 @@ Sperrfrist (mindestens 8 h vor dem Alarm, unter 30 % ohne Laden). Assistent am G
 die Akku-Warnung noch nicht. 
 Phase 13 zu einem Drittel: Statistik mit Serie fertig (jeder Morgen wird festgehalten, auch
 früh wach und unterwegs). Widget fertig (Glance, nächster Alarm, Sperrfrist, Serie), am Gerät
-registriert, aber noch nicht auf dem Homescreen platziert und angesehen. Als Nächstes: Backup.
+registriert, aber noch nicht auf dem Homescreen platziert und angesehen. Backup fertig
+(verschlüsselt mit Passwort, Einstellungen, Bereich „Sicherung“), Export und Import am Gerät
+geprüft. Als Nächstes: „Ausdruck einscannen“ (gelöschte Orte und alten Master-Code per Scan
+zurückholen, Wunsch des Nutzers), danach Phase 14.
 
 ## Phasen
 
@@ -41,7 +44,7 @@ registriert, aber noch nicht auf dem Homescreen platziert und angesehen. Als Nä
 - [x] 10. Standortprüfung
 - [x] 11. ADB-Schnittstelle + Skript + Doku
 - [x] 12. Setup-Assistent, Probealarm, Akku-Warnung
-- [ ] 13. Statistik/Streak, Widget, Backup/Export
+- [x] 13. Statistik/Streak, Widget, Backup/Export
 - [ ] 14. README-Feinschliff, Release-Workflows, Keystore
 
 ## Offene Punkte

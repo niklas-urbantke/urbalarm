@@ -11,4 +11,7 @@ interface AlarmRepository {
     suspend fun getAlarm(id: Long): Alarm?
     suspend fun save(alarm: Alarm): Long
     suspend fun delete(id: Long)
+
+    // Für das Wiederherstellen eines Backups: alles ersetzen, ids werden neu vergeben
+    suspend fun replaceAll(alarms: List<Alarm>)
 }

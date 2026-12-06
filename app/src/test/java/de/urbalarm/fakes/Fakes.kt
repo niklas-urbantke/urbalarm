@@ -27,6 +27,9 @@ class FakeAlarmRepository(initial: List<Alarm> = emptyList()) : AlarmRepository 
     override suspend fun delete(id: Long) {
         state.value = state.value.filterNot { it.id == id }
     }
+    override suspend fun replaceAll(alarms: List<Alarm>) {
+        state.value = alarms.mapIndexed { i, alarm -> alarm.copy(id = i + 1L) }
+    }
 }
 
 class FakeStationRepository(initial: List<Station> = emptyList()) : StationRepository {
@@ -48,6 +51,12 @@ class FakeStationRepository(initial: List<Station> = emptyList()) : StationRepos
     }
     override suspend fun deleteStation(id: String) {
         state.value = state.value.filterNot { it.id == id }
+    }
+    override suspend fun restoreStation(station: Station) {
+        state.value = state.value.filterNot { it.id == station.id } + station
+    }
+    override suspend fun replaceAll(stations: List<Station>) {
+        state.value = stations
     }
 }
 

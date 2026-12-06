@@ -1,11 +1,15 @@
 package de.urbalarm.ui.screens.settings
 
 import android.content.Intent
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import de.urbalarm.data.backup.BackupCodec
+import de.urbalarm.data.backup.BackupFiles
 import de.urbalarm.domain.location.HomeLocation
 import de.urbalarm.domain.repository.HomeLocationRepository
+import de.urbalarm.domain.usecase.BackupManager
 import de.urbalarm.domain.usecase.HomeLocationEditor
 import de.urbalarm.location.AddressGeocoder
 import de.urbalarm.location.CurrentLocationProvider
@@ -28,6 +32,8 @@ class SettingsViewModel @Inject constructor(
     private val homeEditor: HomeLocationEditor,
     private val locationProvider: CurrentLocationProvider,
     private val geocoder: AddressGeocoder,
+    private val backupManager: BackupManager,
+    private val backupFiles: BackupFiles,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SettingsUiState())
@@ -66,6 +72,31 @@ class SettingsViewModel @Inject constructor(
     fun clearHome() {
         viewModelScope.launch {
             eventChannel.send(if (homeEditor.clear()) SettingsEvent.HomeCleared else SettingsEvent.HomeLocked)
+        }
+    }
+
+    fun exportBackup(uri: Uri, password: String) {
+        viewModelScope.launch {
+            val result = runCatching { backupFiles.write(uri, backupManager.collect(), password.toCharArray()) }
+            eventChannel.send(if (result.isSuccess) SettingsEvent.BackupSaved else SettingsEvent.BackupFailed)
+        }
+    }
+
+    fun importBackup(uri: Uri, password: String) {
+        viewModelScope.launch {
+            val event = try {
+                when (backupManager.restore(backupFiles.read(uri, password.toCharArray()))) {
+                    BackupManager.RestoreResult.Restored -> SettingsEvent.BackupRestored
+                    BackupManager.RestoreResult.Locked -> SettingsEvent.BackupLocked
+                }
+            } catch (_: BackupCodec.WrongPasswordException) {
+                SettingsEvent.BackupWrongPassword
+            } catch (_: BackupCodec.InvalidFormatException) {
+                SettingsEvent.BackupInvalid
+            } catch (_: Exception) {
+                SettingsEvent.BackupFailed
+            }
+            eventChannel.send(event)
         }
     }
 

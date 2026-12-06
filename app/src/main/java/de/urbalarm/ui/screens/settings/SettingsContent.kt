@@ -31,6 +31,8 @@ data class SettingsActions(
     val onClearHome: () -> Unit = {},
     val onFixLocationPermission: () -> Unit = {},
     val onOpenSetup: () -> Unit = {},
+    val onExportBackup: () -> Unit = {},
+    val onImportBackup: () -> Unit = {},
 )
 
 @Composable
@@ -76,6 +78,8 @@ fun SettingsContent(
             }
             item { Text(stringResource(R.string.home_section), style = MaterialTheme.typography.titleMedium) }
             item { HomeSection(state, actions) }
+            item { Text(stringResource(R.string.backup_section), style = MaterialTheme.typography.titleMedium) }
+            item { BackupSection(actions) }
         }
     }
 }
