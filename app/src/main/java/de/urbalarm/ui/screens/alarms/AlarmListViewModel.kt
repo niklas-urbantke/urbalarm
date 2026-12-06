@@ -7,6 +7,7 @@ import de.urbalarm.alarm.AlarmNotifications
 import de.urbalarm.alarm.AlarmScheduler
 import de.urbalarm.alarm.RingingController
 import de.urbalarm.domain.lock.LockWindowPolicy
+import de.urbalarm.guard.OverlayAnchor
 import de.urbalarm.domain.repository.AlarmRepository
 import de.urbalarm.domain.repository.StationRepository
 import de.urbalarm.domain.schedule.NextOccurrence
@@ -33,16 +34,19 @@ class AlarmListViewModel @Inject constructor(
     private val alarmScheduler: AlarmScheduler,
     private val timeSource: TimeSource,
     private val notifications: AlarmNotifications,
+    private val overlay: OverlayAnchor,
 ) : ViewModel() {
 
-    private val fullScreenAllowed = MutableStateFlow(true)
+    private data class GuardPermissions(val fullScreen: Boolean = true, val overlay: Boolean = true)
+
+    private val permissions = MutableStateFlow(GuardPermissions())
 
     val uiState: StateFlow<AlarmListUiState> = combine(
         alarmRepository.observeAlarms(),
         stationRepository.observeStations(),
         timeSource.ticks(),
-        fullScreenAllowed,
-    ) { alarms, stations, now, canFullScreen ->
+        permissions,
+    ) { alarms, stations, now, granted ->
         AlarmListUiState(
             items = alarms.map { alarm ->
                 AlarmItem(
@@ -52,7 +56,8 @@ class AlarmListViewModel @Inject constructor(
                 )
             },
             hasEnoughStations = stations.size >= AlarmEditor.MIN_STATIONS,
-            canShowFullScreen = canFullScreen,
+            canShowFullScreen = granted.fullScreen,
+            canRelaunch = granted.overlay,
             isLoading = false,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), AlarmListUiState())
@@ -62,7 +67,7 @@ class AlarmListViewModel @Inject constructor(
 
     // Beim Zurückkehren aus den Einstellungen neu prüfen
     fun refreshPermissions() {
-        fullScreenAllowed.value = notifications.canUseFullScreen()
+        permissions.value = GuardPermissions(fullScreen = notifications.canUseFullScreen(), overlay = overlay.isPermitted)
     }
 
     fun setEnabled(id: Long, enabled: Boolean) {

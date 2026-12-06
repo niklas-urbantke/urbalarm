@@ -4,4 +4,6 @@
     <color name="window_background">#FF0B0D10</color>
     <color name="launcher_background">#FF0B0D10</color>
     <color name="launcher_foreground">#FFFFB300</color>
+    <!-- 1-Pixel-Fenster des Wächters, praktisch unsichtbar -->
+    <color name="guard_anchor">#FF000000</color>
 </resources>

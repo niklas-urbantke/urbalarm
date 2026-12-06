@@ -13,6 +13,8 @@ import de.urbalarm.domain.repository.AlarmRepository
 import de.urbalarm.domain.repository.StationRepository
 import de.urbalarm.domain.run.ActiveRun
 import de.urbalarm.domain.run.RunPhase
+import de.urbalarm.guard.RelaunchGuard
+import de.urbalarm.guard.VolumeGuard
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -30,6 +32,8 @@ class AlarmService : Service() {
     @Inject lateinit var notifications: AlarmNotifications
     @Inject lateinit var alarms: AlarmRepository
     @Inject lateinit var stations: StationRepository
+    @Inject lateinit var relaunchGuard: RelaunchGuard
+    @Inject lateinit var volumeGuard: VolumeGuard
     @Inject @ApplicationScope lateinit var scope: CoroutineScope
 
     private var observeJob: Job? = null
@@ -48,6 +52,7 @@ class AlarmService : Service() {
         wakeLock = getSystemService(PowerManager::class.java)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, WAKE_LOCK_TAG)
             .apply { acquire(MAX_WAKE_LOCK_MS) }
+        relaunchGuard.start(scope)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -67,9 +72,11 @@ class AlarmService : Service() {
                 val soundUri = alarms.getAlarm(run.alarmId)?.soundUri
                 audio.start(soundUri)
                 vibration.start()
+                volumeGuard.start()
                 notifications.update(targetText(run))
             }
             is RunPhase.Cooldown -> {
+                volumeGuard.stop()
                 audio.stop()
                 vibration.stop()
                 notifications.update(targetText(run))
@@ -84,6 +91,8 @@ class AlarmService : Service() {
     }
 
     private fun stopRinging() {
+        relaunchGuard.stop()
+        volumeGuard.stop()
         audio.stop()
         vibration.stop()
         observeJob?.cancel()
@@ -93,6 +102,8 @@ class AlarmService : Service() {
     }
 
     override fun onDestroy() {
+        relaunchGuard.stop()
+        volumeGuard.stop()
         audio.stop()
         vibration.stop()
         observeJob?.cancel()

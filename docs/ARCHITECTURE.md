@@ -71,6 +71,10 @@ Vorhanden:
 - `alarm/AlarmService`: Vordergrund-Dienst, spielt Ton und Vibration nur in der Phase Ringing
 - `alarm/AudioController` (Alarmton, voller Pegel, immer eingebauter Lautsprecher),
   `VibrationController`, `AlarmNotifications` (Vollbild-Benachrichtigung)
+- `guard`: `RelaunchGuard` (holt den Klingel-Bildschirm zurück), `OverlayAnchor` (1-Pixel-Overlay,
+  nötig für Activity-Starts aus dem Hintergrund ab Android 15), `RingingScreenTracker`,
+  `VolumeGuard`
+- `setup/SystemSettings`: Sprungziele in die Android-Einstellungen
 - `sensors/StepCounter`: Schrittdetektor während eines Weckvorgangs
 - `ui/ringing`: `RingingActivity` (über dem Sperrbildschirm, Zurück und Lautstärketasten
   wirkungslos), `RingingViewModel`, `RingingContent`

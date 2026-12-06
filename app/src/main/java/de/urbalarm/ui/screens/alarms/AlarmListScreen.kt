@@ -53,6 +53,7 @@ fun AlarmListScreen(onOpenEditor: (alarmId: Long) -> Unit, viewModel: AlarmListV
             onTrial = viewModel::startTrial,
             onTrialDelayed = viewModel::scheduleTrial,
             onFixFullScreen = { context.startActivity(SystemSettings.fullScreenIntentSettings(context)) },
+            onFixOverlay = { context.startActivity(SystemSettings.overlaySettings(context)) },
         ),
     )
 }

@@ -11,6 +11,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import dagger.hilt.android.AndroidEntryPoint
 import de.urbalarm.alarm.AudioController
+import de.urbalarm.guard.RingingScreenTracker
 import de.urbalarm.ui.theme.UrbalarmTheme
 import javax.inject.Inject
 
@@ -20,6 +21,7 @@ import javax.inject.Inject
 class RingingActivity : ComponentActivity() {
 
     @Inject lateinit var audio: AudioController
+    @Inject lateinit var tracker: RingingScreenTracker
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,6 +40,16 @@ class RingingActivity : ComponentActivity() {
                 RingingScreen(onFinished = ::finish)
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        tracker.isInForeground = true
+    }
+
+    override fun onPause() {
+        tracker.isInForeground = false
+        super.onPause()
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {

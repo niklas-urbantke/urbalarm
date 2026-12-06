@@ -145,6 +145,7 @@
     <string name="alarm_error_stations">Lege zuerst mindestens zwei Orte an.</string>
     <string name="alarm_fullscreen_missing">Vollbild-Benachrichtigungen sind nicht erlaubt. Ohne sie erscheint der Alarm nicht über dem Sperrbildschirm.</string>
     <string name="alarm_fullscreen_fix">Erlauben</string>
+    <string name="alarm_overlay_missing">"Über anderen Apps einblenden" ist nicht erlaubt. Ohne diese Erlaubnis kann man den Alarm über eine andere Benachrichtigung verlassen.</string>
     <string name="alarm_error_run_active">Es läuft bereits ein Weckvorgang.</string>
 
     <!-- Klingeln -->

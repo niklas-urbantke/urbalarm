@@ -38,6 +38,7 @@ data class AlarmListActions(
     val onTrial: () -> Unit = {},
     val onTrialDelayed: () -> Unit = {},
     val onFixFullScreen: () -> Unit = {},
+    val onFixOverlay: () -> Unit = {},
 )
 
 @Composable
@@ -71,7 +72,7 @@ fun AlarmListContent(
             )
         },
     ) { padding ->
-        if (!state.isLoading && state.items.isEmpty() && state.hasEnoughStations && state.canShowFullScreen) {
+        if (!state.isLoading && state.items.isEmpty() && state.hasEnoughStations && state.canShowFullScreen && state.canRelaunch) {
             EmptyState(
                 icon = Icons.Outlined.Alarm,
                 title = stringResource(R.string.alarms_empty_title),
@@ -98,6 +99,17 @@ fun AlarmListContent(
                         tone = InfoTone.Warning,
                         actionLabel = stringResource(R.string.alarm_fullscreen_fix),
                         onAction = actions.onFixFullScreen,
+                    )
+                }
+            }
+            if (!state.canRelaunch) {
+                item {
+                    InfoCard(
+                        icon = Icons.Outlined.Warning,
+                        text = stringResource(R.string.alarm_overlay_missing),
+                        tone = InfoTone.Warning,
+                        actionLabel = stringResource(R.string.alarm_fullscreen_fix),
+                        onAction = actions.onFixOverlay,
                     )
                 }
             }

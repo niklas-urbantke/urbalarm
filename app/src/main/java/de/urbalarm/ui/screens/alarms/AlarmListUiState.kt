@@ -14,6 +14,8 @@ data class AlarmListUiState(
     val hasEnoughStations: Boolean = true,
     // Ohne Vollbild-Erlaubnis erscheint der Alarm nicht über dem Sperrbildschirm
     val canShowFullScreen: Boolean = true,
+    // Ohne "Über anderen Apps einblenden" kann sich der Klingel-Bildschirm nicht zurückholen
+    val canRelaunch: Boolean = true,
     val isLoading: Boolean = true,
 )
 
