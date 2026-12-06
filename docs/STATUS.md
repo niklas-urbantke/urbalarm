@@ -4,10 +4,11 @@ Stand: 2026-12-06
 
 ## Aktuelle Phase
 
-Phase 7 (Guard Stufe 1) abgeschlossen, ein echter Neustart-Test steht noch aus. Als Nächstes:
-Phase 8, Guard Stufe 2 (Accessibility-Service schließt Benachrichtigungsleiste, Einstellungen und
-Power-Menü während des Alarms und blockt in der Sperrfrist die App-Info von urbalarm,
-Device-Admin gegen Deinstallation).
+Phase 8 (Guard Stufe 2) umgesetzt, auf dem Gerät noch nicht aktiviert: Der Nutzer muss im Tab
+Einstellungen die Bedienungshilfe „urbalarm Sperre“ und den Deinstallationsschutz einschalten
+(bei Sideload vorher „Eingeschränkte Einstellungen zulassen“). Danach am Gerät testen:
+Benachrichtigungsleiste und Power-Menü während eines Probealarms, App-Info von urbalarm in der
+Sperrfrist. Als Nächstes: Phase 9, Wach-Check und Früh-wach-Abschaltung.
 
 ## Phasen
 
@@ -18,7 +19,7 @@ Device-Admin gegen Deinstallation).
 - [x] 5. Klingeln: Receiver, Foreground Service, Full-Screen-Activity, Lautsprecher-Zwang
 - [x] 6. Zustandsmaschine mit Route, Cooldown, Strafcodes, Schritten, Master-Code
 - [x] 7. Guard Stufe 1, Boot-Resume, Wächter-Alarm, Uhrzeit-Schutz
-- [ ] 8. Guard Stufe 2 (Accessibility, Device-Admin)
+- [x] 8. Guard Stufe 2 (Accessibility, Device-Admin), Gerätetest offen
 - [ ] 9. Wach-Check und Früh-wach-Abschaltung
 - [ ] 10. Standortprüfung
 - [ ] 11. ADB-Schnittstelle + Skript + Doku

@@ -82,8 +82,11 @@ Vorhanden:
   `DeviceUnlockState`
 - `guard`: `RelaunchGuard` (holt den Klingel-Bildschirm zurück), `OverlayAnchor` (1-Pixel-Overlay,
   nötig für Activity-Starts aus dem Hintergrund ab Android 15), `RingingScreenTracker`,
-  `VolumeGuard`
-- `setup/SystemSettings`: Sprungziele in die Android-Einstellungen
+  `VolumeGuard`, `LockdownAccessibilityService` (Sperre Stufe 2, Regeln in `LockdownPolicy`,
+  Zustand aus `GuardState`), `UninstallAdminReceiver` (Geräteadministrator ohne Rechte)
+- `setup/SystemSettings`: Sprungziele in die Android-Einstellungen, `setup/ProtectionCheck`:
+  Status der vier Schutzfunktionen
+- `ui/screens/settings`: Schutz-Übersicht mit Status und Knopf zum Einrichten
 - `sensors/StepCounter`: Schrittdetektor während eines Weckvorgangs
 - `ui/ringing`: `RingingActivity` (über dem Sperrbildschirm, Zurück und Lautstärketasten
   wirkungslos), `RingingViewModel`, `RingingContent`

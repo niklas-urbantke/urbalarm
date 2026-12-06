@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Seitentitel der Datums- und Uhrzeit-Einstellungen, nur zur Erkennung, nicht übersetzen -->
+    <string-array name="guard_date_time_titles" translatable="false">
+        <item>Datum und Uhrzeit</item>
+        <item>Datum &amp; Uhrzeit</item>
+        <item>Date &amp; time</item>
+        <item>Date and time</item>
+    </string-array>
+</resources>

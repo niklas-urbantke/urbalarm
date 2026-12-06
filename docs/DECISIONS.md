@@ -2,6 +2,15 @@
 
 Ergänzungen und Abweichungen gegenüber `docs/PLAN.md`, neueste oben.
 
+## 2026-12-06: Wie die Sperre Stufe 2 Seiten erkennt
+Der Bedienungshilfe-Dienst greift nur ein, wenn ein Alarm läuft oder eine Sperrfrist aktiv ist.
+Während eines Alarms gilt: Systemoberfläche (Leiste, Power-Menü) schließen, jede andere App durch
+den Klingel-Bildschirm ersetzen. Ausnahmen sind Berechtigungsdialog und Tastatur. In der
+Sperrfrist wird nur in den Einstellungen-Apps eingegriffen, und zwar, sobald auf dem Bildschirm
+"urbalarm" steht (App-Info, Bedienungshilfe-Seite, Administrator-Seite, leider auch die App-Liste,
+wenn urbalarm sichtbar ist) oder die Seite "Datum und Uhrzeit" offen ist. Die Erkennung über
+sichtbaren Text ist robuster als über Klassennamen, die jeder Hersteller anders vergibt.
+
 ## 2026-12-06: "Nie als erster Ort" pro Ort
 Wunsch des Nutzers: Der Balkon soll nie als Erstes kommen, damit der Alarm draußen nicht die
 Nachbarn weckt. Umsetzung als Markierung pro Ort (`Station.neverFirst`, Room-Version 4). Ein so

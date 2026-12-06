@@ -60,6 +60,33 @@
             android:directBootAware="true"
             android:exported="false" />
 
+        <service
+            android:name=".guard.LockdownAccessibilityService"
+            android:directBootAware="true"
+            android:exported="false"
+            android:label="@string/accessibility_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/lockdown_accessibility" />
+        </service>
+
+        <receiver
+            android:name=".guard.UninstallAdminReceiver"
+            android:exported="true"
+            android:label="@string/admin_label"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/uninstall_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name=".alarm.TimeChangeReceiver"
             android:exported="true">

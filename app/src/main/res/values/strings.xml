@@ -13,8 +13,6 @@
     <string name="alarms_empty_message">Lege einen Alarm an. Er lässt sich nur ausschalten, indem du alle Codes in deiner Wohnung scannst.</string>
     <string name="stats_empty_title">Noch keine Daten</string>
     <string name="stats_empty_message">Nach dem ersten Morgen siehst du hier, wie lange du gebraucht hast.</string>
-    <string name="settings_empty_title">Einstellungen</string>
-    <string name="settings_empty_message">Hier folgen Berechtigungen, Sperre, Standort und Backup.</string>
 
     <!-- Allgemeine Aktionen -->
     <string name="action_cancel">Abbrechen</string>
@@ -148,7 +146,7 @@
     <string name="alarm_error_stations">Lege zuerst mindestens zwei Orte an.</string>
     <string name="alarm_fullscreen_missing">Vollbild-Benachrichtigungen sind nicht erlaubt. Ohne sie erscheint der Alarm nicht über dem Sperrbildschirm.</string>
     <string name="alarm_fullscreen_fix">Erlauben</string>
-    <string name="alarm_overlay_missing">"Über anderen Apps einblenden" ist nicht erlaubt. Ohne diese Erlaubnis kann man den Alarm über eine andere Benachrichtigung verlassen.</string>
+    <string name="alarm_overlay_missing">„Über anderen Apps einblenden“ ist nicht erlaubt. Ohne diese Erlaubnis kann man den Alarm über eine andere Benachrichtigung verlassen.</string>
     <string name="alarm_error_run_active">Es läuft bereits ein Weckvorgang.</string>
 
     <!-- Klingeln -->
@@ -177,4 +175,26 @@
     <string name="alarm_trial_now">Jetzt starten</string>
     <string name="alarm_trial_delayed">In 30 Sekunden</string>
     <string name="alarm_trial_scheduled">Probealarm in 30 Sekunden. Sperr jetzt das Handy.</string>
+
+    <!-- Sperre Stufe 2 -->
+    <string name="accessibility_label">urbalarm Sperre</string>
+    <string name="accessibility_description">Hält während eines Alarms Benachrichtigungsleiste, Power-Menü und andere Apps fern. In der Sperrfrist verhindert der Dienst, dass urbalarm über die Einstellungen beendet oder deinstalliert, dieser Dienst abgeschaltet oder die Uhrzeit verstellt wird. Es werden keine Inhalte gespeichert oder versendet.</string>
+    <string name="admin_label">urbalarm Deinstallationsschutz</string>
+    <string name="admin_disable_warning">Ohne diesen Schutz lässt sich urbalarm deinstallieren und der Wecker umgehen.</string>
+    <string name="admin_explanation">Verhindert, dass urbalarm deinstalliert wird, um einem Alarm zu entgehen.</string>
+
+    <!-- Schutz-Übersicht -->
+    <string name="protection_section">Schutz während des Alarms</string>
+    <string name="protection_all_active">Alle Schutzfunktionen sind aktiv.</string>
+    <string name="protection_setup">Einrichten</string>
+    <string name="protection_fullscreen_title">Vollbild-Benachrichtigungen</string>
+    <string name="protection_fullscreen_description">Der Alarm erscheint über dem Sperrbildschirm.</string>
+    <string name="protection_overlay_title">Über anderen Apps einblenden</string>
+    <string name="protection_overlay_description">Der Klingel-Bildschirm holt sich zurück, wenn man ihn verlässt.</string>
+    <string name="protection_accessibility_title">Bedienungshilfe „urbalarm Sperre“</string>
+    <string name="protection_accessibility_description">Schließt Benachrichtigungsleiste und Power-Menü während des Alarms und schützt urbalarm in der Sperrfrist vor dem Beenden.</string>
+    <string name="protection_admin_title">Deinstallationsschutz</string>
+    <string name="protection_admin_description">urbalarm lässt sich nicht deinstallieren, solange der Schutz aktiv ist.</string>
+    <string name="protection_restricted_hint">Ist der Schalter für die Bedienungshilfe ausgegraut? Android sperrt ihn bei Apps, die nicht aus dem Play Store kommen. Öffne die App-Info, tippe oben rechts auf das Drei-Punkte-Menü und wähle „Eingeschränkte Einstellungen zulassen“.</string>
+    <string name="protection_open_app_details">App-Info öffnen</string>
 </resources>
