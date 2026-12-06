@@ -13,12 +13,15 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import de.urbalarm.ui.theme.Dimens
 import de.urbalarm.ui.theme.UrbalarmTheme
 
+// Zustand des Zielrahmens, unabhängig davon, welcher Bildschirm ihn zeigt
+enum class ScannerFrame { Idle, Checking, Success, Hint, Error }
+
 // Zielrahmen in der Bildmitte. Die Farbe zeigt, was gerade passiert.
 @Composable
-fun ScannerOverlay(phase: ScanPhase, modifier: Modifier = Modifier) {
-    val frameColor = frameColorFor(phase)
+fun ScannerOverlay(frame: ScannerFrame, modifier: Modifier = Modifier) {
+    val frameColor = colorFor(frame)
     Canvas(modifier = modifier.fillMaxSize()) {
-        val side = Dimens.scannerFrameSize.toPx()
+        val side = Dimens.scannerFrameSize.toPx().coerceAtMost(minOf(size.width, size.height) * FRAME_FILL)
         val radius = Dimens.scannerFrameRadius.toPx()
         drawRoundRect(
             color = frameColor,
@@ -30,13 +33,23 @@ fun ScannerOverlay(phase: ScanPhase, modifier: Modifier = Modifier) {
     }
 }
 
-@Composable
-private fun frameColorFor(phase: ScanPhase): Color = when (phase) {
-    ScanPhase.Searching -> MaterialTheme.colorScheme.onSurface
-    is ScanPhase.Checking -> MaterialTheme.colorScheme.primary
-    is ScanPhase.Feedback -> when (phase.feedback) {
-        is ScanFeedback.Accepted, is ScanFeedback.Calibrated -> UrbalarmTheme.extendedColors.success
-        is ScanFeedback.TooFar, is ScanFeedback.NoTorch -> MaterialTheme.colorScheme.primary
-        else -> MaterialTheme.colorScheme.error
+fun ScanPhase.toFrame(): ScannerFrame = when (this) {
+    ScanPhase.Searching -> ScannerFrame.Idle
+    is ScanPhase.Checking -> ScannerFrame.Checking
+    is ScanPhase.Feedback -> when (feedback) {
+        is ScanFeedback.Accepted, is ScanFeedback.Calibrated -> ScannerFrame.Success
+        is ScanFeedback.TooFar, is ScanFeedback.NoTorch -> ScannerFrame.Hint
+        else -> ScannerFrame.Error
     }
 }
+
+@Composable
+private fun colorFor(frame: ScannerFrame): Color = when (frame) {
+    ScannerFrame.Idle -> MaterialTheme.colorScheme.onSurface
+    ScannerFrame.Checking, ScannerFrame.Hint -> MaterialTheme.colorScheme.primary
+    ScannerFrame.Success -> UrbalarmTheme.extendedColors.success
+    ScannerFrame.Error -> MaterialTheme.colorScheme.error
+}
+
+// Auf kleinen Kamera-Flächen darf der Rahmen nicht über den Rand ragen
+private const val FRAME_FILL = 0.85f

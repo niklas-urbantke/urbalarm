@@ -64,6 +64,16 @@ Vorhanden:
   ändert Alarme und Orte nur über diese beiden Klassen, nie direkt über die Repositories.
 - `alarm`: `AlarmScheduler` (`setAlarmClock`), `AlarmScheduleSync` (hält AlarmManager und
   Datenbank automatisch synchron, wird in `UrbalarmApp` gestartet), `AlarmReceiver`, `AlarmSounds`
+- `domain/run` (reines Kotlin, unit-getestet): `ActiveRun`, `RunPhase`, `RunConfig`,
+  `RouteShuffler`, `AlarmStateMachine` (Scan, Cooldown-Ablauf mit Strafcode, Master-Code)
+- `alarm/RingingController`: steuert einen Weckvorgang (Route würfeln, Scan prüfen inkl.
+  Bildschirm-Erkennung, Cooldown-Timer, Ende, Einmal-Alarme deaktivieren)
+- `alarm/AlarmService`: Vordergrund-Dienst, spielt Ton und Vibration nur in der Phase Ringing
+- `alarm/AudioController` (Alarmton, voller Pegel, immer eingebauter Lautsprecher),
+  `VibrationController`, `AlarmNotifications` (Vollbild-Benachrichtigung)
+- `sensors/StepCounter`: Schrittdetektor während eines Weckvorgangs
+- `ui/ringing`: `RingingActivity` (über dem Sperrbildschirm, Zurück und Lautstärketasten
+  wirkungslos), `RingingViewModel`, `RingingContent`
 - `ui/format`: Anzeigeformate (Uhrzeit, Wochentage in der Sprache der App, Countdown)
 - `ui/screens/alarms` (Liste) und `ui/screens/alarmeditor` (Route `alarm/{alarmId}`, 0 = neu)
 - `ui/components/InfoCard`: gemeinsame Hinweiskarte (Info, Warnung)
@@ -77,6 +87,17 @@ Vorhanden:
   Callbacks. Diese Funktion nutzen auch die Roborazzi-Tests.
 - Offene Dialoge werden als ein einziges `sealed interface` modelliert, nicht als viele Booleans.
 - Einmalige Rückmeldungen (Snackbar) laufen über einen `Channel` im ViewModel.
+
+## Ablauf eines Weckvorgangs
+
+1. `AlarmManager` löst `AlarmReceiver` aus, dieser ruft `RingingController.startRun`.
+2. Der Controller würfelt die Route, startet Schrittzähler und `AlarmService`, der Service zeigt die
+   Vollbild-Benachrichtigung und spielt den Ton.
+3. `RingingActivity` scannt über `ScannerEngine`. Jeder Scan geht an `RingingController.handleScan`
+   (Code prüfen, Bildschirm-Erkennung, Zustandsmaschine).
+4. Im Cooldown schweigt der Service. Läuft der Cooldown ab, setzt der Controller per
+   `AlarmStateMachine.onCooldownExpired` einen Strafcode und es klingelt wieder.
+5. Nach dem letzten Ort oder dem Master-Code ist der Vorgang beendet, der Service stoppt.
 
 ## Design-System
 

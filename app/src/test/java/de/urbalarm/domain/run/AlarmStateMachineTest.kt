@@ -1,0 +1,118 @@
+package de.urbalarm.domain.run
+
+import de.urbalarm.domain.run.AlarmStateMachine.Outcome
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.time.Duration
+import java.time.Instant
+import kotlin.random.Random
+
+class AlarmStateMachineTest {
+
+    private val t0 = Instant.parse("2026-12-07T05:30:00Z")
+    private val machine = AlarmStateMachine(RunConfig(), Random(7))
+    private val fixedRun = ActiveRun(alarmId = 1, startedAt = t0, route = listOf("kueche", "bad", "balkon"))
+
+    @Test
+    fun `scanning the right station starts the cooldown`() {
+        val t = machine.onStationScanned(fixedRun, "kueche", totalSteps = 0, now = t0)
+        assertEquals(Outcome.Accepted, t.outcome)
+        assertEquals(RunPhase.Cooldown(t0.plusSeconds(60)), t.run.phase)
+        assertEquals("bad", t.run.currentTarget)
+    }
+
+    @Test
+    fun `wrong station is rejected and nothing changes`() {
+        val t = machine.onStationScanned(fixedRun, "bad", totalSteps = 0, now = t0)
+        assertEquals(Outcome.WrongStation("kueche"), t.outcome)
+        assertEquals(fixedRun, t.run)
+    }
+
+    @Test
+    fun `next station may be scanned during the cooldown`() {
+        val afterFirst = machine.onStationScanned(fixedRun, "kueche", 0, t0).run
+        val t = machine.onStationScanned(afterFirst, "bad", totalSteps = 12, now = t0.plusSeconds(20))
+        assertEquals(Outcome.Accepted, t.outcome)
+        assertEquals("balkon", t.run.currentTarget)
+    }
+
+    @Test
+    fun `too few steps between two codes are rejected`() {
+        val afterFirst = machine.onStationScanned(fixedRun, "kueche", 100, t0).run
+        val t = machine.onStationScanned(afterFirst, "bad", totalSteps = 102, now = t0.plusSeconds(20))
+        assertEquals(Outcome.NotEnoughSteps(required = 5, counted = 2), t.outcome)
+    }
+
+    @Test
+    fun `without step counter the step rule is skipped`() {
+        val afterFirst = machine.onStationScanned(fixedRun, "kueche", null, t0).run
+        val t = machine.onStationScanned(afterFirst, "bad", totalSteps = null, now = t0.plusSeconds(20))
+        assertEquals(Outcome.Accepted, t.outcome)
+    }
+
+    @Test
+    fun `last station finishes the run`() {
+        var run = fixedRun
+        run = machine.onStationScanned(run, "kueche", 0, t0).run
+        run = machine.onStationScanned(run, "bad", 10, t0.plusSeconds(30)).run
+        val t = machine.onStationScanned(run, "balkon", 20, t0.plusSeconds(60))
+        assertEquals(Outcome.Completed, t.outcome)
+        assertTrue(t.run.isFinished)
+    }
+
+    @Test
+    fun `expired cooldown rings again and inserts an already scanned station`() {
+        val afterFirst = machine.onStationScanned(fixedRun, "kueche", 0, t0).run
+        val t = machine.onCooldownExpired(afterFirst, t0.plusSeconds(61))
+        assertEquals(Outcome.PenaltyAdded("kueche"), t.outcome)
+        assertEquals(RunPhase.Ringing, t.run.phase)
+        assertEquals(listOf("kueche", "kueche", "bad", "balkon"), t.run.route)
+        assertEquals("kueche", t.run.currentTarget)
+    }
+
+    @Test
+    fun `cooldown expiry before its end is ignored`() {
+        val afterFirst = machine.onStationScanned(fixedRun, "kueche", 0, t0).run
+        assertEquals(Outcome.Ignored, machine.onCooldownExpired(afterFirst, t0.plusSeconds(30)).outcome)
+    }
+
+    @Test
+    fun `penalty prefers a station other than the last scanned`() {
+        var run = fixedRun
+        run = machine.onStationScanned(run, "kueche", 0, t0).run
+        run = machine.onStationScanned(run, "bad", 10, t0.plusSeconds(30)).run
+        val t = machine.onCooldownExpired(run, t0.plusSeconds(91))
+        assertEquals(Outcome.PenaltyAdded("kueche"), t.outcome)
+    }
+
+    @Test
+    fun `no more than three penalties per morning`() {
+        val config = RunConfig(cooldown = Duration.ofSeconds(60), maxPenalties = 3)
+        val m = AlarmStateMachine(config, Random(1))
+        var run = m.onStationScanned(fixedRun, "kueche", null, t0).run
+        var now = t0
+        repeat(5) {
+            now = now.plusSeconds(61)
+            run = m.onCooldownExpired(run, now).run
+            // Strafcode scannen, danach läuft der Cooldown erneut
+            run = m.onStationScanned(run, run.currentTarget!!, null, now).run
+        }
+        assertEquals(3, run.penaltiesAdded)
+    }
+
+    @Test
+    fun `master code ends the run in any state`() {
+        val t = machine.onMasterScanned(fixedRun, t0)
+        assertEquals(Outcome.EndedByMaster, t.outcome)
+        assertTrue(t.run.isFinished && t.run.endedByMaster)
+    }
+
+    @Test
+    fun `start shuffles all stations`() {
+        val run = machine.start(1, listOf("a", "b", "c"), previousFirst = "a", now = t0)
+        assertEquals(listOf("a", "b", "c"), run.route.sorted())
+        assertTrue(run.route.first() != "a")
+        assertEquals(RunPhase.Ringing, run.phase)
+    }
+}

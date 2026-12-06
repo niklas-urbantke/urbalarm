@@ -5,25 +5,33 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.urbalarm.R
 import de.urbalarm.domain.model.Alarm
+import de.urbalarm.ui.ringing.RingingActivity
 
 @Composable
 fun AlarmListScreen(onOpenEditor: (alarmId: Long) -> Unit, viewModel: AlarmListViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val resources = LocalResources.current
+    val context = LocalContext.current
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             val message = when (event) {
+                AlarmListEvent.OpenRinging -> {
+                    context.startActivity(RingingActivity.intent(context))
+                    null
+                }
                 AlarmListEvent.ToggleBlockedByLock -> R.string.alarm_error_disabled
                 AlarmListEvent.NotEnoughStations -> R.string.alarm_error_stations
+                AlarmListEvent.RunAlreadyActive -> R.string.alarm_error_run_active
             }
-            snackbarHostState.showSnackbar(resources.getString(message))
+            message?.let { snackbarHostState.showSnackbar(resources.getString(it)) }
         }
     }
 
@@ -34,6 +42,7 @@ fun AlarmListScreen(onOpenEditor: (alarmId: Long) -> Unit, viewModel: AlarmListV
             onAdd = { onOpenEditor(Alarm.NEW_ID) },
             onOpen = onOpenEditor,
             onToggle = viewModel::setEnabled,
+            onTrial = viewModel::startTrial,
         ),
     )
 }

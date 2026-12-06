@@ -41,7 +41,7 @@ fun ScannerContent(
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
             Box(modifier = Modifier.weight(1f).fillMaxWidth().clipToBounds()) {
                 cameraContent()
-                ScannerOverlay(phase = state.phase)
+                ScannerOverlay(frame = state.phase.toFrame())
             }
             ScannerStatusPanel(state = state, modifier = Modifier.padding(Dimens.screenPadding))
         }

@@ -7,8 +7,11 @@ Stand: 2026-12-06
 Phase 3 (Scanner + Bildschirm-Erkennung) umgesetzt, der Praxistest auf dem Gerät steht noch aus:
 gedruckten Code und abfotografierten Code auf einem zweiten Bildschirm scannen, Messwerte
 vergleichen (`adb logcat -s urbalarm.scan`), Grenzwerte in `LivenessThresholds` bei Bedarf
-anpassen. Phase 4 (Alarme + Sperrfrist) abgeschlossen. Als Nächstes: Phase 5, Klingeln (Receiver,
-Foreground Service, Vollbild über dem Sperrbildschirm, Lautsprecher-Zwang).
+anpassen. Phase 5 und 6 (Klingeln + Zustandsmaschine) umgesetzt, gemeinsam, weil sich Klingeln ohne
+Abschalten über die Codes nicht sicher testen lässt. Ein einfacher Probealarm (Play-Symbol in der
+Alarmliste, mit Abbrechen-Knopf) ist schon dabei. Gerätetest steht aus. Als Nächstes: Phase 7,
+Guard Stufe 1 (Activity holt sich zurück, Boot-Resume mit dauerhaftem ActiveRunStore,
+Wächter-Alarm, Uhrzeit-Schutz).
 
 ## Phasen
 
@@ -16,8 +19,8 @@ Foreground Service, Vollbild über dem Sperrbildschirm, Lautsprecher-Zwang).
 - [x] 2. Codes: anlegen, umbenennen, neu erzeugen, QR-Anzeige, PDF-Export inkl. Master-Code
 - [~] 3. Scanner + Bildschirm-Erkennung inkl. Kalibrierung (Code fertig, Praxistest offen)
 - [x] 4. Alarme: Liste, Editor, Planung, Sperrfrist-Regeln
-- [ ] 5. Klingeln: Receiver, Foreground Service, Full-Screen-Activity, Lautsprecher-Zwang
-- [ ] 6. Zustandsmaschine mit Route, Cooldown, Strafcodes, Schritten, Master-Code
+- [x] 5. Klingeln: Receiver, Foreground Service, Full-Screen-Activity, Lautsprecher-Zwang
+- [x] 6. Zustandsmaschine mit Route, Cooldown, Strafcodes, Schritten, Master-Code
 - [ ] 7. Guard Stufe 1, Boot-Resume, Wächter-Alarm, Uhrzeit-Schutz
 - [ ] 8. Guard Stufe 2 (Accessibility, Device-Admin)
 - [ ] 9. Wach-Check und Früh-wach-Abschaltung
@@ -37,8 +40,12 @@ Foreground Service, Vollbild über dem Sperrbildschirm, Lautsprecher-Zwang).
   `PdfDocument` nicht ausführen kann.
 - Auf dem Testgerät sind die Test-Orte "Küche" und "Bad" angelegt, das Test-PDF liegt in
   `Download/urbalarm-codes.pdf`. Vor dem echten Einsatz neu erzeugen oder löschen.
-- Der `AlarmReceiver` trägt zur Weckzeit bisher nur den nächsten Termin ein. Das eigentliche
-  Klingeln kommt in Phase 5. Einmal-Alarme müssen nach dem Klingeln deaktiviert werden.
+- Der laufende Weckvorgang liegt noch im Speicher (`InMemoryActiveRunStore`). Ein Neustart des
+  Handys beendet ihn. Wird in Phase 7 durch einen dauerhaften Speicher ersetzt.
+- Laufzeit-Berechtigungen (Benachrichtigungen, Bewegungsdaten) fragt vorerst `MainActivity` beim
+  Start ab. Der Einrichtungsassistent (Phase 12) ersetzt das.
+- Klärung am Gerät: Öffnet sich der Klingel-Bildschirm auch bei entsperrtem Handy? Der
+  `AlarmReceiver` versucht dafür einen direkten Activity-Start zusätzlich zur Vollbild-Benachrichtigung.
 - Die Orte des Nutzers: Küche, Wohnzimmer, Bad, Balkon (auch als Vorschläge im Dialog hinterlegt).
 
 - Annahmen aus dem Plan, die der Nutzer noch ändern kann: max. 3 Strafcodes, Wach-Check nach

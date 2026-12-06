@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Einfarbiges Wecker-Symbol für die Statusleiste -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,5a8,8 0,1 0,0.01 0zM12,7a6,6 0,1 1,-0.01 0zM11,9h2v4h-2zM11,13h4v2h-4zM3.5,6.5l3,-3 1.4,1.4 -3,3zM20.5,6.5l-3,-3 -1.4,1.4 3,3z" />
+</vector>

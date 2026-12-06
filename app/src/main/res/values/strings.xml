@@ -143,4 +143,28 @@
     <string name="alarm_error_disabled">In der Sperrfrist lässt sich der Alarm nicht löschen oder deaktivieren.</string>
     <string name="alarm_error_lock_shortened">Die Sperrfrist lässt sich jetzt nicht verkürzen.</string>
     <string name="alarm_error_stations">Lege zuerst mindestens zwei Orte an.</string>
+    <string name="alarm_error_run_active">Es läuft bereits ein Weckvorgang.</string>
+
+    <!-- Klingeln -->
+    <string name="notification_channel_ringing">Klingelnder Alarm</string>
+    <string name="notification_ringing_title">urbalarm klingelt</string>
+    <string name="notification_ringing_text">Steh auf und scanne deine Codes.</string>
+    <string name="notification_next_station">Nächster Ort: %1$s</string>
+    <string name="ringing_progress" tools:ignore="PluralsCandidate">Ort %1$d von %2$d</string>
+    <string name="ringing_trial_prefix">Probealarm, %1$s</string>
+    <string name="ringing_go_to">Lauf zu</string>
+    <string name="ringing_next">Als Nächstes</string>
+    <string name="ringing_cooldown_hint">Danach klingelt es wieder, und ein schon gescannter Ort kommt als Strafe dazu.</string>
+    <string name="ringing_scan_hint">Code in den Rahmen halten</string>
+    <string name="ringing_cancel_trial">Probealarm abbrechen</string>
+    <string name="ringing_finished">Geschafft. Guten Morgen!</string>
+    <string name="ringing_finished_master">Mit dem Master-Code beendet</string>
+    <string name="ringing_feedback_accepted">%1$s erledigt</string>
+    <string name="ringing_feedback_wrong">Falscher Ort. Gesucht ist %1$s.</string>
+    <string name="ringing_feedback_screen">Das sieht nach einem Bildschirm aus. Nur gedruckte Codes zählen.</string>
+    <plurals name="ringing_feedback_steps">
+        <item quantity="one">Zu wenig bewegt: mindestens %1$d Schritt, gezählt %2$d.</item>
+        <item quantity="other">Zu wenig bewegt: mindestens %1$d Schritte, gezählt %2$d.</item>
+    </plurals>
+    <string name="alarm_trial">Probealarm</string>
 </resources>

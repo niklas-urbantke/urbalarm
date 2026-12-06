@@ -9,9 +9,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +31,7 @@ data class AlarmListActions(
     val onAdd: () -> Unit = {},
     val onOpen: (id: Long) -> Unit = {},
     val onToggle: (id: Long, enabled: Boolean) -> Unit = { _, _ -> },
+    val onTrial: () -> Unit = {},
 )
 
 @Composable
@@ -40,6 +43,11 @@ fun AlarmListContent(
     AppScreenScaffold(
         title = stringResource(R.string.nav_alarms),
         snackbarHostState = snackbarHostState,
+        actions = {
+            IconButton(onClick = actions.onTrial, enabled = state.hasEnoughStations) {
+                Icon(Icons.Outlined.PlayCircle, contentDescription = stringResource(R.string.alarm_trial))
+            }
+        },
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = actions.onAdd,

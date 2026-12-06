@@ -12,11 +12,19 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 |---|---|---|---|
 | <img src="docs/screenshots/07_alarm_list.png" width="200" alt="Alarmliste mit Countdown und Sperrfrist-Hinweis"> | <img src="docs/screenshots/08_alarm_editor_locked.png" width="200" alt="Alarm-Editor während der Sperrfrist"> | <img src="docs/screenshots/02_codes_list.png" width="200" alt="Liste der Orte mit QR-Codes und Master-Code"> | <img src="docs/screenshots/04_codes_show_qr.png" width="200" alt="Großansicht eines QR-Codes"> |
 
-| Bildschirm erkannt | Kalibrierung |
-|---|---|
-| <img src="docs/screenshots/05_scanner_screen_rejected.png" width="200" alt="Scanner lehnt einen abfotografierten Code ab"> | <img src="docs/screenshots/06_scanner_calibration.png" width="200" alt="Kalibrierung der gedruckten Codes"> |
+| Es klingelt | Cooldown | Bildschirm erkannt | Kalibrierung |
+|---|---|---|---|
+| <img src="docs/screenshots/09_ringing.png" width="200" alt="Klingel-Bildschirm mit dem nächsten Ort"> | <img src="docs/screenshots/10_ringing_cooldown.png" width="200" alt="Cooldown mit Countdown bis zum nächsten Klingeln"> | <img src="docs/screenshots/05_scanner_screen_rejected.png" width="200" alt="Scanner lehnt einen abfotografierten Code ab"> | <img src="docs/screenshots/06_scanner_calibration.png" width="200" alt="Kalibrierung der gedruckten Codes"> |
 
 ## Bereits umgesetzt
+
+- Klingeln: Vollbild über dem Sperrbildschirm, Alarmton mit voller Lautstärke immer über den
+  eingebauten Lautsprecher, Vibration. Zurück und die Lautstärketasten bewirken nichts.
+- Jeden Morgen alle Orte in neu gewürfelter Reihenfolge, der erste Ort wechselt täglich.
+- Nach jedem Scan 60 Sekunden Ruhe, der nächste Ort ist sofort scannbar. Läuft die Zeit ab,
+  klingelt es wieder und ein schon gescannter Ort kommt als Strafe dazu (höchstens 3 pro Morgen).
+- Zwischen zwei Codes muss der Schrittzähler mindestens 5 Schritte zählen.
+- Master-Code beendet den Alarm sofort. Probealarm mit Abbrechen-Knopf zum Ausprobieren.
 
 - Alarme mit Uhrzeit, Wochentagen, Klingelton und Sperrfrist (0 bis 12 Stunden). Sie werden exakt
   über den AlarmManager geplant und erscheinen als Wecker in der Statusleiste.

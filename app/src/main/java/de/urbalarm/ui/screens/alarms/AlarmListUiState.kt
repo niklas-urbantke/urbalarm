@@ -15,4 +15,4 @@ data class AlarmListUiState(
     val isLoading: Boolean = true,
 )
 
-enum class AlarmListEvent { ToggleBlockedByLock, NotEnoughStations }
+enum class AlarmListEvent { ToggleBlockedByLock, NotEnoughStations, OpenRinging, RunAlreadyActive }
