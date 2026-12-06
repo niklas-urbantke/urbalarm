@@ -171,6 +171,16 @@
         <item quantity="other">Zu wenig bewegt: mindestens %1$d Schritte, gezählt %2$d.</item>
     </plurals>
     <string name="alarm_trial">Probealarm</string>
+    <string name="wake_check_title">Wach-Check</string>
+    <string name="wake_check_hint">Löse die Aufgabe innerhalb von %1$s, sonst beginnt der Alarm von vorn.</string>
+    <string name="wake_check_task">%1$s = ?</string>
+    <string name="wake_check_placeholder">…</string>
+    <string name="wake_check_wrong">Falsch, versuch es noch einmal.</string>
+    <string name="wake_check_delete">Ziffer löschen</string>
+    <string name="wake_check_submit">Antwort prüfen</string>
+    <string name="wake_check_pending">Wach-Check in %1$s. Bleib wach, sonst klingelt es von vorn.</string>
+    <string name="notification_wake_check_pending">Wach-Check um %1$s</string>
+    <string name="notification_wake_check">Wach-Check: Rechenaufgabe lösen</string>
     <string name="alarm_trial_message">Der Probealarm läuft wie ein echter, lässt sich aber jederzeit abbrechen. Mit Verzögerung kannst du vorher das Handy sperren und prüfen, ob der Alarm über dem Sperrbildschirm erscheint.</string>
     <string name="alarm_trial_now">Jetzt starten</string>
     <string name="alarm_trial_delayed">In 30 Sekunden</string>

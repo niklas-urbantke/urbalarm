@@ -38,7 +38,7 @@ import de.urbalarm.ui.theme.UrbalarmTheme
 @Composable
 fun RingingContent(
     state: RingingUiState,
-    onCancelTrial: () -> Unit,
+    actions: RingingActions,
     cameraContent: @Composable () -> Unit,
 ) {
     val (background, content) = colorsFor(state.stage)
@@ -55,6 +55,15 @@ fun RingingContent(
             when (val stage = state.stage) {
                 RingingStage.Loading -> Unit
                 is RingingStage.Finished -> FinishedPanel(stage.endedByMaster)
+                is RingingStage.WakeCheckPending -> WakeCheckPendingPanel(stage)
+                is RingingStage.WakeCheck -> WakeCheckPanel(
+                    stage = stage,
+                    input = state.answerInput,
+                    wasWrong = state.answerWasWrong,
+                    onDigit = actions.onDigit,
+                    onDelete = actions.onDeleteDigit,
+                    onSubmit = actions.onSubmitAnswer,
+                )
                 is RingingStage.Ringing -> {
                     Header(state)
                     TargetPanel(stringResource(R.string.ringing_go_to), stage.targetName)
@@ -75,7 +84,7 @@ fun RingingContent(
             if (state.isTrial && state.stage !is RingingStage.Finished) {
                 // Auf Rot und Grün in der Vordergrundfarbe, sonst wäre der Knopf kaum lesbar
                 OutlinedButton(
-                    onClick = onCancelTrial,
+                    onClick = actions.onCancelTrial,
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = content),
                     border = BorderStroke(Dimens.borderThin, content),
@@ -86,6 +95,13 @@ fun RingingContent(
         }
     }
 }
+
+data class RingingActions(
+    val onCancelTrial: () -> Unit = {},
+    val onDigit: (Int) -> Unit = {},
+    val onDeleteDigit: () -> Unit = {},
+    val onSubmitAnswer: () -> Unit = {},
+)
 
 @Composable
 private fun Header(state: RingingUiState) {

@@ -6,6 +6,7 @@ import de.urbalarm.domain.repository.MirroredTrigger
 import de.urbalarm.domain.run.ActiveRun
 import de.urbalarm.domain.run.RunPhase
 import de.urbalarm.domain.run.RunSnapshot
+import de.urbalarm.domain.wake.MathTask
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.time.Instant
@@ -20,6 +21,9 @@ internal data class StationRecord(val id: String, val name: String, val secret: 
 internal data class SnapshotRecord(val stations: List<StationRecord>, val masterSecret: String?, val soundUri: String?)
 
 @Serializable
+internal data class MathTaskRecord(val left: Int, val right: Int, val operator: String)
+
+@Serializable
 internal data class ActiveRunRecord(
     val alarmId: Long,
     val startedAtMillis: Long,
@@ -27,6 +31,7 @@ internal data class ActiveRunRecord(
     val position: Int,
     val phase: String,
     val phaseAtMillis: Long?,
+    val wakeTask: MathTaskRecord? = null,
     val penaltiesAdded: Int,
     val stepsAtLastScan: Long?,
     val endedByMaster: Boolean,
@@ -48,6 +53,8 @@ internal object RunRecords {
     private const val PHASE_RINGING = "ringing"
     private const val PHASE_COOLDOWN = "cooldown"
     private const val PHASE_FINISHED = "finished"
+    private const val PHASE_WAKE_PENDING = "wake_pending"
+    private const val PHASE_WAKE_CHECK = "wake_check"
 
     fun toRecord(run: ActiveRun) = ActiveRunRecord(
         alarmId = run.alarmId,
@@ -57,13 +64,18 @@ internal object RunRecords {
         phase = when (run.phase) {
             RunPhase.Ringing -> PHASE_RINGING
             is RunPhase.Cooldown -> PHASE_COOLDOWN
+            is RunPhase.WakeCheckPending -> PHASE_WAKE_PENDING
+            is RunPhase.WakeCheck -> PHASE_WAKE_CHECK
             is RunPhase.Finished -> PHASE_FINISHED
         },
         phaseAtMillis = when (val phase = run.phase) {
             RunPhase.Ringing -> null
             is RunPhase.Cooldown -> phase.endsAt.toEpochMilli()
+            is RunPhase.WakeCheckPending -> phase.at.toEpochMilli()
+            is RunPhase.WakeCheck -> phase.deadline.toEpochMilli()
             is RunPhase.Finished -> phase.at.toEpochMilli()
         },
+        wakeTask = (run.phase as? RunPhase.WakeCheck)?.task?.let { MathTaskRecord(it.left, it.right, it.operator.name) },
         penaltiesAdded = run.penaltiesAdded,
         stepsAtLastScan = run.stepsAtLastScan,
         endedByMaster = run.endedByMaster,
@@ -80,6 +92,12 @@ internal object RunRecords {
         phase = when (record.phase) {
             PHASE_COOLDOWN -> RunPhase.Cooldown(Instant.ofEpochMilli(record.phaseAtMillis ?: 0))
             PHASE_FINISHED -> RunPhase.Finished(Instant.ofEpochMilli(record.phaseAtMillis ?: 0))
+            PHASE_WAKE_PENDING -> RunPhase.WakeCheckPending(Instant.ofEpochMilli(record.phaseAtMillis ?: 0))
+            PHASE_WAKE_CHECK -> RunPhase.WakeCheck(
+                deadline = Instant.ofEpochMilli(record.phaseAtMillis ?: 0),
+                task = record.wakeTask?.let { MathTask(it.left, it.right, MathTask.Operator.valueOf(it.operator)) }
+                    ?: MathTask(0, 0, MathTask.Operator.Plus),
+            )
             else -> RunPhase.Ringing
         },
         penaltiesAdded = record.penaltiesAdded,

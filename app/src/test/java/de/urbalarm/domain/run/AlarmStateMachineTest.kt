@@ -51,14 +51,48 @@ class AlarmStateMachineTest {
         assertEquals(Outcome.Accepted, t.outcome)
     }
 
+    private fun completed(run: ActiveRun = fixedRun): ActiveRun {
+        var current = machine.onStationScanned(run, "kueche", 0, t0).run
+        current = machine.onStationScanned(current, "bad", 10, t0.plusSeconds(30)).run
+        return machine.onStationScanned(current, "balkon", 20, t0.plusSeconds(60)).run
+    }
+
     @Test
-    fun `last station finishes the run`() {
-        var run = fixedRun
-        run = machine.onStationScanned(run, "kueche", 0, t0).run
-        run = machine.onStationScanned(run, "bad", 10, t0.plusSeconds(30)).run
-        val t = machine.onStationScanned(run, "balkon", 20, t0.plusSeconds(60))
-        assertEquals(Outcome.Completed, t.outcome)
-        assertTrue(t.run.isFinished)
+    fun `last station leads to the wake check wait`() {
+        val run = completed()
+        assertEquals(RunPhase.WakeCheckPending(t0.plusSeconds(60).plus(Duration.ofMinutes(5))), run.phase)
+        assertTrue(!run.isFinished && !run.needsAttention)
+    }
+
+    @Test
+    fun `trial run finishes right after the last station`() {
+        assertTrue(completed(fixedRun.copy(isTrial = true)).isFinished)
+    }
+
+    @Test
+    fun `correct answer finishes, wrong answer keeps the check`() {
+        val pending = completed()
+        val due = t0.plusSeconds(60 + 300)
+        val check = machine.onWakeCheckDue(pending, due)
+        assertEquals(Outcome.WakeCheckStarted, check.outcome)
+        val task = (check.run.phase as RunPhase.WakeCheck).task
+        assertEquals(Outcome.WrongAnswer, machine.onWakeCheckAnswered(check.run, task.answer + 1, due).outcome)
+        val passed = machine.onWakeCheckAnswered(check.run, task.answer, due.plusSeconds(20))
+        assertEquals(Outcome.WakeCheckPassed, passed.outcome)
+        assertTrue(passed.run.isFinished)
+    }
+
+    @Test
+    fun `missed wake check restarts the whole morning`() {
+        val pending = completed()
+        val due = t0.plusSeconds(60 + 300)
+        val check = machine.onWakeCheckDue(pending, due).run
+        val t = machine.onWakeCheckExpired(check, due.plusSeconds(121))
+        assertEquals(Outcome.Restarted, t.outcome)
+        assertEquals(RunPhase.Ringing, t.run.phase)
+        assertEquals(0, t.run.position)
+        assertEquals(0, t.run.penaltiesAdded)
+        assertEquals(listOf("bad", "balkon", "kueche"), t.run.route.sorted())
     }
 
     @Test

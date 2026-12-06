@@ -54,7 +54,7 @@ class RingingController @Inject constructor(
     val activeRun: StateFlow<ActiveRun?> = runStore.activeRun
 
     private val mutex = Mutex()
-    private var cooldownJob: Job? = null
+    private var phaseJob: Job? = null
     private var resumedInThisProcess = false
 
     suspend fun startRun(alarmId: Long, isTrial: Boolean = false): Boolean = mutex.withLock {
@@ -90,7 +90,7 @@ class RingingController @Inject constructor(
             val resumed = run.copy(stepsAtLastScan = run.stepsAtLastScan?.let { 0L })
             runStore.save(resumed)
             stepCounter.start()
-            scheduleCooldownExpiry(resumed)
+            schedulePhaseTimer(resumed)
             Log.i(LOG_TAG, "Weckvorgang für Alarm ${run.alarmId} fortgesetzt")
         }
         if (startService) startService()
@@ -124,6 +124,15 @@ class RingingController @Inject constructor(
         }
     }
 
+    // Antwort auf die Rechenaufgabe des Wach-Checks. null bei leerer Eingabe.
+    suspend fun answerWakeCheck(answer: Int?): Boolean = mutex.withLock {
+        val run = runStore.activeRun.value ?: return false
+        val transition = machine.onWakeCheckAnswered(run, answer, now())
+        if (transition.outcome == Outcome.Ignored) return false
+        apply(transition)
+        transition.outcome == Outcome.WakeCheckPassed
+    }
+
     // Nur für Probealarme. Echte Alarme lassen sich nicht abbrechen.
     suspend fun cancelTrial() {
         mutex.withLock {
@@ -149,24 +158,30 @@ class RingingController @Inject constructor(
         val run = transition.run
         if (run.isFinished) return finish(run)
         runStore.save(run)
-        scheduleCooldownExpiry(run)
+        schedulePhaseTimer(run)
     }
 
-    private fun scheduleCooldownExpiry(run: ActiveRun) {
-        cooldownJob?.cancel()
-        val phase = run.phase as? RunPhase.Cooldown ?: return
-        cooldownJob = scope.launch {
-            delay(Duration.between(now(), phase.endsAt).toMillis().coerceAtLeast(0))
+    // Ein Timer pro Phase: Ende des Cooldowns, Beginn des Wach-Checks, Frist des Wach-Checks
+    private fun schedulePhaseTimer(run: ActiveRun) {
+        phaseJob?.cancel()
+        val (dueAt, onDue) = when (val phase = run.phase) {
+            is RunPhase.Cooldown -> phase.endsAt to machine::onCooldownExpired
+            is RunPhase.WakeCheckPending -> phase.at to machine::onWakeCheckDue
+            is RunPhase.WakeCheck -> phase.deadline to machine::onWakeCheckExpired
+            RunPhase.Ringing, is RunPhase.Finished -> return
+        }
+        phaseJob = scope.launch {
+            delay(Duration.between(now(), dueAt).toMillis().coerceAtLeast(0))
             mutex.withLock {
                 val current = runStore.activeRun.value ?: return@withLock
-                val transition = machine.onCooldownExpired(current, now())
-                if (transition.outcome != Outcome.Ignored) runStore.save(transition.run)
+                val transition = onDue(current, now())
+                if (transition.outcome != Outcome.Ignored) apply(transition)
             }
         }
     }
 
     private suspend fun finish(run: ActiveRun) {
-        cooldownJob?.cancel()
+        phaseJob?.cancel()
         stepCounter.stop()
         runStore.save(run)
         disableIfOneShot(run)

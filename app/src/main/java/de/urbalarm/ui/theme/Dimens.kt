@@ -24,6 +24,7 @@ object Dimens {
     val iconXl = 96.dp
 
     val buttonHeight = 56.dp
+    val numberPadKeyHeight = 64.dp
     val qrPreviewSize = 240.dp
     val qrThumbnailSize = 56.dp
     val scannerFrameSize = 260.dp

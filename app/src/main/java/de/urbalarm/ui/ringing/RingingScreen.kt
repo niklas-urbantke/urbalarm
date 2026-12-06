@@ -31,8 +31,9 @@ fun RingingScreen(onFinished: () -> Unit, viewModel: RingingViewModel = hiltView
     LaunchedEffect(Unit) {
         if (!hasCamera) permissionLauncher.launch(Manifest.permission.CAMERA)
     }
-    LaunchedEffect(state.stage) {
-        if (state.stage is RingingStage.Finished) {
+    // Nach dem Ende und in der Wartezeit vor dem Wach-Check schließt sich der Bildschirm selbst
+    LaunchedEffect(state.stage::class) {
+        if (state.stage is RingingStage.Finished || state.stage is RingingStage.WakeCheckPending) {
             delay(FINISHED_CLOSE_DELAY_MS)
             onFinished()
         }
@@ -40,7 +41,12 @@ fun RingingScreen(onFinished: () -> Unit, viewModel: RingingViewModel = hiltView
 
     RingingContent(
         state = state,
-        onCancelTrial = viewModel::cancelTrial,
+        actions = RingingActions(
+            onCancelTrial = viewModel::cancelTrial,
+            onDigit = viewModel::appendDigit,
+            onDeleteDigit = viewModel::deleteDigit,
+            onSubmitAnswer = viewModel::submitAnswer,
+        ),
         cameraContent = {
             if (hasCamera) CameraPreview(listener = viewModel, modifier = Modifier.fillMaxSize())
         },

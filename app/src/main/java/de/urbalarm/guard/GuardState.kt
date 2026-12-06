@@ -24,9 +24,10 @@ class GuardState @Inject constructor(
     @ApplicationScope scope: CoroutineScope,
 ) {
 
+    // In der Wartezeit vor dem Wach-Check bleibt das Handy frei benutzbar
     val isRunActive: StateFlow<Boolean> = runStore.activeRun
-        .map { it != null && !it.isFinished }
-        .stateIn(scope, SharingStarted.Eagerly, runStore.activeRun.value?.isFinished == false)
+        .map { it?.needsAttention == true }
+        .stateIn(scope, SharingStarted.Eagerly, runStore.activeRun.value?.needsAttention == true)
 
     // Vor dem ersten Entsperren ist die Datenbank nicht lesbar, dann zählt nur der laufende Alarm
     val isLockWindow: StateFlow<Boolean> = combine(alarms.observeAlarms(), time.ticks()) { list, now ->

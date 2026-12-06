@@ -8,7 +8,10 @@ Phase 8 (Guard Stufe 2) umgesetzt, auf dem Gerät noch nicht aktiviert: Der Nutz
 Einstellungen die Bedienungshilfe „urbalarm Sperre“ und den Deinstallationsschutz einschalten
 (bei Sideload vorher „Eingeschränkte Einstellungen zulassen“). Danach am Gerät testen:
 Benachrichtigungsleiste und Power-Menü während eines Probealarms, App-Info von urbalarm in der
-Sperrfrist. Als Nächstes: Phase 9, Wach-Check und Früh-wach-Abschaltung.
+Sperrfrist.
+
+Phase 9 zur Hälfte: Wach-Check fertig (5 min nach dem letzten Ort, Rechenaufgabe mit eigenem
+Ziffernfeld, 2 min Zeit, sonst Neustart mit neuer Route). Als Nächstes: Früh-wach-Abschaltung.
 
 ## Phasen
 

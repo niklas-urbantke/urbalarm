@@ -1,5 +1,6 @@
 package de.urbalarm.domain.run
 
+import de.urbalarm.domain.wake.MathTask
 import java.time.Instant
 import kotlin.random.Random
 
@@ -20,6 +21,10 @@ class AlarmStateMachine(
         data class PenaltyAdded(val station: String) : Outcome
         data object BackToRinging : Outcome
         data object EndedByMaster : Outcome
+        data object WakeCheckStarted : Outcome
+        data object WakeCheckPassed : Outcome
+        data object WrongAnswer : Outcome
+        data object Restarted : Outcome
         data object Ignored : Outcome
     }
 
@@ -56,7 +61,9 @@ class AlarmStateMachine(
         val nextPosition = run.position + 1
         val advanced = run.copy(position = nextPosition, stepsAtLastScan = totalSteps)
         return if (nextPosition >= run.route.size) {
-            Transition(advanced.copy(phase = RunPhase.Finished(now)), Outcome.Completed)
+            // Probealarme enden sofort, echte gehen in die Wartezeit vor dem Wach-Check
+            val phase = if (run.isTrial) RunPhase.Finished(now) else RunPhase.WakeCheckPending(now.plus(config.wakeCheckDelay))
+            Transition(advanced.copy(phase = phase), Outcome.Completed)
         } else {
             Transition(advanced.copy(phase = RunPhase.Cooldown(now.plus(config.cooldown))), Outcome.Accepted)
         }
@@ -74,6 +81,37 @@ class AlarmStateMachine(
         val penalty = choosePenalty(run) ?: return Transition(ringing, Outcome.BackToRinging)
         val route = run.route.take(run.position) + penalty + run.route.drop(run.position)
         return Transition(ringing.copy(route = route, penaltiesAdded = run.penaltiesAdded + 1), Outcome.PenaltyAdded(penalty))
+    }
+
+    fun onWakeCheckDue(run: ActiveRun, now: Instant): Transition {
+        val phase = run.phase
+        if (phase !is RunPhase.WakeCheckPending || now.isBefore(phase.at)) return Transition(run, Outcome.Ignored)
+        val check = RunPhase.WakeCheck(deadline = now.plus(config.wakeCheckWindow), task = MathTask.generate(random))
+        return Transition(run.copy(phase = check), Outcome.WakeCheckStarted)
+    }
+
+    fun onWakeCheckAnswered(run: ActiveRun, answer: Int?, now: Instant): Transition {
+        val phase = run.phase as? RunPhase.WakeCheck ?: return Transition(run, Outcome.Ignored)
+        return if (phase.task.isCorrect(answer)) {
+            Transition(run.copy(phase = RunPhase.Finished(now)), Outcome.WakeCheckPassed)
+        } else {
+            Transition(run, Outcome.WrongAnswer)
+        }
+    }
+
+    // Wach-Check verpasst: wieder ins Bett gegangen. Der ganze Morgen beginnt von vorn.
+    fun onWakeCheckExpired(run: ActiveRun, now: Instant): Transition {
+        val phase = run.phase
+        if (phase !is RunPhase.WakeCheck || now.isBefore(phase.deadline)) return Transition(run, Outcome.Ignored)
+        val stationIds = run.snapshot.stations.map { it.id }.ifEmpty { run.route.distinct() }
+        val restarted = run.copy(
+            route = RouteShuffler.shuffle(stationIds, avoidFirst = run.route.firstOrNull(), neverFirst = run.neverFirst, random = random),
+            position = 0,
+            phase = RunPhase.Ringing,
+            penaltiesAdded = 0,
+            stepsAtLastScan = null,
+        )
+        return Transition(restarted, Outcome.Restarted)
     }
 
     fun onMasterScanned(run: ActiveRun, now: Instant): Transition =

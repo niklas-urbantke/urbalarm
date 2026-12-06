@@ -17,6 +17,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 // Läuft im Vordergrund, solange ein Weckvorgang aktiv ist. Spielt den Ton beim Klingeln, schweigt
@@ -48,7 +51,6 @@ class AlarmService : Service() {
         wakeLock = getSystemService(PowerManager::class.java)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, WAKE_LOCK_TAG)
             .apply { acquire(MAX_WAKE_LOCK_MS) }
-        relaunchGuard.start(scope)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -69,22 +71,44 @@ class AlarmService : Service() {
     }
 
     private fun react(run: ActiveRun?) {
-        when (run?.phase) {
+        when (val phase = run?.phase) {
             RunPhase.Ringing -> {
+                relaunchGuard.start(scope)
                 audio.start(run.snapshot.soundUri)
                 vibration.start()
                 volumeGuard.start()
                 notifications.update(targetText(run))
             }
             is RunPhase.Cooldown -> {
+                relaunchGuard.start(scope)
+                silence()
+                notifications.update(targetText(run))
+            }
+            // Wartezeit vor dem Wach-Check: das Handy ist frei benutzbar
+            is RunPhase.WakeCheckPending -> {
+                relaunchGuard.stop()
+                silence()
+                notifications.update(getString(R.string.notification_wake_check_pending, formatClock(phase.at)))
+            }
+            // Wach-Check: Vollbild und Vibration, aber kein Ton
+            is RunPhase.WakeCheck -> {
+                relaunchGuard.start(scope)
                 volumeGuard.stop()
                 audio.stop()
-                vibration.stop()
-                notifications.update(targetText(run))
+                vibration.start()
+                notifications.update(getString(R.string.notification_wake_check))
             }
             is RunPhase.Finished, null -> stopRinging()
         }
     }
+
+    private fun silence() {
+        volumeGuard.stop()
+        audio.stop()
+        vibration.stop()
+    }
+
+    private fun formatClock(at: Instant): String = at.atZone(ZoneId.systemDefault()).toLocalTime().format(CLOCK_FORMAT)
 
     private fun targetText(run: ActiveRun): String {
         val name = run.snapshot.stationName(run.currentTarget) ?: return getString(R.string.notification_ringing_text)
@@ -116,6 +140,7 @@ class AlarmService : Service() {
 
     private companion object {
         const val WAKE_LOCK_TAG = "urbalarm:ringing"
+        val CLOCK_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
         // Sicherheitsgrenze, falls etwas hängen bleibt
         const val MAX_WAKE_LOCK_MS = 60 * 60 * 1000L

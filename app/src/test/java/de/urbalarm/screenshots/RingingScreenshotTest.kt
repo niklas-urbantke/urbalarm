@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import de.urbalarm.alarm.ScanAttemptResult
+import de.urbalarm.ui.ringing.RingingActions
 import de.urbalarm.ui.ringing.RingingContent
 import de.urbalarm.ui.ringing.RingingStage
 import de.urbalarm.ui.ringing.RingingUiState
@@ -40,13 +41,19 @@ class RingingScreenshotTest {
         RingingUiState(stage = RingingStage.Cooldown("Küche", secondsLeft = 42), scanned = 2, total = 4),
     )
 
+    @Test
+    fun wakeCheck() = capture(
+        "12_wake_check",
+        RingingUiState(stage = RingingStage.WakeCheck("37 + 48", secondsLeft = 94), answerInput = "8"),
+    )
+
     @OptIn(ExperimentalRoborazziApi::class)
     private fun capture(name: String, state: RingingUiState) {
         composeRule.setContent {
             UrbalarmTheme {
                 RingingContent(
                     state = state,
-                    onCancelTrial = {},
+                    actions = RingingActions(),
                     cameraContent = { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerLow)) },
                 )
             }

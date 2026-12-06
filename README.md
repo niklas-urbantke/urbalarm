@@ -12,9 +12,9 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 |---|---|---|---|
 | <img src="docs/screenshots/07_alarm_list.png" width="200" alt="Alarmliste mit Countdown und Sperrfrist-Hinweis"> | <img src="docs/screenshots/08_alarm_editor_locked.png" width="200" alt="Alarm-Editor während der Sperrfrist"> | <img src="docs/screenshots/02_codes_list.png" width="200" alt="Liste der Orte mit QR-Codes und Master-Code"> | <img src="docs/screenshots/04_codes_show_qr.png" width="200" alt="Großansicht eines QR-Codes"> |
 
-| Es klingelt | Cooldown | Schutz | Kalibrierung |
+| Es klingelt | Cooldown | Wach-Check | Schutz |
 |---|---|---|---|
-| <img src="docs/screenshots/09_ringing.png" width="200" alt="Klingel-Bildschirm mit dem nächsten Ort"> | <img src="docs/screenshots/10_ringing_cooldown.png" width="200" alt="Cooldown mit Countdown bis zum nächsten Klingeln"> | <img src="docs/screenshots/11_settings_protection.png" width="200" alt="Schutz-Übersicht in den Einstellungen"> | <img src="docs/screenshots/06_scanner_calibration.png" width="200" alt="Kalibrierung der gedruckten Codes"> |
+| <img src="docs/screenshots/09_ringing.png" width="200" alt="Klingel-Bildschirm mit dem nächsten Ort"> | <img src="docs/screenshots/10_ringing_cooldown.png" width="200" alt="Cooldown mit Countdown bis zum nächsten Klingeln"> | <img src="docs/screenshots/12_wake_check.png" width="200" alt="Wach-Check mit Rechenaufgabe und Ziffernfeld"> | <img src="docs/screenshots/11_settings_protection.png" width="200" alt="Schutz-Übersicht in den Einstellungen"> |
 
 ## Bereits umgesetzt
 
@@ -26,6 +26,8 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 - Nach jedem Scan 60 Sekunden Ruhe, der nächste Ort ist sofort scannbar. Läuft die Zeit ab,
   klingelt es wieder und ein schon gescannter Ort kommt als Strafe dazu (höchstens 3 pro Morgen).
 - Zwischen zwei Codes muss der Schrittzähler mindestens 5 Schritte zählen.
+- Wach-Check: 5 Minuten nach dem letzten Ort erscheint eine Kopfrechenaufgabe mit Ziffernfeld.
+  Wer sie nicht innerhalb von 2 Minuten löst, startet den ganzen Morgen von vorn.
 - Master-Code beendet den Alarm sofort. Probealarm mit Abbrechen-Knopf zum Ausprobieren, auch
   zeitversetzt, um den Sperrbildschirm zu testen.
 - Der Klingel-Bildschirm holt sich zurück, wenn man ihn verlässt (Home, andere Benachrichtigung,

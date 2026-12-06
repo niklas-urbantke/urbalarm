@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.Duration
 import java.time.Instant
@@ -37,13 +38,15 @@ class RingingViewModel @Inject constructor(
 ) : ViewModel(), ScannerListener {
 
     private data class ScanFeedbackState(val isChecking: Boolean = false, val feedback: ScanAttemptResult? = null)
+    private data class AnswerState(val input: String = "", val wasWrong: Boolean = false)
 
     private val scanState = MutableStateFlow(ScanFeedbackState())
+    private val answerState = MutableStateFlow(AnswerState())
     private var feedbackJob: Job? = null
 
     val uiState: StateFlow<RingingUiState> =
-        combine(controller.activeRun, scanState, secondTicks()) { run, scan, now ->
-            toUiState(run, scan, now)
+        combine(controller.activeRun, scanState, answerState, secondTicks()) { run, scan, answer, now ->
+            toUiState(run, scan, now).copy(answerInput = answer.input, answerWasWrong = answer.wasWrong)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), RingingUiState())
 
     override fun onCodeDetected(raw: String): ProbeDecision {
@@ -61,6 +64,22 @@ class RingingViewModel @Inject constructor(
 
     override fun onProbeFinished(raw: String, sample: LivenessSample?) {
         viewModelScope.launch { showFeedback(controller.handleScan(raw, sample)) }
+    }
+
+    fun appendDigit(digit: Int) {
+        answerState.update { if (it.input.length < MAX_ANSWER_DIGITS) AnswerState(it.input + digit) else it }
+    }
+
+    fun deleteDigit() {
+        answerState.update { AnswerState(it.input.dropLast(1)) }
+    }
+
+    fun submitAnswer() {
+        val input = answerState.value.input
+        viewModelScope.launch {
+            val passed = controller.answerWakeCheck(input.toIntOrNull())
+            answerState.value = AnswerState(wasWrong = !passed)
+        }
     }
 
     fun cancelTrial() {
@@ -81,7 +100,12 @@ class RingingViewModel @Inject constructor(
         val targetName = run.snapshot.stationName(run.currentTarget).orEmpty()
         val stage = when (val phase = run.phase) {
             RunPhase.Ringing -> RingingStage.Ringing(targetName)
-            is RunPhase.Cooldown -> RingingStage.Cooldown(targetName, Duration.between(now, phase.endsAt).seconds.coerceAtLeast(0))
+            is RunPhase.Cooldown -> RingingStage.Cooldown(targetName, secondsUntil(now, phase.endsAt))
+            is RunPhase.WakeCheckPending -> RingingStage.WakeCheckPending(secondsUntil(now, phase.at))
+            is RunPhase.WakeCheck -> RingingStage.WakeCheck(
+                task = "${phase.task.left} ${phase.task.operator.symbol} ${phase.task.right}",
+                secondsLeft = secondsUntil(now, phase.deadline),
+            )
             is RunPhase.Finished -> RingingStage.Finished(run.endedByMaster)
         }
         return RingingUiState(
@@ -95,6 +119,8 @@ class RingingViewModel @Inject constructor(
         )
     }
 
+    private fun secondsUntil(now: Instant, at: Instant) = Duration.between(now, at).seconds.coerceAtLeast(0)
+
     private fun secondTicks(): Flow<Instant> = flow {
         while (true) {
             emit(timeSource.now().toInstant())
@@ -106,5 +132,6 @@ class RingingViewModel @Inject constructor(
         const val STOP_TIMEOUT_MS = 5_000L
         const val FEEDBACK_DURATION_MS = 4_000L
         const val TICK_MS = 250L
+        const val MAX_ANSWER_DIGITS = 4
     }
 }
