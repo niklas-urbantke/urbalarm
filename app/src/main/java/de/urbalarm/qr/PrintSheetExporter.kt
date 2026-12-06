@@ -27,6 +27,13 @@ class PrintSheetExporter @Inject constructor(
 
     private data class PrintItem(val title: String, val hint: String, val payload: String)
 
+    // Was gedruckt werden soll: alles oder ein einzelner Code, immer im selben Format
+    sealed interface Selection {
+        data class All(val stations: List<Station>, val masterCode: MasterCode) : Selection
+        data class SingleStation(val station: Station) : Selection
+        data class SingleMaster(val masterCode: MasterCode) : Selection
+    }
+
     private val layout = PrintSheetLayout(
         pageWidth = PrintSheetStyle.PAGE_WIDTH.toFloat(),
         pageHeight = PrintSheetStyle.PAGE_HEIGHT.toFloat(),
@@ -56,19 +63,17 @@ class PrintSheetExporter @Inject constructor(
     private val qrPaint = Paint().apply { isFilterBitmap = false }
 
     // Schreibt direkt in eine vom Nutzer gewählte Datei (Storage Access Framework).
-    fun exportTo(uri: Uri, stations: List<Station>, masterCode: MasterCode) {
+    fun exportTo(uri: Uri, selection: Selection) {
         val output = context.contentResolver.openOutputStream(uri) ?: error("Datei lässt sich nicht öffnen: $uri")
-        output.use { export(stations, masterCode, it) }
+        output.use { export(selection, it) }
     }
 
-    fun export(stations: List<Station>, masterCode: MasterCode, output: OutputStream) {
-        val items = stations.map { station ->
-            PrintItem(station.name, context.getString(R.string.print_station_hint), QrPayloadCodec.encode(station))
-        } + PrintItem(
-            context.getString(R.string.print_master_title),
-            context.getString(R.string.print_master_hint),
-            QrPayloadCodec.encode(masterCode),
-        )
+    fun export(selection: Selection, output: OutputStream) {
+        val items = when (selection) {
+            is Selection.All -> selection.stations.map(::stationItem) + masterItem(selection.masterCode)
+            is Selection.SingleStation -> listOf(stationItem(selection.station))
+            is Selection.SingleMaster -> listOf(masterItem(selection.masterCode))
+        }
 
         val document = PdfDocument()
         for (pageIndex in 0 until layout.pageCount(items.size)) {
@@ -83,6 +88,15 @@ class PrintSheetExporter @Inject constructor(
         document.writeTo(output)
         document.close()
     }
+
+    private fun stationItem(station: Station) =
+        PrintItem(station.name, context.getString(R.string.print_station_hint), QrPayloadCodec.encode(station))
+
+    private fun masterItem(masterCode: MasterCode) = PrintItem(
+        context.getString(R.string.print_master_title),
+        context.getString(R.string.print_master_hint),
+        QrPayloadCodec.encode(masterCode),
+    )
 
     private fun drawCutLines(canvas: Canvas) {
         val pageWidth = PrintSheetStyle.PAGE_WIDTH.toFloat()

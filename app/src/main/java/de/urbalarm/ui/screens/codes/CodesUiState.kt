@@ -2,6 +2,7 @@ package de.urbalarm.ui.screens.codes
 
 import de.urbalarm.domain.model.MasterCode
 import de.urbalarm.domain.model.Station
+import de.urbalarm.domain.model.Station as StationModel
 
 data class CodesUiState(
     val stations: List<Station> = emptyList(),
@@ -17,6 +18,13 @@ data class CodesUiState(
     companion object {
         const val MIN_STATIONS = 2
     }
+}
+
+// Was gedruckt werden soll: alle Codes, ein einzelner Ort oder der Master-Code
+sealed interface PrintTarget {
+    data object All : PrintTarget
+    data class Station(val station: StationModel) : PrintTarget
+    data object Master : PrintTarget
 }
 
 // Einmalige Rückmeldungen an die Oberfläche

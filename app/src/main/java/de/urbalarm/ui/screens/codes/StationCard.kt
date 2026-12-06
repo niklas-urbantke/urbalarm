@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.automirrored.outlined.VolumeOff
@@ -48,6 +49,7 @@ internal fun StationCard(
     onRegenerate: () -> Unit,
     onDelete: () -> Unit,
     onToggleNeverFirst: () -> Unit,
+    onPrint: () -> Unit,
 ) {
     Card(
         onClick = onShow,
@@ -82,6 +84,7 @@ internal fun StationCard(
                 onRegenerate = onRegenerate,
                 onDelete = onDelete,
                 onToggleNeverFirst = onToggleNeverFirst,
+                onPrint = onPrint,
             )
         }
     }
@@ -96,6 +99,7 @@ private fun StationMenu(
     onRegenerate: () -> Unit,
     onDelete: () -> Unit,
     onToggleNeverFirst: () -> Unit,
+    onPrint: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box {
@@ -104,6 +108,7 @@ private fun StationMenu(
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             MenuEntry(R.string.codes_menu_show, Icons.Outlined.QrCode2) { expanded = false; onShow() }
+            MenuEntry(R.string.codes_menu_print, Icons.Outlined.Print) { expanded = false; onPrint() }
             MenuEntry(R.string.codes_menu_rename, Icons.Outlined.Edit) { expanded = false; onRename() }
             MenuEntry(
                 labelRes = if (neverFirst) R.string.codes_menu_allow_first else R.string.codes_menu_never_first,

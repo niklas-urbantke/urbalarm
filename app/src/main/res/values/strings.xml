@@ -55,6 +55,10 @@
     <string name="codes_test_scanner">Scanner testen</string>
     <string name="codes_calibrate">Codes kalibrieren</string>
     <string name="codes_export_file_name">urbalarm-codes.pdf</string>
+    <string name="codes_export_master_file_name">urbalarm-master-code.pdf</string>
+    <string name="codes_export_station_file_name">urbalarm-%1$s.pdf</string>
+    <string name="codes_menu_print">Einzeln drucken</string>
+    <string name="codes_print_single">Drucken</string>
     <string name="codes_export_success">PDF gespeichert</string>
     <string name="codes_export_failed">PDF konnte nicht gespeichert werden</string>
     <string name="codes_blocked_lock">Gesperrt: Ein Alarm ist in seiner Sperrfrist.</string>

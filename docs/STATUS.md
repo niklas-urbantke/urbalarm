@@ -30,7 +30,8 @@ registriert, aber noch nicht auf dem Homescreen platziert und angesehen. Backup 
 geprüft. Zusätzlich auf Wunsch des Nutzers „Ausdruck einscannen“ (Codes-Tab): gelöschte Orte
 per Scan zurückholen (immer erlaubt), alte Ausdrucke wieder gültig machen und Master-Code
 übernehmen (nicht in der Sperrfrist). Am Gerät nur bis zum Scanner geprüft, ein echter Scan
-eines gelöschten Ausdrucks steht aus. Als Nächstes: Phase 14 (README-Feinschliff,
+eines gelöschten Ausdrucks steht aus. Jeder Code lässt sich auch einzeln drucken (Menü am Ort,
+„Drucken“ beim Master-Code), in derselben Größe, am Gerät geprüft. Als Nächstes: Phase 14 (README-Feinschliff,
 Release-Workflows, Keystore).
 
 ## Phasen

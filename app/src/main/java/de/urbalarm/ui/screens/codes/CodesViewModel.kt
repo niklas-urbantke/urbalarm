@@ -82,12 +82,15 @@ class CodesViewModel @Inject constructor(
         }
     }
 
-    fun exportPdf(uri: Uri) {
+    fun exportPdf(uri: Uri, target: PrintTarget) {
         viewModelScope.launch {
             val result = runCatching {
-                val stations = stationRepository.getStations()
-                val master = masterCodeRepository.getMasterCode()
-                withContext(Dispatchers.IO) { printSheetExporter.exportTo(uri, stations, master) }
+                val selection = when (target) {
+                    PrintTarget.All -> PrintSheetExporter.Selection.All(stationRepository.getStations(), masterCodeRepository.getMasterCode())
+                    is PrintTarget.Station -> PrintSheetExporter.Selection.SingleStation(target.station)
+                    PrintTarget.Master -> PrintSheetExporter.Selection.SingleMaster(masterCodeRepository.getMasterCode())
+                }
+                withContext(Dispatchers.IO) { printSheetExporter.exportTo(uri, selection) }
             }
             eventChannel.send(if (result.isSuccess) CodesEvent.ExportSucceeded else CodesEvent.ExportFailed)
         }

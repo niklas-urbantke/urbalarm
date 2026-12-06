@@ -38,7 +38,7 @@ data class CodesActions(
     val onRegenerateMaster: () -> Unit = {},
     val onSetMasterText: (String) -> Unit = {},
     val onToggleNeverFirst: (id: String, neverFirst: Boolean) -> Unit = { _, _ -> },
-    val onExport: () -> Unit = {},
+    val onExport: (PrintTarget) -> Unit = {},
     val onTestScanner: () -> Unit = {},
     val onCalibrate: () -> Unit = {},
     val onImportPrinted: () -> Unit = {},
@@ -66,7 +66,7 @@ fun CodesContent(
             IconButton(onClick = actions.onCalibrate, enabled = state.stations.isNotEmpty()) {
                 Icon(Icons.Outlined.Tune, contentDescription = stringResource(R.string.codes_calibrate))
             }
-            IconButton(onClick = actions.onExport, enabled = state.canExport) {
+            IconButton(onClick = { actions.onExport(PrintTarget.All) }, enabled = state.canExport) {
                 Icon(Icons.Outlined.Print, contentDescription = stringResource(R.string.codes_export))
             }
         },
@@ -113,6 +113,7 @@ fun CodesContent(
                     onRegenerate = { dialog = CodesDialog.RegenerateStation(station) },
                     onDelete = { dialog = CodesDialog.DeleteStation(station) },
                     onToggleNeverFirst = { actions.onToggleNeverFirst(station.id, !station.neverFirst) },
+                    onPrint = { actions.onExport(PrintTarget.Station(station)) },
                 )
             }
             state.masterCode?.let {
@@ -121,6 +122,7 @@ fun CodesContent(
                         onShow = { dialog = CodesDialog.ShowMaster },
                         onRegenerate = { dialog = CodesDialog.RegenerateMaster },
                         onSetText = { dialog = CodesDialog.SetMasterText },
+                        onPrint = { actions.onExport(PrintTarget.Master) },
                     )
                 }
             }

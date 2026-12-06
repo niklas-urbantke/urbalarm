@@ -5,7 +5,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.SnackbarHostState
@@ -21,8 +23,10 @@ fun CodesScreen(onOpenScanner: (ScannerMode) -> Unit, viewModel: CodesViewModel 
     val snackbarHostState = remember { SnackbarHostState() }
     val resources = LocalResources.current
 
+    // Was gedruckt wird, merkt sich der Bildschirm, bis die Zieldatei gewählt ist
+    var printTarget by remember { mutableStateOf<PrintTarget>(PrintTarget.All) }
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(PDF_MIME_TYPE)) { uri ->
-        uri?.let(viewModel::exportPdf)
+        uri?.let { viewModel.exportPdf(it, printTarget) }
     }
 
     LaunchedEffect(viewModel) {
@@ -38,7 +42,9 @@ fun CodesScreen(onOpenScanner: (ScannerMode) -> Unit, viewModel: CodesViewModel 
         }
     }
 
-    val exportFileName = stringResource(R.string.codes_export_file_name)
+    val allFileName = stringResource(R.string.codes_export_file_name)
+    val masterFileName = stringResource(R.string.codes_export_master_file_name)
+    val stationFilePattern = stringResource(R.string.codes_export_station_file_name)
     CodesContent(
         state = state,
         snackbarHostState = snackbarHostState,
@@ -50,7 +56,15 @@ fun CodesScreen(onOpenScanner: (ScannerMode) -> Unit, viewModel: CodesViewModel 
             onRegenerateMaster = viewModel::regenerateMaster,
             onSetMasterText = viewModel::setMasterText,
             onToggleNeverFirst = viewModel::setNeverFirst,
-            onExport = { exportLauncher.launch(exportFileName) },
+            onExport = { target ->
+                printTarget = target
+                val fileName = when (target) {
+                    PrintTarget.All -> allFileName
+                    PrintTarget.Master -> masterFileName
+                    is PrintTarget.Station -> stationFilePattern.format(target.station.name.toFileNamePart())
+                }
+                exportLauncher.launch(fileName)
+            },
             onTestScanner = { onOpenScanner(ScannerMode.Test) },
             onCalibrate = { onOpenScanner(ScannerMode.Calibrate) },
             onImportPrinted = { onOpenScanner(ScannerMode.Import) },
@@ -59,3 +73,6 @@ fun CodesScreen(onOpenScanner: (ScannerMode) -> Unit, viewModel: CodesViewModel 
 }
 
 private const val PDF_MIME_TYPE = "application/pdf"
+
+// Umlaute bleiben, nur Zeichen, die in Dateinamen stören, werden ersetzt
+private fun String.toFileNamePart(): String = trim().replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-').lowercase()

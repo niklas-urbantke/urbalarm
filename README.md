@@ -67,7 +67,8 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 - Ausdruck einscannen: Ein versehentlich gelöschter Ort lässt sich über seinen gedruckten Code
   zurückholen, ebenso ein alter Ausdruck oder ein früherer Master-Code.
 - Export als druckfertiges A4-PDF: Jeder Code ist exakt 7 x 7 cm groß und beschriftet, 6 Codes pro
-  Seite, gestrichelte Schnittlinien. Der Master-Code ist als letzter Eintrag dabei.
+  Seite, gestrichelte Schnittlinien. Der Master-Code ist als letzter Eintrag dabei. Jeder Code
+  lässt sich auch einzeln drucken, in derselben Größe.
 - Scanner mit Bildschirm-Erkennung: Die Taschenlampe blitzt kurz auf, bei eingefrorener Belichtung.
   Papier wird dabei in den weißen Feldern viel heller als in den schwarzen, die Glasscheibe eines
   Displays spiegelt dagegen überall gleich. Dazu kommt eine Prüfung auf Pixelraster und Moiré.

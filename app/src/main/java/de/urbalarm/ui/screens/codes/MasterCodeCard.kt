@@ -29,6 +29,7 @@ internal fun MasterCodeCard(
     onShow: () -> Unit,
     onRegenerate: () -> Unit,
     onSetText: () -> Unit,
+    onPrint: () -> Unit,
 ) {
     ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
@@ -51,6 +52,7 @@ internal fun MasterCodeCard(
             Text(stringResource(R.string.codes_master_description), style = MaterialTheme.typography.bodyMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
                 OutlinedButton(onClick = onShow) { Text(stringResource(R.string.codes_menu_show)) }
+                TextButton(onClick = onPrint) { Text(stringResource(R.string.codes_print_single)) }
                 TextButton(onClick = onSetText) { Text(stringResource(R.string.codes_master_set_text)) }
                 TextButton(onClick = onRegenerate) { Text(stringResource(R.string.codes_menu_regenerate)) }
             }
