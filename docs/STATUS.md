@@ -10,14 +10,18 @@ Actions (`docs/RELEASE.md`). Release-Build mit R8 am Gerät geprüft, dabei fehl
 für ML Kit gefunden und ergänzt. Remotes eingerichtet, erster Release v0.1.0 auf GitHub über
 die Action (Signatur-Keystore unter `~/.config/urbalarm`, Secrets im GitHub-Repo).
 
-Auf dem Testgerät läuft zurzeit die verkleinerte Release-Variante, signiert mit dem
-Debug-Schlüssel (gleiche Signatur wie die Debug-Builds, Daten bleiben bei Updates erhalten).
+Auf dem Testgerät läuft zurzeit ein Debug-Build von 0.1.1 (Debug-Schlüssel, Daten bleiben bei
+Updates erhalten).
+
+Wichtig: v0.1.0 auf GitHub enthält noch den Fehler, dass jeder Scan als „zu ungenau“ abgelehnt
+wird (Belichtungssperre greift auf dem Motorola nicht). Behoben in 0.1.1 (siehe DECISIONS.md),
+am Gerät bestätigt. 0.1.1 ist lokal committet, Push und Release stehen aus.
 
 ## Phasen
 
 - [x] 1. Gerüst: Git, Gradle, Theme, Navigation, CLAUDE.md, docs, Roborazzi-Screenshots
 - [x] 2. Codes: anlegen, umbenennen, neu erzeugen, QR-Anzeige, PDF-Export inkl. Master-Code
-- [~] 3. Scanner + Bildschirm-Erkennung inkl. Kalibrierung (Code fertig, Praxistest offen)
+- [x] 3. Scanner + Bildschirm-Erkennung inkl. Kalibrierung (Papier am Gerät geprüft, Grenzwerte noch ohne Messdaten)
 - [x] 4. Alarme: Liste, Editor, Planung, Sperrfrist-Regeln
 - [x] 5. Klingeln: Receiver, Foreground Service, Full-Screen-Activity, Lautsprecher-Zwang
 - [x] 6. Zustandsmaschine mit Route, Cooldown, Strafcodes, Schritten, Master-Code

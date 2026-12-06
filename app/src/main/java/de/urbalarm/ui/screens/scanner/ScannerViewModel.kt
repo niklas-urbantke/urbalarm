@@ -88,7 +88,7 @@ class ScannerViewModel @Inject constructor(
 
         val measurement = LivenessMeasurement.from(sample)
         // Rohwerte im Log helfen beim Einstellen der Grenzwerte auf einem neuen Gerät
-        Log.i(LOG_TAG, "target=${target.key} mode=$mode $measurement contrast=${measurement.contrastRatio}")
+        Log.i(LOG_TAG, "target=${target.key} mode=$mode $measurement contrast=${measurement.contrastRatio} drop=${measurement.contrastDrop}")
         when (mode) {
             ScannerMode.Test -> showFeedback(testFeedback(target, measurement))
             ScannerMode.Calibrate -> calibrate(target, measurement)

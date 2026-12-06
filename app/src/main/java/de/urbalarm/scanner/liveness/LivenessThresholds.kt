@@ -6,8 +6,15 @@ data class LivenessThresholds(
     val minLightGain: Double,
     val minContrastRatio: Double,
     val maxTexture: Double,
+    // Nur wenn die Lampe kaum Wirkung zeigt: höchstens so viel Kontrastverlust (relativ)
+    val maxContrastDrop: Double = DEFAULT_MAX_CONTRAST_DROP,
 ) {
     companion object {
+        const val DEFAULT_MAX_CONTRAST_DROP = 0.25
+
+        // Darunter ist der Code zu dunkel oder zu unscharf für eine Aussage
+        const val MIN_BASE_CONTRAST = 0.25
+
         val DEFAULT = LivenessThresholds(minLightGain = 15.0, minContrastRatio = 0.45, maxTexture = 0.12)
 
         // Untergrenzen, damit eine missratene Kalibrierung die Prüfung nicht aushebelt
@@ -19,11 +26,9 @@ data class LivenessThresholds(
         private const val CONTRAST_FACTOR = 0.6
         private const val TEXTURE_FACTOR = 3.0
 
-        // Taugt eine Messung als Referenz? Ein Display oder eine Messung aus zu großer Entfernung nicht.
+        // Taugt eine Messung als Referenz? Nur wenn sie mit den Standardgrenzen als echt gilt.
         fun isUsableReference(measurement: LivenessMeasurement): Boolean =
-            measurement.lightGain >= FLOOR_LIGHT_GAIN &&
-                measurement.contrastRatio >= DEFAULT.minContrastRatio &&
-                measurement.texture <= DEFAULT.maxTexture
+            LivenessEvaluator.evaluate(measurement, DEFAULT) is LivenessVerdict.Genuine
 
         // Kalibrierte Grenzwerte für einen Code, sonst die Standardwerte
         fun resolve(calibrations: Map<String, LivenessMeasurement>, key: String): LivenessThresholds =

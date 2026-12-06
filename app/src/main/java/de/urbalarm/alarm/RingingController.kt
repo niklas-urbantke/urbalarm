@@ -20,6 +20,7 @@ import de.urbalarm.domain.time.TimeSource
 import de.urbalarm.domain.usecase.MorningRecorder
 import de.urbalarm.scanner.liveness.CalibrationStore
 import de.urbalarm.scanner.liveness.LivenessEvaluator
+import de.urbalarm.scanner.liveness.LivenessMeasurement
 import de.urbalarm.scanner.liveness.LivenessSample
 import de.urbalarm.scanner.liveness.LivenessThresholds
 import de.urbalarm.scanner.liveness.LivenessVerdict
@@ -158,7 +159,11 @@ class RingingController @Inject constructor(
     private suspend fun livenessProblem(key: String, sample: LivenessSample?): ScanAttemptResult? {
         sample ?: return null
         val stored = runCatching { calibrations.observeAll().first() }.getOrDefault(emptyMap())
-        return when (LivenessEvaluator.evaluate(sample, LivenessThresholds.resolve(stored, key))) {
+        val measurement = LivenessMeasurement.from(sample)
+        val verdict = LivenessEvaluator.evaluate(measurement, LivenessThresholds.resolve(stored, key))
+        // Rohwerte im Log helfen beim Einstellen der Grenzwerte auf einem neuen Gerät
+        Log.i(SCAN_LOG_TAG, "alarm key=$key $measurement drop=${measurement.contrastDrop} -> ${verdict::class.simpleName}")
+        return when (verdict) {
             is LivenessVerdict.Genuine -> null
             is LivenessVerdict.ScreenSuspected -> ScanAttemptResult.ScreenSuspected
             is LivenessVerdict.Inconclusive -> ScanAttemptResult.TooFar
@@ -226,5 +231,6 @@ class RingingController @Inject constructor(
         const val TRIAL_ALARM_ID = -1L
         private const val FINISHED_DISPLAY_MS = 4_000L
         private const val LOG_TAG = "urbalarm.run"
+        private const val SCAN_LOG_TAG = "urbalarm.scan"
     }
 }

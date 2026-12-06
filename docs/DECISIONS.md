@@ -2,6 +2,20 @@
 
 Ergänzungen und Abweichungen gegenüber `docs/PLAN.md`, neueste oben.
 
+## 2026-12-07: Bildschirm-Erkennung ohne zuverlässige Belichtungssperre
+Auf dem Motorola Signature (Android 17) greift die Belichtungssperre (AE-Lock über Camera2-Interop)
+nicht: Die Automatik gleicht das Lampenlicht sofort aus. Mit der alten Regel "unklar zählt nie
+als bestanden" lehnte die App dadurch jeden Scan als "zu ungenau" ab, auch den Master-Code.
+Neue Auswertung in `LivenessEvaluator`:
+1. Wirkt die Lampe deutlich (Sperre greift): Reflexionstest wie bisher.
+2. Wirkt sie kaum (Automatik regelt nach): Kontrastvergleich ohne und mit Lampe. Papier behält
+   seinen Kontrast, bei einem Display hellt die spiegelnde Glasscheibe Schwarz auf
+   (`contrastDrop`, Grenze 25 %).
+3. "Unklar" nur noch bei zu wenig Grundkontrast (zu dunkel, unscharf, unter 25 %).
+Die Pixelraster-Prüfung bleibt in beiden Fällen. Die Grenzwerte sind noch nicht mit echten
+Messwerten vom Gerät abgeglichen, der Mitschnitt riss ab. Am Gerät bestätigt: gedruckte Codes
+werden jetzt erkannt, Kalibrierung klappt.
+
 ## 2026-12-06: Wie die Sperre Stufe 2 Seiten erkennt
 Der Bedienungshilfe-Dienst greift nur ein, wenn ein Alarm läuft oder eine Sperrfrist aktiv ist.
 Während eines Alarms gilt: Systemoberfläche (Leiste, Power-Menü) schließen, jede andere App durch
