@@ -27,6 +27,9 @@ versteckten QR-Codes in einer täglich neu gewürfelten Reihenfolge scannt.
   - `./gradlew testDebugUnitTest` führt die Unit-Tests aus
   - `./gradlew recordRoborazziDebug` erzeugt die README-Screenshots in `docs/screenshots/`
   - `./gradlew lint` statische Prüfung
+- Speicher schonen: Der Entwicklungsrechner läuft sonst ins RAM-Limit. `gradle.properties` begrenzt
+  Gradle auf 1,5 GB, Kotlin kompiliert im Gradle-Prozess, Tests laufen in einer JVM mit 1 GB.
+  Nicht mehrere Gradle-Aufrufe parallel starten. Nach größeren Build-Runden `./gradlew --stop`.
 - Kotlin bleibt vorerst auf 2.4.x, weil Hilt 2.61 die Metadaten von Kotlin 2.5 noch nicht lesen
   kann (siehe `docs/DECISIONS.md`).
 - Testgerät: Motorola Signature (Android 17) per adb. Sperrfunktionen (Accessibility,

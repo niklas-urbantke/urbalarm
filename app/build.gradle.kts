@@ -39,6 +39,11 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        // Eine Test-JVM mit begrenztem Speicher, Robolectric braucht sonst schnell mehrere GB
+        unitTests.all {
+            it.maxHeapSize = "1g"
+            it.maxParallelForks = 1
+        }
     }
 }
 
