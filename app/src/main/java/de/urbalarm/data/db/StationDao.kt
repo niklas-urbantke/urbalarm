@@ -23,6 +23,9 @@ interface StationDao {
     @Query("UPDATE stations SET secret = :secret WHERE id = :id")
     suspend fun updateSecret(id: String, secret: String)
 
+    @Query("UPDATE stations SET never_first = :neverFirst WHERE id = :id")
+    suspend fun setNeverFirst(id: String, neverFirst: Boolean)
+
     @Query("DELETE FROM stations WHERE id = :id")
     suspend fun delete(id: String)
 }

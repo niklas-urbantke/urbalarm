@@ -59,6 +59,7 @@ Wächter-Alarm, Uhrzeit-Schutz).
 - Die Benachrichtigungsleiste bleibt während des Alarms erreichbar, der Wächter holt den
   Bildschirm aber sofort zurück. Das Schließen der Leiste übernimmt der Accessibility-Service.
 - Die Orte des Nutzers: Küche, Wohnzimmer, Bad, Balkon (auch als Vorschläge im Dialog hinterlegt).
+  Der Balkon soll "Nie als erster Ort" bekommen (Menü am Ort im Codes-Tab).
 
 - Annahmen aus dem Plan, die der Nutzer noch ändern kann: max. 3 Strafcodes, Wach-Check nach
   5 min, Früh-wach-Fenster 60 min, Standort-Radius 1 km, Backup passwortverschlüsselt,

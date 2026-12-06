@@ -102,6 +102,18 @@ class AlarmStateMachineTest {
     }
 
     @Test
+    fun `never-first station is never chosen as penalty`() {
+        val run = fixedRun.copy(route = listOf("balkon", "kueche", "bad", "wohnzimmer"), neverFirst = setOf("balkon"))
+        var current = machine.onStationScanned(run, "balkon", null, t0).run
+        current = machine.onStationScanned(current, "kueche", null, t0.plusSeconds(20)).run
+        repeat(20) { seed ->
+            val m = AlarmStateMachine(RunConfig(), Random(seed))
+            val outcome = m.onCooldownExpired(current, t0.plusSeconds(90)).outcome
+            assertEquals(Outcome.PenaltyAdded("kueche"), outcome)
+        }
+    }
+
+    @Test
     fun `master code ends the run in any state`() {
         val t = machine.onMasterScanned(fixedRun, t0)
         assertEquals(Outcome.EndedByMaster, t.outcome)

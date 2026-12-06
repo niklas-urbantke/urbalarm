@@ -12,4 +12,5 @@ interface StationRepository {
     // Erzeugt ein neues Geheimnis, der alte Ausdruck ist danach wertlos.
     suspend fun regenerateSecret(id: String)
     suspend fun deleteStation(id: String)
+    suspend fun setNeverFirst(id: String, neverFirst: Boolean)
 }

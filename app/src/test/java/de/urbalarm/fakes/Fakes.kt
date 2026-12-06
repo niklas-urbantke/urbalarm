@@ -43,6 +43,9 @@ class FakeStationRepository(initial: List<Station> = emptyList()) : StationRepos
     override suspend fun regenerateSecret(id: String) {
         regenerated += id
     }
+    override suspend fun setNeverFirst(id: String, neverFirst: Boolean) {
+        state.value = state.value.map { if (it.id == id) it.copy(neverFirst = neverFirst) else it }
+    }
     override suspend fun deleteStation(id: String) {
         state.value = state.value.filterNot { it.id == id }
     }

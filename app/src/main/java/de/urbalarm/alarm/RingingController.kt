@@ -60,10 +60,17 @@ class RingingController @Inject constructor(
 
     suspend fun startRun(alarmId: Long, isTrial: Boolean = false): Boolean = mutex.withLock {
         if (runStore.activeRun.value?.isFinished == false) return false
-        val stationIds = stations.getStations().map { it.id }
-        if (stationIds.isEmpty()) return false
+        val stationList = stations.getStations()
+        if (stationList.isEmpty()) return false
 
-        val run = machine.start(alarmId, stationIds, runPreferences.lastFirstStation(), time.now().toInstant(), isTrial)
+        val run = machine.start(
+            alarmId = alarmId,
+            stationIds = stationList.map { it.id },
+            previousFirst = runPreferences.lastFirstStation(),
+            now = time.now().toInstant(),
+            isTrial = isTrial,
+            neverFirst = stationList.filter { it.neverFirst }.map { it.id }.toSet(),
+        )
         run.currentTarget?.let { runPreferences.setLastFirstStation(it) }
         runStore.save(run)
         stepCounter.start()

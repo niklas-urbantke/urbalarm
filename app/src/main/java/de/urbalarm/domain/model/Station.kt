@@ -6,4 +6,7 @@ data class Station(
     val name: String,
     val secret: String,
     val createdAtMillis: Long,
+    // Nie als erster Ort und nie als Strafcode, also nie ein Ziel, während es klingelt.
+    // Zum Beispiel der Balkon, damit die Nachbarn nicht geweckt werden.
+    val neverFirst: Boolean = false,
 )

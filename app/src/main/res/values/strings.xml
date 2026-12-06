@@ -33,6 +33,9 @@
     <string name="codes_menu_show">Code anzeigen</string>
     <string name="codes_menu_rename">Umbenennen</string>
     <string name="codes_menu_regenerate">Neu erzeugen</string>
+    <string name="codes_menu_never_first">Nie als erster Ort</string>
+    <string name="codes_menu_allow_first">Auch als ersten Ort erlauben</string>
+    <string name="codes_never_first_badge">Nie als Erstes und nie als Strafcode</string>
     <string name="codes_regenerate_title">Code für %1$s neu erzeugen?</string>
     <string name="codes_regenerate_message">Der bisherige Ausdruck funktioniert danach nicht mehr. Drucke den neuen Code aus und tausche ihn aus.</string>
     <string name="codes_regenerate_confirm">Neu erzeugen</string>

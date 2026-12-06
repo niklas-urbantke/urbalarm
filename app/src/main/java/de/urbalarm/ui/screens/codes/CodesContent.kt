@@ -36,6 +36,7 @@ data class CodesActions(
     val onDelete: (id: String) -> Unit = {},
     val onRegenerateMaster: () -> Unit = {},
     val onSetMasterText: (String) -> Unit = {},
+    val onToggleNeverFirst: (id: String, neverFirst: Boolean) -> Unit = { _, _ -> },
     val onExport: () -> Unit = {},
     val onTestScanner: () -> Unit = {},
     val onCalibrate: () -> Unit = {},
@@ -106,6 +107,7 @@ fun CodesContent(
                     onRename = { dialog = CodesDialog.RenameStation(station) },
                     onRegenerate = { dialog = CodesDialog.RegenerateStation(station) },
                     onDelete = { dialog = CodesDialog.DeleteStation(station) },
+                    onToggleNeverFirst = { actions.onToggleNeverFirst(station.id, !station.neverFirst) },
                 )
             }
             state.masterCode?.let {

@@ -49,6 +49,7 @@ fun CodesScreen(onOpenScanner: (ScannerMode) -> Unit, viewModel: CodesViewModel 
             onDelete = viewModel::deleteStation,
             onRegenerateMaster = viewModel::regenerateMaster,
             onSetMasterText = viewModel::setMasterText,
+            onToggleNeverFirst = viewModel::setNeverFirst,
             onExport = { exportLauncher.launch(exportFileName) },
             onTestScanner = { onOpenScanner(ScannerMode.Test) },
             onCalibrate = { onOpenScanner(ScannerMode.Calibrate) },

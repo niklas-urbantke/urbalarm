@@ -50,6 +50,10 @@ class CodesViewModel @Inject constructor(
 
     fun renameStation(id: String, name: String) = launchIfNamed(name) { stationRepository.renameStation(id, it) }
 
+    fun setNeverFirst(id: String, neverFirst: Boolean) {
+        viewModelScope.launch { stationRepository.setNeverFirst(id, neverFirst) }
+    }
+
     fun regenerateStation(id: String) {
         viewModelScope.launch { report(stationEditor.regenerate(id)) }
     }

@@ -16,6 +16,8 @@ data class ActiveRun(
     val endedByMaster: Boolean = false,
     // Probealarm: lässt sich jederzeit abbrechen und zählt nicht in der Statistik
     val isTrial: Boolean = false,
+    // Orte, die nie als Strafcode eingeschoben werden (siehe Station.neverFirst)
+    val neverFirst: Set<String> = emptySet(),
 ) {
     val currentTarget: String? get() = route.getOrNull(position)
     val scannedCount: Int get() = position

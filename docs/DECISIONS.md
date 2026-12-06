@@ -2,6 +2,14 @@
 
 Ergänzungen und Abweichungen gegenüber `docs/PLAN.md`, neueste oben.
 
+## 2026-12-06: "Nie als erster Ort" pro Ort
+Wunsch des Nutzers: Der Balkon soll nie als Erstes kommen, damit der Alarm draußen nicht die
+Nachbarn weckt. Umsetzung als Markierung pro Ort (`Station.neverFirst`, Room-Version 4). Ein so
+markierter Ort steht nie am Anfang der Route und wird auch nie als Strafcode eingeschoben, weil
+man in beiden Fällen klingelnd dorthin läuft. Sind alle Orte markiert, wird die Markierung
+ignoriert. Restfall: Sind alle 3 Strafcodes aufgebraucht und der Cooldown läuft vor einem
+markierten Ort ab, klingelt es auf dem Weg dorthin.
+
 ## 2026-12-06: Druckvorlage mit 7 x 7 cm, eigener Master-Text
 - Auf Wunsch des Nutzers ist jeder QR-Code exakt 7 x 7 cm groß, mit Ortsname darüber und Hinweis
   darunter. Pro A4-Seite passen 6 Codes (2 x 3), das Raster wird in `PrintSheetLayout` aus den

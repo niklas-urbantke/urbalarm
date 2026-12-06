@@ -21,6 +21,8 @@ Das Projekt ist in Entwicklung. Der aktuelle Stand steht in [docs/STATUS.md](doc
 - Klingeln: Vollbild über dem Sperrbildschirm, Alarmton mit voller Lautstärke immer über den
   eingebauten Lautsprecher, Vibration. Zurück und die Lautstärketasten bewirken nichts.
 - Jeden Morgen alle Orte in neu gewürfelter Reihenfolge, der erste Ort wechselt täglich.
+- Orte lassen sich als "Nie als erster Ort" markieren, zum Beispiel der Balkon, damit der Alarm
+  draußen nicht die Nachbarn weckt. Solche Orte kommen auch nie als Strafcode.
 - Nach jedem Scan 60 Sekunden Ruhe, der nächste Ort ist sofort scannbar. Läuft die Zeit ab,
   klingelt es wieder und ein schon gescannter Ort kommt als Strafe dazu (höchstens 3 pro Morgen).
 - Zwischen zwei Codes muss der Schrittzähler mindestens 5 Schritte zählen.

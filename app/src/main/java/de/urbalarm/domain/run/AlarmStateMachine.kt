@@ -29,11 +29,13 @@ class AlarmStateMachine(
         previousFirst: String?,
         now: Instant,
         isTrial: Boolean = false,
+        neverFirst: Set<String> = emptySet(),
     ): ActiveRun = ActiveRun(
         alarmId = alarmId,
         startedAt = now,
-        route = RouteShuffler.shuffle(stationIds, previousFirst, random),
+        route = RouteShuffler.shuffle(stationIds, previousFirst, neverFirst, random),
         isTrial = isTrial,
+        neverFirst = neverFirst,
     )
 
     // totalSteps: aktueller Stand des Schrittzählers, null wenn keiner verfügbar ist
@@ -82,9 +84,10 @@ class AlarmStateMachine(
         }
 
     // Strafe ist ein schon gescannter Ort, möglichst nicht der zuletzt gescannte (dort steht man
-    // vielleicht noch) und nie der eigentlich nächste.
+    // vielleicht noch) und nie der eigentlich nächste. Orte mit "nie als erster Ort" scheiden aus,
+    // weil man zum Strafcode läuft, während es klingelt.
     private fun choosePenalty(run: ActiveRun): String? {
-        val scanned = run.route.take(run.position).distinct()
+        val scanned = run.route.take(run.position).distinct().filterNot { it in run.neverFirst }
         val next = run.currentTarget
         val lastScanned = run.route.getOrNull(run.position - 1)
         val preferred = scanned.filter { it != next && it != lastScanned }

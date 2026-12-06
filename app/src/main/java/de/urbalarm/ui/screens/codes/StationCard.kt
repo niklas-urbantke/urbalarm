@@ -2,6 +2,7 @@ package de.urbalarm.ui.screens.codes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,6 +13,8 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.automirrored.outlined.VolumeOff
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
@@ -34,6 +37,7 @@ import de.urbalarm.domain.model.Station
 import de.urbalarm.qr.QrPayloadCodec
 import de.urbalarm.ui.components.QrImage
 import de.urbalarm.ui.theme.Dimens
+import de.urbalarm.ui.theme.UrbalarmTheme
 
 @Composable
 internal fun StationCard(
@@ -43,6 +47,7 @@ internal fun StationCard(
     onRename: () -> Unit,
     onRegenerate: () -> Unit,
     onDelete: () -> Unit,
+    onToggleNeverFirst: () -> Unit,
 ) {
     Card(
         onClick = onShow,
@@ -59,12 +64,25 @@ internal fun StationCard(
                 contentDescription = null,
                 modifier = Modifier.size(Dimens.qrThumbnailSize),
             )
-            Text(
-                text = station.name,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.weight(1f),
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = station.name, style = MaterialTheme.typography.titleLarge)
+                if (station.neverFirst) {
+                    Text(
+                        text = stringResource(R.string.codes_never_first_badge),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = UrbalarmTheme.extendedColors.mutedContent,
+                    )
+                }
+            }
+            StationMenu(
+                canChange = canChange,
+                neverFirst = station.neverFirst,
+                onShow = onShow,
+                onRename = onRename,
+                onRegenerate = onRegenerate,
+                onDelete = onDelete,
+                onToggleNeverFirst = onToggleNeverFirst,
             )
-            StationMenu(canChange = canChange, onShow = onShow, onRename = onRename, onRegenerate = onRegenerate, onDelete = onDelete)
         }
     }
 }
@@ -72,10 +90,12 @@ internal fun StationCard(
 @Composable
 private fun StationMenu(
     canChange: Boolean,
+    neverFirst: Boolean,
     onShow: () -> Unit,
     onRename: () -> Unit,
     onRegenerate: () -> Unit,
     onDelete: () -> Unit,
+    onToggleNeverFirst: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box {
@@ -85,6 +105,10 @@ private fun StationMenu(
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             MenuEntry(R.string.codes_menu_show, Icons.Outlined.QrCode2) { expanded = false; onShow() }
             MenuEntry(R.string.codes_menu_rename, Icons.Outlined.Edit) { expanded = false; onRename() }
+            MenuEntry(
+                labelRes = if (neverFirst) R.string.codes_menu_allow_first else R.string.codes_menu_never_first,
+                icon = if (neverFirst) Icons.AutoMirrored.Outlined.VolumeUp else Icons.AutoMirrored.Outlined.VolumeOff,
+            ) { expanded = false; onToggleNeverFirst() }
             MenuEntry(R.string.codes_menu_regenerate, Icons.Outlined.Refresh, enabled = canChange) { expanded = false; onRegenerate() }
             MenuEntry(R.string.action_delete, Icons.Outlined.Delete, enabled = canChange) { expanded = false; onDelete() }
         }

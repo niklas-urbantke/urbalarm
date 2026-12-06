@@ -37,4 +37,6 @@ class RoomStationRepository @Inject constructor(
     override suspend fun regenerateSecret(id: String) = dao.updateSecret(id, secretGenerator.newSecret())
 
     override suspend fun deleteStation(id: String) = dao.delete(id)
+
+    override suspend fun setNeverFirst(id: String, neverFirst: Boolean) = dao.setNeverFirst(id, neverFirst)
 }
