@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">urbalarm</string>
+
+    <!-- Navigation -->
+    <string name="nav_alarms">Alarme</string>
+    <string name="nav_codes">Codes</string>
+    <string name="nav_stats">Statistik</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <!-- Leere Zustände -->
+    <string name="alarms_empty_title">Noch keine Alarme</string>
+    <string name="alarms_empty_message">Lege einen Alarm an. Er lässt sich nur ausschalten, indem du alle Codes in deiner Wohnung scannst.</string>
+    <string name="codes_empty_title">Noch keine Codes</string>
+    <string name="codes_empty_message">Lege mindestens zwei Orte an, zum Beispiel Bad und Küche, und drucke die QR-Codes aus.</string>
+    <string name="stats_empty_title">Noch keine Daten</string>
+    <string name="stats_empty_message">Nach dem ersten Morgen siehst du hier, wie lange du gebraucht hast.</string>
+    <string name="settings_empty_title">Einstellungen</string>
+    <string name="settings_empty_message">Hier folgen Berechtigungen, Sperre, Standort und Backup.</string>
+</resources>

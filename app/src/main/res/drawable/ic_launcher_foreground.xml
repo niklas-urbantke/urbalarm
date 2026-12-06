@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wecker mit QR-Raster im Zifferblatt -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/launcher_foreground"
+        android:pathData="M54,28a26,26 0,1 0,0.01 0zM54,33a21,21 0,1 1,-0.01 0z" />
+    <path
+        android:fillColor="@color/launcher_foreground"
+        android:pathData="M30,30l8,-8 5,5 -8,8zM78,30l-8,-8 -5,5 8,8z" />
+    <path
+        android:fillColor="@color/launcher_foreground"
+        android:pathData="M44,44h8v8h-8zM56,44h8v8h-8zM44,56h8v8h-8zM58,58h4v4h-4zM56,64h4v4h-4zM62,62h4v4h-4z" />
+</vector>

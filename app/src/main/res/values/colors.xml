@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nur für das Fenster vor dem ersten Compose-Frame und das Launcher-Icon -->
+    <color name="window_background">#FF0B0D10</color>
+    <color name="launcher_background">#FF0B0D10</color>
+    <color name="launcher_foreground">#FFFFB300</color>
+</resources>

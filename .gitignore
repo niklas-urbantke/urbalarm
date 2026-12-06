@@ -1,0 +1,24 @@
+# Gradle und Build
+.gradle/
+build/
+/local.properties
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Signatur, niemals ins Repo
+keystore.properties
+*.jks
+*.keystore
+
+# Sonstiges
+.DS_Store
+.kotlin/
+/tmp/
