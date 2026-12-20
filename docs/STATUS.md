@@ -17,20 +17,22 @@ dem Motorola nicht greift (siehe DECISIONS.md), am Gerät bestätigt.
 
 Release-Stand: Es gibt noch kein Release. Die Läufe für v0.1.0 und v0.1.1 hingen mit
 `OutOfMemoryError: Metaspace` (Grenze aus gradle.properties) und wurden nach 6 Stunden
-abgebrochen. Der Workflow bekommt jetzt eigene Speicherwerte, getrennte Schritte und ein
-Zeitlimit. Die alten Tags v0.1.0 und v0.1.1 sind gelöscht, erstes Release ist v0.1.2.
+abgebrochen. Der Workflow hat jetzt eigene Speicherwerte, getrennte Schritte und ein Zeitlimit.
+Ein Lauf für v0.1.2 (noch mit ML Kit) wurde absichtlich abgebrochen, alle Tags sind gelöscht.
+Das erste Release kommt später mit ZXing, nach dem Gerätetest (Vorschlag: v0.1.3).
 
 Historie am 2026-12-20 umgeschrieben: Autor und Committer aller Commits sind jetzt
-info@urbantke-media.de (lokal per `git config user.email` gesetzt). GitHub per Force-Push
-aktualisiert, Forgejo war nicht erreichbar und steht noch aus. Backup des alten Stands:
-`~/.config/urbalarm/urbalarm-vor-email-umschreibung.bundle`.
+info@urbantke-media.de (lokal per `git config user.email` gesetzt). Weil GitHub alte Commits
+noch eine Weile per SHA ausliefert, wurde das GitHub-Repo danach gelöscht, leer neu angelegt
+und öffentlich geschaltet. Die Signatur-Secrets wurden neu eingespielt
+(`scripts/upload-github-secrets.sh`). Forgejo war nicht erreichbar, der Force-Push dorthin
+steht noch aus. Backup des alten Stands: `~/.config/urbalarm/urbalarm-vor-email-umschreibung.bundle`.
 
 Vorbereitung der Veröffentlichung (DECISIONS.md, 2026-12-20): Lizenz GPL-3.0 (`LICENSE`),
 Code-Erkennung von ML Kit auf ZXing umgestellt (`QrFrameDecoder`, mit Testbildern geprüft,
 am Gerät noch nicht), Bildschirm „Open-Source-Lizenzen“ in den Einstellungen, README mit
 Lizenz, Datenschutz und Haftung. Offen: ZXing-Scan am Gerät mit den gedruckten Codes prüfen,
-Release v0.1.2 erfolgreich bauen, danach Repo öffentlich schalten
-(`gh repo edit --visibility public --accept-visibility-change-consequences`).
+danach ein Release mit ZXing bauen.
 
 ## Phasen
 
