@@ -14,6 +14,12 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # Ein hängender Build soll nicht stundenlang laufen
+    timeout-minutes: 45
+    env:
+      # Lokal ist Gradle knapp begrenzt (gradle.properties), auf dem Runner ist genug Speicher da.
+      # Mit 512 MB Metaspace brach R8 zusammen mit Lint ab und der Lauf hing.
+      GRADLE_JVM_ARGS: -Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8
     steps:
       - uses: actions/checkout@v4
 
@@ -31,13 +37,16 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.URBALARM_KEYSTORE_BASE64 }}
         run: echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
 
-      - name: Tests und Release-Build
+      - name: Unit-Tests
+        run: ./gradlew "$GRADLE_JVM_ARGS" testDebugUnitTest
+
+      - name: Release-Build
         env:
           URBALARM_KEYSTORE_FILE: ${{ runner.temp }}/release.jks
           URBALARM_KEYSTORE_PASSWORD: ${{ secrets.URBALARM_KEYSTORE_PASSWORD }}
           URBALARM_KEY_ALIAS: ${{ secrets.URBALARM_KEY_ALIAS }}
           URBALARM_KEY_PASSWORD: ${{ secrets.URBALARM_KEY_PASSWORD }}
-        run: ./gradlew testDebugUnitTest assembleRelease
+        run: ./gradlew "$GRADLE_JVM_ARGS" assembleRelease
 
       - name: Release mit APK anlegen
         env:

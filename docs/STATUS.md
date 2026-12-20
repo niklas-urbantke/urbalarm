@@ -15,7 +15,13 @@ Updates erhalten).
 
 Wichtig: v0.1.0 auf GitHub enthält noch den Fehler, dass jeder Scan als „zu ungenau“ abgelehnt
 wird (Belichtungssperre greift auf dem Motorola nicht). Behoben in 0.1.1 (siehe DECISIONS.md),
-am Gerät bestätigt. 0.1.1 auf GitHub und Forgejo gepusht, Release v0.1.1 auf GitHub.
+am Gerät bestätigt. 0.1.1 auf GitHub und Forgejo gepusht.
+
+Release-Stand: Es gibt noch kein Release. Die Läufe für v0.1.0 und v0.1.1 hingen mit
+`OutOfMemoryError: Metaspace` (Grenze aus gradle.properties) und wurden nach 6 Stunden
+abgebrochen. Der Workflow bekommt jetzt eigene Speicherwerte, getrennte Schritte und ein
+Zeitlimit. Die Tags v0.1.0 und v0.1.1 stehen ohne Release auf GitHub. Nächstes Release daher
+als v0.1.2.
 
 ## Phasen
 
