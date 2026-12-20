@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.roborazzi)
+    alias(libs.plugins.aboutlibraries)
 }
 
 // Signatur für Release-Builds: lokal aus keystore.properties (nicht im Repo, siehe
@@ -69,6 +70,9 @@ android {
         unitTests.all {
             it.maxHeapSize = "1g"
             it.maxParallelForks = 1
+            // Die App zielt auf Java 17, einige Bibliotheken (AboutLibraries) sind aber für Java 21
+            // kompiliert. Auf dem Gerät übersetzt D8 sie, die Test-JVM muss sie direkt laden können.
+            it.javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
         }
     }
 }
@@ -108,11 +112,11 @@ dependencies {
     implementation(libs.datastore.preferences)
     implementation(libs.zxing.core)
     implementation(libs.glance.appwidget)
+    implementation(libs.aboutlibraries.compose)
     implementation(libs.camera.core)
     implementation(libs.camera.camera2)
     implementation(libs.camera.lifecycle)
     implementation(libs.camera.view)
-    implementation(libs.mlkit.barcode.scanning)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

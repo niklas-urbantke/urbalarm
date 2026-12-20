@@ -20,7 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.urbalarm.R
 
 @Composable
-fun SettingsScreen(onOpenSetup: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+fun SettingsScreen(onOpenSetup: () -> Unit, onOpenLicenses: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -105,6 +105,7 @@ fun SettingsScreen(onOpenSetup: () -> Unit, viewModel: SettingsViewModel = hiltV
             onEnterAddress = { showAddressDialog = true },
             onClearHome = viewModel::clearHome,
             onOpenSetup = onOpenSetup,
+            onOpenLicenses = onOpenLicenses,
             onExportBackup = { backupDialog = BackupDialog.Export },
             onImportBackup = { importLauncher.launch(arrayOf(BACKUP_MIME, ANY_MIME)) },
             onFixLocationPermission = {

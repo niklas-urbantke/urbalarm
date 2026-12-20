@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +34,7 @@ data class SettingsActions(
     val onOpenSetup: () -> Unit = {},
     val onExportBackup: () -> Unit = {},
     val onImportBackup: () -> Unit = {},
+    val onOpenLicenses: () -> Unit = {},
 )
 
 @Composable
@@ -80,6 +82,14 @@ fun SettingsContent(
             item { HomeSection(state, actions) }
             item { Text(stringResource(R.string.backup_section), style = MaterialTheme.typography.titleMedium) }
             item { BackupSection(actions) }
+            item {
+                InfoCard(
+                    icon = Icons.Outlined.Gavel,
+                    text = stringResource(R.string.licenses_settings_hint),
+                    actionLabel = stringResource(R.string.licenses_title),
+                    onAction = actions.onOpenLicenses,
+                )
+            }
         }
     }
 }

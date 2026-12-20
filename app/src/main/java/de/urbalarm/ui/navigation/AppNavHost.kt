@@ -26,6 +26,7 @@ import androidx.navigation.navArgument
 import de.urbalarm.ui.screens.alarmeditor.AlarmEditorScreen
 import de.urbalarm.ui.screens.alarmeditor.AlarmEditorViewModel
 import de.urbalarm.ui.screens.earlywake.EarlyWakeScreen
+import de.urbalarm.ui.screens.licenses.LicensesScreen
 import de.urbalarm.ui.screens.earlywake.EarlyWakeViewModel
 import de.urbalarm.ui.screens.scanner.ScannerMode
 import de.urbalarm.ui.screens.scanner.ScannerScreen
@@ -77,7 +78,13 @@ fun AppNavHost(
             }
             composable(TopLevelDestination.Stats.route) { StatsScreen() }
             composable(TopLevelDestination.Settings.route) {
-                SettingsScreen(onOpenSetup = { navController.navigate(AppRoutes.SETUP) })
+                SettingsScreen(
+                    onOpenSetup = { navController.navigate(AppRoutes.SETUP) },
+                    onOpenLicenses = { navController.navigate(AppRoutes.LICENSES) },
+                )
+            }
+            composable(AppRoutes.LICENSES) {
+                LicensesScreen(onBack = { navController.popBackStack() })
             }
             composable(AppRoutes.SETUP) {
                 SetupScreen(

@@ -37,7 +37,7 @@
 
 ## Hinweise
 
-- Release-Builds laufen mit R8. ML Kit braucht dafür Keep-Regeln in `app/proguard-rules.pro`,
-  sonst startet der Scanner nicht. Vor einem Release die verkleinerte APK einmal am Gerät
-  starten und den Scanner öffnen.
-- Die APK ist rund 27 MB groß, vor allem wegen des eingebauten ML-Kit-Modells.
+- Release-Builds laufen mit R8. Vor einem Release die verkleinerte APK einmal am Gerät starten
+  und den Scanner öffnen.
+- Der Workflow gibt Gradle mehr Speicher als `gradle.properties` (4 GB Heap, 1 GB Metaspace),
+  sonst bleiben Lint und R8 auf dem Runner hängen. Zeitlimit 45 Minuten.

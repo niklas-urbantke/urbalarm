@@ -8,6 +8,7 @@ import de.urbalarm.ui.screens.scanner.ScannerViewModel
 // Routen außerhalb der unteren Tabs.
 object AppRoutes {
     const val SETUP = "setup"
+    const val LICENSES = "licenses"
 
     const val SCANNER_PATTERN = "scanner/{${ScannerViewModel.ARG_MODE}}"
 

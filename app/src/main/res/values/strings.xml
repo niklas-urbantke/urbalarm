@@ -330,4 +330,9 @@
     <string name="import_locked">In der Sperrfrist geht das nicht, nur gelöschte Orte lassen sich zurückholen.</string>
     <string name="import_already_station">%1$s ist bereits aktiv</string>
     <string name="import_already_master">Das ist bereits der aktuelle Master-Code</string>
+
+    <!-- Lizenzen -->
+    <string name="licenses_title">Open-Source-Lizenzen</string>
+    <string name="licenses_settings_hint">urbalarm ist freie Software unter der GNU GPL 3.0 und nutzt quelloffene Bibliotheken.</string>
+    <string name="licenses_app_notice">urbalarm ist freie Software unter der GNU General Public License, Version 3. Du darfst die App nutzen, weitergeben und verändern, Änderungen müssen wieder unter derselben Lizenz stehen. Es gibt keine Gewährleistung. Quellcode: github.com/niklas-urbantke/urbalarm</string>
 </resources>

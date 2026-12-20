@@ -20,6 +20,10 @@ Aktueller Entwicklungsstand: [docs/STATUS.md](docs/STATUS.md).
 |---|---|---|---|
 | <img src="docs/screenshots/05_scanner_screen_rejected.png" width="200" alt="Scanner lehnt einen abfotografierten Code ab"> | <img src="docs/screenshots/06_scanner_calibration.png" width="200" alt="Kalibrierung der gedruckten Codes"> | <img src="docs/screenshots/13_early_wake.png" width="200" alt="Früh-wach-Abschaltung mit Rechenaufgabe"> | <img src="docs/screenshots/14_settings_home.png" width="200" alt="Schutz-Übersicht und Zuhause in den Einstellungen"> |
 
+| Lizenzen |
+|---|
+| <img src="docs/screenshots/17_licenses.png" width="200" alt="Open-Source-Lizenzen der App und aller Bibliotheken"> |
+
 ## So läuft ein Morgen ab
 
 1. Der Alarm klingelt im Vollbild über dem Sperrbildschirm, mit voller Lautstärke und immer über
@@ -96,6 +100,19 @@ Tastenkombination lässt sich nicht verhindern, der Alarm wird nach dem Start ab
 Gegen einen leeren Akku hilft nichts. Ein Ausdruck der Codes neben dem Bett besteht die
 Bildschirm-Erkennung, dagegen hilft die Schrittzähler-Pflicht nur zum Teil.
 
+## Datenschutz
+
+urbalarm hat keinen Server und sendet nichts ins Internet. Kamerabilder werden nur im Speicher
+ausgewertet und nicht gespeichert. Der Standort dient nur dem Vergleich mit dem eingetragenen
+Zuhause und bleibt auf dem Gerät. Für die Umwandlung einer Adresse in Koordinaten nutzt die App
+den Geocoder von Android, der je nach Gerät einen Online-Dienst des Herstellers fragt. Backups
+sind mit einem eigenen Passwort verschlüsselt und liegen dort, wo man sie speichert.
+
+## Haftung
+
+urbalarm wird ohne jede Gewährleistung bereitgestellt (siehe Lizenz). Wer sich auf einen Wecker
+verlassen muss, etwa für Arbeit, Termine oder Medikamente, sollte einen zweiten Wecker stellen.
+
 ## Bauen
 
 Voraussetzungen: JDK 21, Android-SDK mit `platforms;android-37.2` und `build-tools;37.0.0`.
@@ -117,3 +134,9 @@ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
 - [docs/DECISIONS.md](docs/DECISIONS.md): Entscheidungen und Abweichungen vom Plan
 - [docs/ADB.md](docs/ADB.md): ADB-Befehle
 - [docs/RELEASE.md](docs/RELEASE.md): Releases
+
+## Lizenz
+
+urbalarm ist freie Software unter der [GNU General Public License, Version 3](LICENSE). Die
+eingebauten Bibliotheken stehen unter Apache 2.0, BSD-3 oder MIT. Die vollständige Liste mit
+Lizenztexten zeigt die App unter Einstellungen, „Open-Source-Lizenzen“.

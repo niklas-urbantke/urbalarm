@@ -1,16 +1,9 @@
 package de.urbalarm.scanner
 
 import android.graphics.Rect
-import androidx.annotation.OptIn
 import androidx.camera.core.Camera
-import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
-import com.google.mlkit.vision.barcode.BarcodeScanner
-import com.google.mlkit.vision.barcode.BarcodeScannerOptions
-import com.google.mlkit.vision.barcode.BarcodeScanning
-import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.common.InputImage
 import de.urbalarm.scanner.liveness.LivenessSample
 import de.urbalarm.scanner.liveness.LumaPatch
 import kotlinx.coroutines.CoroutineScope
@@ -37,9 +30,10 @@ class ScannerEngine(
 
     private val state = AtomicReference<State>(State.Detecting)
     private val patches = Channel<LumaPatch>(Channel.CONFLATED)
-    private val barcodeScanner: BarcodeScanner = BarcodeScanning.getClient(
-        BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_QR_CODE).build(),
-    )
+    private val decoder = QrFrameDecoder()
+
+    // Wiederverwendeter Puffer für die Helligkeitsebene, damit nicht jedes Bild neu alloziert
+    private var luminance = ByteArray(0)
 
     private var camera: Camera? = null
     private var probeJob: Job? = null
@@ -53,10 +47,8 @@ class ScannerEngine(
         probeJob?.cancel()
         camera?.cameraControl?.enableTorch(false)
         camera = null
-        barcodeScanner.close()
     }
 
-    @OptIn(ExperimentalGetImage::class)
     override fun analyze(image: ImageProxy) {
         when (val current = state.get()) {
             State.Paused -> image.close()
@@ -68,20 +60,26 @@ class ScannerEngine(
         }
     }
 
-    @OptIn(ExperimentalGetImage::class)
+    // Die Erkennung läuft direkt auf dem Analyse-Thread. Das Rohbild wird nicht gedreht: QR-Codes
+    // werden in jeder Lage erkannt, und die Koordinaten passen so direkt zum Rohbild, aus dem
+    // später die Helligkeit gelesen wird.
     private fun detect(image: ImageProxy) {
-        val mediaImage = image.image ?: return image.close()
-        // Rotation 0: QR-Erkennung ist drehungsunabhängig und die Koordinaten passen so direkt
-        // zum Rohbild, aus dem später die Helligkeit gelesen wird.
-        val input = InputImage.fromMediaImage(mediaImage, 0)
-        barcodeScanner.process(input)
-            .addOnSuccessListener { barcodes -> barcodes.firstOrNull()?.let(::handleBarcode) }
-            .addOnCompleteListener { image.close() }
+        val decoded = try {
+            val plane = image.planes[0]
+            val buffer = plane.buffer
+            val size = plane.rowStride * image.height
+            if (luminance.size != size) luminance = ByteArray(size)
+            buffer.rewind()
+            // Die letzte Zeile kann kürzer sein als rowStride, der Rest bleibt dann ungenutzt
+            buffer.get(luminance, 0, minOf(buffer.remaining(), size))
+            decoder.decode(luminance, image.width, image.height, plane.rowStride)
+        } finally {
+            image.close()
+        }
+        decoded?.let { handleCode(it.text, Rect(it.region.left, it.region.top, it.region.right, it.region.bottom)) }
     }
 
-    private fun handleBarcode(barcode: Barcode) {
-        val raw = barcode.rawValue ?: return
-        val region = barcode.boundingBox ?: return
+    private fun handleCode(raw: String, region: Rect) {
         if (state.get() != State.Detecting || isRecentlyIgnored(raw)) return
 
         when (listener.onCodeDetected(raw)) {

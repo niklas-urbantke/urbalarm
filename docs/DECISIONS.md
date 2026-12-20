@@ -2,6 +2,29 @@
 
 Ergänzungen und Abweichungen gegenüber `docs/PLAN.md`, neueste oben.
 
+## 2026-12-20: GPL-3.0, ZXing statt ML Kit, Lizenz-Bildschirm
+Vor der Veröffentlichung entschieden:
+- Lizenz GNU GPL 3.0 (`LICENSE`). Änderungen und Weitergaben müssen wieder offen sein.
+- ML Kit war die einzige nicht freie Abhängigkeit (ML Kit Terms of Service, Play-Services-Teile
+  unter der Android SDK License) und schickt Nutzungsdaten an Google. Beides verträgt sich nicht
+  mit der GPL und einer App, die nichts nach außen sendet. Die Code-Erkennung läuft jetzt mit
+  ZXing (`QrFrameDecoder`), das schon für die Druckvorlagen im Projekt war. Gelesen wird die
+  Helligkeitsebene des Kamerabilds ohne Drehung, ZXing findet Codes in jeder Lage. Den Bereich
+  des Codes bilden die drei Suchmuster plus 20 % Rand, er dient der Bildschirm-Erkennung.
+- Alle übrigen Bibliotheken stehen unter Apache 2.0, BSD-3 oder MIT und sind mit der GPL-3.0
+  vereinbar. Der Bildschirm „Open-Source-Lizenzen“ (AboutLibraries, Liste wird beim Build aus den
+  Abhängigkeiten erzeugt) erfüllt die Hinweispflichten bei der Weitergabe der APK.
+- AboutLibraries ist für Java 21 kompiliert. Die App zielt weiter auf Java 17 (D8 übersetzt das),
+  die Unit-Tests laufen deshalb in einer Java-21-JVM (`javaLauncher` in `app/build.gradle.kts`).
+- Autor-Adresse aller Commits auf info@urbantke-media.de umgeschrieben.
+
+## 2026-12-20: Release-Workflow mit eigenen Speicherwerten
+Die ersten Release-Läufe (v0.1.0, v0.1.1) blieben nach `OutOfMemoryError: Metaspace` in Lint und
+R8 hängen und wurden nach 6 Stunden abgebrochen. Ursache: die knappe Grenze aus
+`gradle.properties`, die den Entwicklungsrechner schont. Der Workflow übergibt deshalb eigene
+Werte (4 GB Heap, 1 GB Metaspace), trennt Tests und Release-Build und hat ein Zeitlimit von
+45 Minuten. Die Tags v0.1.0 und v0.1.1 wurden gelöscht, das erste Release ist v0.1.2.
+
 ## 2026-12-07: Bildschirm-Erkennung ohne zuverlässige Belichtungssperre
 Auf dem Motorola Signature (Android 17) greift die Belichtungssperre (AE-Lock über Camera2-Interop)
 nicht: Die Automatik gleicht das Lampenlicht sofort aus. Mit der alten Regel "unklar zählt nie

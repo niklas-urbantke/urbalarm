@@ -1,21 +1,19 @@
 # Status
 
-Stand: 2026-12-06
+Stand: 2026-12-20
 
 ## Aktuelle Phase
 
 Alle 14 Phasen umgesetzt. Phase 14: README überarbeitet, Signatur-Konfiguration,
 GitHub-Release-Workflow, Skripte für Keystore, GitHub-Secrets, Forgejo-Release und Aufräumen der
-Actions (`docs/RELEASE.md`). Release-Build mit R8 am Gerät geprüft, dabei fehlende Keep-Regeln
-für ML Kit gefunden und ergänzt. Remotes eingerichtet, erster Release v0.1.0 auf GitHub über
-die Action (Signatur-Keystore unter `~/.config/urbalarm`, Secrets im GitHub-Repo).
+Actions (`docs/RELEASE.md`). Release-Build mit R8 am Gerät geprüft. Remotes eingerichtet,
+Signatur-Keystore unter `~/.config/urbalarm`, Secrets im GitHub-Repo.
 
 Auf dem Testgerät läuft zurzeit ein Debug-Build von 0.1.1 (Debug-Schlüssel, Daten bleiben bei
 Updates erhalten).
 
-Wichtig: v0.1.0 auf GitHub enthält noch den Fehler, dass jeder Scan als „zu ungenau“ abgelehnt
-wird (Belichtungssperre greift auf dem Motorola nicht). Behoben in 0.1.1 (siehe DECISIONS.md),
-am Gerät bestätigt. 0.1.1 auf GitHub und Forgejo gepusht.
+In 0.1.1 behoben: Jeder Scan wurde als „zu ungenau“ abgelehnt, weil die Belichtungssperre auf
+dem Motorola nicht greift (siehe DECISIONS.md), am Gerät bestätigt.
 
 Release-Stand: Es gibt noch kein Release. Die Läufe für v0.1.0 und v0.1.1 hingen mit
 `OutOfMemoryError: Metaspace` (Grenze aus gradle.properties) und wurden nach 6 Stunden
@@ -27,9 +25,12 @@ info@urbantke-media.de (lokal per `git config user.email` gesetzt). GitHub per F
 aktualisiert, Forgejo war nicht erreichbar und steht noch aus. Backup des alten Stands:
 `~/.config/urbalarm/urbalarm-vor-email-umschreibung.bundle`.
 
-Beschlossen für die Veröffentlichung: Lizenz GPL-3.0, Code-Erkennung von ML Kit auf ZXing
-umstellen (vollständig quelloffen, keine Daten an Google), Lizenzhinweise in der App,
-Datenschutz- und Haftungsabschnitt in der README. Danach Repo öffentlich schalten.
+Vorbereitung der Veröffentlichung (DECISIONS.md, 2026-12-20): Lizenz GPL-3.0 (`LICENSE`),
+Code-Erkennung von ML Kit auf ZXing umgestellt (`QrFrameDecoder`, mit Testbildern geprüft,
+am Gerät noch nicht), Bildschirm „Open-Source-Lizenzen“ in den Einstellungen, README mit
+Lizenz, Datenschutz und Haftung. Offen: ZXing-Scan am Gerät mit den gedruckten Codes prüfen,
+Release v0.1.2 erfolgreich bauen, danach Repo öffentlich schalten
+(`gh repo edit --visibility public --accept-visibility-change-consequences`).
 
 ## Phasen
 
@@ -75,7 +76,7 @@ Datenschutz- und Haftungsabschnitt in der README. Danach Repo öffentlich schalt
   setzt fort, trägt neu ein und holt einen verpassten Alarm (bis 6 h) sofort nach. Gerätetest:
   absichtlicher Absturz (`am crash`) während eines Probealarms, Android startet den Dienst neu,
   Ton und Klingel-Bildschirm sind wieder da. Ein echter Neustart ist noch nicht getestet, ebenso
-  wenig der Betrieb vor dem ersten Entsperren (unklar, ob ML Kit dort Dateien schreiben muss).
+  wenig der Betrieb vor dem ersten Entsperren.
 - Wächter-Alarm: Zu jedem Alarm ein zweiter Eintrag nach der Uhr seit dem Booten
   (`ELAPSED_REALTIME_WAKEUP`, 90 s nach der Weckzeit, `WatchdogPolicy`). Er startet den Vorgang,
   falls der normale Alarm nicht kam (Absturz oder zurückgestellte Uhr). In der Sperrfrist wird ein
