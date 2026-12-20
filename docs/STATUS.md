@@ -20,8 +20,16 @@ am Gerät bestätigt. 0.1.1 auf GitHub und Forgejo gepusht.
 Release-Stand: Es gibt noch kein Release. Die Läufe für v0.1.0 und v0.1.1 hingen mit
 `OutOfMemoryError: Metaspace` (Grenze aus gradle.properties) und wurden nach 6 Stunden
 abgebrochen. Der Workflow bekommt jetzt eigene Speicherwerte, getrennte Schritte und ein
-Zeitlimit. Die Tags v0.1.0 und v0.1.1 stehen ohne Release auf GitHub. Nächstes Release daher
-als v0.1.2.
+Zeitlimit. Die alten Tags v0.1.0 und v0.1.1 sind gelöscht, erstes Release ist v0.1.2.
+
+Historie am 2026-12-20 umgeschrieben: Autor und Committer aller Commits sind jetzt
+info@urbantke-media.de (lokal per `git config user.email` gesetzt). GitHub per Force-Push
+aktualisiert, Forgejo war nicht erreichbar und steht noch aus. Backup des alten Stands:
+`~/.config/urbalarm/urbalarm-vor-email-umschreibung.bundle`.
+
+Beschlossen für die Veröffentlichung: Lizenz GPL-3.0, Code-Erkennung von ML Kit auf ZXing
+umstellen (vollständig quelloffen, keine Daten an Google), Lizenzhinweise in der App,
+Datenschutz- und Haftungsabschnitt in der README. Danach Repo öffentlich schalten.
 
 ## Phasen
 
